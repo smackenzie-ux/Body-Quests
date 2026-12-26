@@ -204,44 +204,20 @@ let prev=0;const tick=n=>{const dt=Math.min(.05,(n-prev)/1000);prev=n;
  if(seen.get('flo')){tm=(tm+dt*lerp(.05,.14,eff))%1;bt+=dt*lerp(6,15,eff);drawDots()}
  requestAnimationFrame(tick)};if(!still)requestAnimationFrame(tick);
 
-/* ---------- heart: two pumps, tap a side ---------- */
+/* ---------- heart: tap a side of the textbook illustration ---------- */
 {
-const BL='#3f7fd6',RD='#c2545a',WALL='#e3a39c',EDGE='#9c5a5a';
-const tube=(k,d,w=22)=>`<path data-k="${k}" d="${d}" fill="none" stroke="${k==='right'?BL:RD}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const HP={right:'M134 40V200C134 236 144 250 152 276C160 298 176 292 176 250V128H-20',left:'M400 197H252C236 200 236 236 238 272C240 300 226 290 226 250V95a35 35 0 0 1 70 0V150'};
-$('hrt').innerHTML=`
-<g opacity=".9"><ellipse cx="-25" cy="190" rx="52" ry="118" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><ellipse cx="405" cy="195" rx="52" ry="112" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/></g>
-<text x="-25" y="330" text-anchor="middle">Right lung</text><text x="405" y="330" text-anchor="middle">Left lung</text>
-${tube('left','M-20 196H215',16)}${tube('left','M296 95V170')}
-${tube('right','M176 250V128H-20')}${tube('right','M176 128H400')}
-<path d="M105 165C93 200 104 266 150 311C186 346 226 374 246 371C264 368 292 320 302 270C311 224 301 175 276 156C250 140 140 135 105 165z" fill="${WALL}" stroke="${EDGE}" stroke-width="2.5"/>
-${tube('left','M400 186H270',14)}${tube('left','M400 212H272',14)}
-<path data-k="left" d="M205 166C200 190 202 214 208 229L268 232C284 216 285 186 268 169z" fill="${RD}"/>
-${tube('left','M226 250V95a35 35 0 0 1 70 0')}${tube('left','M243 66V40',9)}${tube('left','M261 60V40',9)}${tube('left','M279 66V40',9)}
-${tube('right','M176 250V150')}${tube('right','M134 40V175')}${tube('right','M94 350C90 302 98 262 126 224',20)}
-<path data-k="right" d="M118 170C108 195 112 225 128 238L160 234C164 205 160 176 146 166z" fill="${BL}"/>
-<path data-k="right" d="M117 250L186 244C192 275 202 310 216 338C185 326 138 300 117 250z" fill="${BL}"/>
-<path data-k="left" d="M206 243L262 246C273 270 270 312 250 348C234 320 212 282 206 243z" fill="${RD}"/>
-<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M122 244l16 8l18-12M210 236l24 11l30-10"/><path d="M167 240h18M217 240h18"/></g>
-<g id="hdots" pointer-events="none"></g>
-<text class="in" x="137" y="200" text-anchor="middle">Right<tspan x="137" dy="15">atrium</tspan></text><text class="in" x="244" y="196" text-anchor="middle">Left<tspan x="244" dy="15">atrium</tspan></text>
-<text class="in" x="160" y="284" text-anchor="middle">Right<tspan x="166" dy="15">ventricle</tspan></text><text class="in" x="240" y="278" text-anchor="middle">Left<tspan x="240" dy="15">ventricle</tspan></text>
-<text x="124" y="36" text-anchor="end">From your body</text><text x="302" y="50">Aorta, to your body</text>
-<text x="60" y="114" text-anchor="middle">To lungs</text><text x="345" y="114" text-anchor="middle">To lungs</text><text x="345" y="240" text-anchor="middle">From lungs</text>
-<text x="104" y="372" text-anchor="end">From your legs</text>
-<path id="hpR" d="${HP.right}" fill="none"/><path id="hpL" d="${HP.left}" fill="none"/>
-<g ${B('right','Right side of the heart')}><rect x="96" y="150" width="96" height="215" fill="transparent"/></g>
-<g ${B('left','Left side of the heart')}><rect x="198" y="150" width="108" height="225" fill="transparent"/></g>`;
+// Positions are on the illustration, 1000 units wide. Each side lists its stops in the order blood reaches them.
 const HS={
- right:{t:'Right side',h:'Right side: the lung pump',x:['Blood that has dropped off its oxygen comes back from your body through two big veins into the <b>right atrium</b>.','It drops through a one-way valve into the <b>right ventricle</b>, which pumps it up the <b>pulmonary arteries</b> to both lungs to pick up oxygen.','The lungs are close by and easy to push blood through, so this wall is thin.']},
- left:{t:'Left side',h:'Left side: the body pump',x:['Blood fresh from the lungs, loaded with oxygen, arrives in the <b>left atrium</b>.','It passes through a one-way valve into the <b>left ventricle</b>, which pumps it out through the <b>aorta</b> to your whole body, squat muscles included.','Its wall is two to three times thicker than the right’s, because it has to push blood all the way to your toes. Both sides still pump the same amount with every beat.']}};
-let side='right';
-const pickSide=k=>{side=k;$('hrt').dataset.side=k;mark($('hc'),k);show('hpn',HS[k].h,...HS[k].x);drawH(0)};
-let ht=0;const drawH=dt=>{ht=(ht+dt*.16)%1;const pth=$(side==='right'?'hpR':'hpL'),L=pth.getTotalLength();
- $('hdots').innerHTML=Array.from({length:9},(_,i)=>{const q=pth.getPointAtLength(((i/9+ht)%1)*L);return `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="4.5" fill="#fff" stroke="${side==='right'?'#17408f':'#7d2630'}" stroke-width="2"/>`}).join('')};
+ right:{t:'Right side',h:'Right side: the lung pump',area:'300,255 345,215 420,245 435,290 500,330 520,430 545,480 500,570 410,545 335,485 300,400 290,320',
+  at:[[[355,105],[362,528]],[[345,290]],[[432,440]],[[522,166]]],
+  x:['<b>1.</b> Two big veins, the superior and inferior <b>vena cava</b>, bring back blood that has dropped off its oxygen around your body.','<b>2.</b> It collects in the <b>right atrium</b>.','<b>3.</b> It passes through the tricuspid valve into the <b>right ventricle</b>.','<b>4.</b> The ventricle squeezes it up the <b>pulmonary trunk</b>, which splits to carry it to both lungs. The lungs are close by, so this wall is thin.']},
+ left:{t:'Left side',h:'Left side: the body pump',area:'520,300 545,215 590,180 645,205 660,260 695,340 710,470 695,555 640,580 575,560 550,480 520,430 505,330',
+  at:[[[668,236],[272,250]],[[592,215]],[[612,432]],[[440,82]]],
+  x:['<b>1.</b> The <b>pulmonary veins</b> bring blood back from both lungs, loaded with fresh oxygen.','<b>2.</b> It collects in the <b>left atrium</b>.','<b>3.</b> It passes through the mitral valve into the <b>left ventricle</b>.','<b>4.</b> The ventricle squeezes it out through the <b>aorta</b> to your whole body, squat muscles included. Its wall is two to three times thicker than the right’s, because it pushes blood all the way to your toes. Both sides still pump the same amount with every beat.']}};
+$('hrt').innerHTML=Object.entries(HS).map(([k,v])=>`<polygon ${B(k,v.t+' of the heart')} points="${v.area}"/>`).join('')+'<g id="hn"></g>';
+const pickSide=k=>{mark($('hc'),k);mark($('hrt'),k);show('hpn',HS[k].h,...HS[k].x);
+ $('hn').innerHTML=HS[k].at.map((ps,i)=>ps.map(([x,y])=>`<g class="n" style="animation-delay:${i*.45}s"><circle cx="${x}" cy="${y}" r="19"/><text x="${x}" y="${y+8}">${i+1}</text></g>`).join('')).join('')};
 chips($('hc'),HS,pickSide);taps($('hrt'),pickSide);pickSide('right');
-let hOn=false,hPrev=0;new IntersectionObserver(es=>{hOn=es[0].isIntersecting}).observe($('hrt'));
-const hTick=n=>{const dt=Math.min(.05,(n-hPrev)/1000);hPrev=n;if(hOn)drawH(dt);requestAnimationFrame(hTick)};if(!still)requestAnimationFrame(hTick);
 }
 
 /* ---------- mini tests: every card, step and question has more than one wording ---------- */

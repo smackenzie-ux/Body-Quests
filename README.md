@@ -28,3 +28,5 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` through any
 ## Credits
 
 Microscope photo of skeletal muscle: University of Michigan Medical School, via OpenStax Anatomy and Physiology, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), cropped, label lines removed.
+
+Heart illustration: OpenStax Anatomy and Physiology, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), cropped, with numbers added.
