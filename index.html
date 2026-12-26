@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Body Quests</title>
+<meta name="description" content="A gamified course on how the human body works: 13 quests, each one an everyday moment traced across your body systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="tint"><div class="in">
+<h1>Body Quests</h1>
+<p>Thirteen everyday moments, each traced through the body systems that make it happen. Every quest has slides to explore, a mini test after each topic, and five final questions.</p>
+<div class="stats"><div><b id="xp">0</b>Total XP</div><div><b id="level">1</b>Level</div><div><b id="done">0 of 13</b>Quests finished</div></div>
+<div class="meter" aria-hidden="true"><i id="meter"></i></div><p class="small" id="tonext"></p>
+<div class="row" id="cta"></div>
+</div></header>
+<section><div class="in" id="units"></div></section>
+<section class="tint"><div class="in narrow">
+<h2>Your save line</h2>
+<p>Your progress is saved in this browser. The save line is a backup you can paste into a chat to pick up where you left off.</p>
+<output id="save"></output>
+<div class="row"><button id="copy">Copy save line</button><button id="reset">Start over</button></div>
+<p class="small">How scoring works: 25 XP for each final question you get right on the first try, a new level every 100 XP, and a badge for each finished unit. Missed questions come back reworded, and the topics return in later review rounds.</p>
+</div></section>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

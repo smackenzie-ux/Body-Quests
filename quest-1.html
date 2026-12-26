@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quest 1: The squat · Body Quests</title>
+<meta name="description" content="One squat, traced through your brain, nerves, muscles, heart and lungs. Slides, mini tests and a final quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="bar"><a href="./" aria-label="Body Quests home">← Body Quests</a><span id="where">Quest 1: The squat</span><span class="chip" id="xp"></span></div>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<main>
+
+<section class="slide tint"><div class="in narrow">
+<p class="kick">Unit 1: Movement · Quest 1</p><h1>The squat</h1>
+<p>One squat looks simple. Inside, your brain, nerves, muscles, bones, heart and lungs are passing messages and supplies to each other the whole way down and back up.</p>
+<ol class="steps"><li>Six short topics, each with something to tap or watch</li><li>A mini test after every topic, to check it stuck</li><li>Five final questions, worth 25 XP each</li></ol>
+<p>Mistakes are part of the game. Anything you miss comes back later in different words, so you learn the idea and not the sentence.</p>
+<div class="row"><button class="go" data-next>Start the quest</button></div>
+</div></section>
+
+<section class="slide tint"><div class="in two">
+<div><p class="kick">Topic 1 of 6</p><h2>Muscles brake, then lift</h2>
+<p>That’s you in the drawing, to scale at 6′2″. Move the slider, or tap any muscle to see its job.</p>
+<label for="depth" id="phase">Standing tall</label><input type="range" id="depth" min="0" max="100" value="0">
+<div class="row"><button class="go" id="rep">Do a rep</button><span id="tally" role="status"></span></div>
+<div class="panel" id="mp" aria-live="polite"></div>
+<p style="margin-top:16px">Your legs lift most of your body weight: everything except your shins and feet, which barely rise. Your long femurs (thigh bones) carry your hips far behind your feet, so you lean well forward to keep your weight over them. Your back muscles hold that lean steady.</p>
+<div class="row"><label for="lb">Your weight in lb, to see the load:</label><input id="lb" inputmode="decimal" autocomplete="off" style="font:600 16px Figtree,sans-serif;min-height:44px;width:6em;padding:8px 10px;border-radius:12px;border:2px solid var(--btn);background:var(--bg);color:var(--ink)"></div>
+<p class="small">Optional. It is saved only in this browser and is never sent anywhere. The drawing uses typical proportions for your height, except for thigh bones about 21 inches long, roughly 15% longer than average. The ruler beside you is in feet.</p></div>
+<figure><svg id="sq" viewBox="-54 -238 528 658" role="group" aria-label="Side view of you squatting, with tappable muscles"></svg>
+<figcaption>Notice that both arrows on a muscle always point inward. Muscles can only pull, never push. On the way down the quads still pull inward, even as your weight stretches them longer.</figcaption></figure>
+</div></section>
+<section class="slide tint" data-test="ex1"><div class="in narrow"><div class="ex" id="ex1"></div></div></section>
+
+<section class="slide white"><div class="in two flip">
+<div><p class="kick">Topic 2 of 6</p><h2>Your brain sends the order</h2>
+<p>Before anything bends, a message leaves your brain as a tiny electrical pulse. It runs down your spinal cord, out along a <b>motor neuron</b>, and reaches the thigh in a small fraction of a second.</p>
+<div class="row"><button class="go" id="send">Send the signal</button></div>
+<div class="row" id="sc"></div><div class="panel" id="sp" aria-live="polite"></div></div>
+<figure><svg id="sig" viewBox="0 0 380 400" role="group" aria-label="Path of the nerve signal from brain to thigh muscle"></svg>
+<figcaption>Notice the gap in the circle. Electricity stops there, and a chemical carries the message across. Your body is drawn to scale. The circle is hugely magnified, and the trip is slowed way down.</figcaption></figure>
+</div></section>
+<section class="slide white" data-test="ex2"><div class="in narrow"><div class="ex" id="ex2"></div></div></section>
+
+<section class="slide tint"><div class="in two">
+<div><p class="kick">Topic 3 of 6</p><h2>Tiny ropes slide inside the muscle</h2>
+<p>Each muscle fiber is packed with repeating units called <b>sarcomeres</b>. Inside, thick ropes of <b>myosin</b> grab thin ropes of <b>actin</b> and haul them toward the middle.</p>
+<p>It takes two things. Switch each one on and off and watch.</p>
+<div class="row"><button id="ca" aria-pressed="false">Calcium: off</button><button id="atp" aria-pressed="true">ATP energy: on</button></div>
+<div class="panel" id="fp" aria-live="polite"></div></div>
+<figure><svg id="sar" viewBox="0 0 380 270" role="img" aria-label="One sarcomere: thin actin filaments sliding between thick myosin filaments"></svg>
+<figcaption>Notice that no rope gets shorter. The unit shrinks because the ropes overlap more. On the way down in a squat, the heads keep gripping while your weight stretches the unit back out. Lengths are to scale (a micrometer is a thousandth of a millimeter). Thickness is exaggerated so you can see the ropes.</figcaption></figure>
+</div></section>
+
+<section class="slide tint"><div class="in two">
+<figure><div class="pic"><img alt="Microscope photo of skeletal muscle: long parallel pink fibers dotted with dark nuclei, one fiber highlighted in red" src="img/muscle-fibers.jpg" width="552" height="487" style="height:auto">
+<button id="h0" style="right:3%;top:52%">One fiber</button><button id="h1" style="left:4%;top:42%">Nuclei</button></div>
+<figcaption>Notice the long stripes running side by side. This is real skeletal muscle under a microscope, stained pink.</figcaption></figure>
+<div><p class="kick">Topic 3 of 6 · The real thing</p><h2>What muscle really looks like</h2><p>Tap the labels on the photo.</p><div class="panel" id="hp" aria-live="polite"></div></div>
+</div></section>
+<section class="slide tint" data-test="ex3"><div class="in narrow"><div class="ex" id="ex3"></div></div></section>
+
+<section class="slide white"><div class="in two flip">
+<div><p class="kick">Topic 4 of 6</p><h2>Your heart and lungs deliver</h2>
+<p>Working muscle burns through oxygen and fuel. So the small arteries feeding it, the <b>arterioles</b>, widen, and your heart pumps faster and harder.</p>
+<label for="eff" id="efl">Effort: resting</label><input type="range" id="eff" min="0" max="100" value="0">
+<p><span class="big" id="shr">20%</span> <span id="shl"></span></p>
+<div class="row" id="bc"></div><div class="panel" id="bp" aria-live="polite"></div></div>
+<figure><svg id="flo" viewBox="0 0 380 400" role="group" aria-label="Blood circulating between heart, lungs, leg muscles and other organs"></svg>
+<figcaption>Notice where the dots go as you raise the effort: more of them take the leg route, and red turns to blue as muscle takes the oxygen.</figcaption></figure>
+</div></section>
+<section class="slide white" data-test="ex4"><div class="in narrow"><div class="ex" id="ex4"></div></div></section>
+
+<section class="slide white"><div class="in">
+<p class="kick">Topic 5 of 6</p><h2>Three ways to refill ATP</h2>
+<p>A muscle stores only a few seconds of ATP, so it keeps remaking it. The three systems overlap, but each has its moment. Tap one.</p>
+<div class="two"><div class="fuel" id="fc"></div><div class="panel" id="ep" aria-live="polite"></div></div>
+<p class="small" style="margin-top:14px">Notice how the bars trade off: the fastest system runs out first, and the slowest one lasts for hours.</p>
+</div></section>
+<section class="slide white" data-test="ex5"><div class="in narrow"><div class="ex" id="ex5"></div></div></section>
+
+<section class="slide tint"><div class="in two">
+<div><p class="kick">Topic 6 of 6</p><h2>One squat, five systems</h2>
+<p>Nothing here works alone. Tap a system to see what it hands to the others.</p>
+<div class="panel" id="lp" aria-live="polite"></div></div>
+<figure><svg id="loop" viewBox="0 0 380 370" role="group" aria-label="Diagram of how five body systems connect in a squat"></svg>
+<figcaption>Notice that muscles sit in the middle of the traffic, with messages, oxygen and force all passing through.</figcaption></figure>
+</div></section>
+<section class="slide tint" data-test="ex6"><div class="in narrow"><div class="ex" id="ex6"></div></div></section>
+
+<section class="slide white"><div class="in narrow">
+<div id="quiz"></div>
+<p class="small" style="margin-top:36px">Your squat figure, the body in the nerve drawing and the rope lengths in the muscle fiber are drawn to scale, using typical body proportions for 6′2″. Zoomed circles, the blood-flow map and the five-systems map are not to scale. Microscope photo: University of Michigan Medical School, via OpenStax Anatomy and Physiology, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cropped, label lines removed. Facts checked against <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation">OpenStax on muscle contraction</a>, <a href="https://med.libretexts.org/Courses/James_Madison_University/A_and_P_for_STEM_Educators/24%3A_Cardiovascular_System-_Blood_Vessels/24.08%3A_Blood_Flow_Through_the_Body/24.8C%3A_Blood_Flow_in_Skeletal_Muscle">LibreTexts on muscle blood flow</a> and <a href="https://blog.nasm.org/biomechanics-of-the-squat">NASM on the squat</a>.</p>
+</div></section>
+
+</main>
+<div class="nav"><button id="back">Back</button><span id="count"></span><button class="go" id="next">Next</button></div>
+<script type="module" src="js/quest-1.js"></script>
+</body>
+</html>
