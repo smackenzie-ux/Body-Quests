@@ -204,20 +204,41 @@ let prev=0;const tick=n=>{const dt=Math.min(.05,(n-prev)/1000);prev=n;
  if(seen.get('flo')){tm=(tm+dt*lerp(.05,.14,eff))%1;bt+=dt*lerp(6,15,eff);drawDots()}
  requestAnimationFrame(tick)};if(!still)requestAnimationFrame(tick);
 
-/* ---------- heart: tap a side of the textbook illustration ---------- */
+/* ---------- heart and lungs: three stops on two textbook illustrations ---------- */
 {
-// Positions are on the illustration, 1000 units wide. Each side lists its stops in the order blood reaches them.
+// Positions are on each illustration, 1000 units wide. "at" lists the numbered stops in the order blood reaches them.
+// "flow" lists the routes the dots travel: b is blood low in oxygen, r is blood rich in it, m changes from b to r halfway.
 const HS={
- right:{t:'Right side',h:'Right side: the lung pump',area:'300,255 345,215 420,245 435,290 500,330 520,430 545,480 500,570 410,545 335,485 300,400 290,320',
-  at:[[[355,105],[362,528]],[[345,290]],[[432,440]],[[522,166]]],
+ right:{t:'1. Right side',img:0,h:'Right side: the lung pump',
+  area:{right:'300,255 345,215 420,245 435,290 500,330 520,430 545,480 500,570 410,545 335,485 300,400 290,320',left:'520,300 545,215 590,180 645,205 660,260 695,340 710,470 695,555 640,580 575,560 550,480 520,430 505,330'},
+  at:[[[392,96],[392,528]],[[300,300]],[[470,452]],[[545,188]]],
+  flow:[['b','M345 78L343 215C335 270 335 310 360 350C385 390 410 440 430 440C450 440 452 340 458 290C462 250 480 200 500 170C530 148 590 135 645 128'],['b','M352 546L350 500'],['b','M318 142L272 152']],
+  cap:'Notice how thin the muscle is around the right ventricle. You are looking at the heart from the front, so its right side is on the left of the picture. The right lung’s artery passes behind the aorta, so its dots disappear there.',
   x:['<b>1.</b> Two big veins, the superior and inferior <b>vena cava</b>, bring back blood that has dropped off its oxygen around your body.','<b>2.</b> It collects in the <b>right atrium</b>.','<b>3.</b> It passes through the tricuspid valve into the <b>right ventricle</b>.','<b>4.</b> The ventricle squeezes it up the <b>pulmonary trunk</b>, which splits to carry it to both lungs. The lungs are close by, so this wall is thin.']},
- left:{t:'Left side',h:'Left side: the body pump',area:'520,300 545,215 590,180 645,205 660,260 695,340 710,470 695,555 640,580 575,560 550,480 520,430 505,330',
-  at:[[[668,236],[272,250]],[[592,215]],[[612,432]],[[440,82]]],
+ lungs:{t:'2. Lungs',img:1,h:'The lungs: swap the gases',
+  area:{lungs:'300,255 350,250 385,330 375,400 380,520 330,560 250,600 225,560 235,400 260,300',lungs2:'555,245 610,240 690,300 725,420 735,600 690,580 640,540 625,470 600,400 560,340',right:'375,340 470,335 520,345 600,400 625,480 610,560 520,580 420,560 380,500 355,430'},
+  at:[[[505,372]],[[290,330],[668,330]],[[505,470]]],
+  flow:[['m','M375 390C320 300 240 330 250 430C255 520 330 520 372 412'],['m','M562 330C590 270 680 290 690 400C695 500 650 540 640 480C635 420 600 380 562 348']],
+  cap:'Notice that the heart sits between the two lungs, tipped toward your left, so the trip is only a few inches each way. The dots turn from blue to red as the blood picks up oxygen. The arteries and veins that join heart and lungs run behind the heart, out of sight from the front.',
+  x:['<b>1.</b> The <b>pulmonary trunk</b> leaves the right ventricle and splits into one artery for each lung.','<b>2.</b> Inside the lungs the arteries branch into tiny capillaries wrapped around millions of air sacs, the <b>alveoli</b>. Oxygen moves from the air into your blood. Carbon dioxide moves out, and you breathe it away.','<b>3.</b> The refreshed blood returns through the <b>pulmonary veins</b> to the left side of the heart.','In a squat set, you breathe faster and deeper so each trip through the lungs can load more oxygen.']},
+ left:{t:'3. Left side',img:0,h:'Left side: the body pump',
+  area:{right:'300,255 345,215 420,245 435,290 500,330 520,430 545,480 500,570 410,545 335,485 300,400 290,320',left:'520,300 545,215 590,180 645,205 660,260 695,340 710,470 695,555 640,580 575,560 550,480 520,430 505,330'},
+  at:[[[700,222],[248,292]],[[575,190]],[[648,440]],[[400,150]]],
+  flow:[['r','M668 212L640 212C600 205 580 230 590 270C598 310 610 360 605 420C600 450 570 400 545 350C530 325 520 312 512 305'],['r','M262 262L298 240'],['r','M445 215C425 160 430 110 455 70L470 22']],
+  cap:'Notice how much thicker the muscle is around the left ventricle than the right. The aorta starts behind the blue pulmonary trunk, so the dots disappear there and come out at the top.',
   x:['<b>1.</b> The <b>pulmonary veins</b> bring blood back from both lungs, loaded with fresh oxygen.','<b>2.</b> It collects in the <b>left atrium</b>.','<b>3.</b> It passes through the mitral valve into the <b>left ventricle</b>.','<b>4.</b> The ventricle squeezes it out through the <b>aorta</b> to your whole body, squat muscles included. Its wall is two to three times thicker than the right’s, because it pushes blood all the way to your toes. Both sides still pump the same amount with every beat.']}};
-$('hrt').innerHTML=Object.entries(HS).map(([k,v])=>`<polygon ${B(k,v.t+' of the heart')} points="${v.area}"/>`).join('')+'<g id="hn"></g>';
-const pickSide=k=>{mark($('hc'),k);mark($('hrt'),k);show('hpn',HS[k].h,...HS[k].x);
- $('hn').innerHTML=HS[k].at.map((ps,i)=>ps.map(([x,y])=>`<g class="n" style="animation-delay:${i*.45}s"><circle cx="${x}" cy="${y}" r="19"/><text x="${x}" y="${y+8}">${i+1}</text></g>`).join('')).join('')};
+const NAME={right:'Right side of the heart',left:'Left side of the heart',lungs:'Right lung',lungs2:'Left lung'};
+let view='right',paths=[],ht=0;
+const drawH=dt=>{ht=(ht+dt*90)%60;$('hd').innerHTML=paths.map(([c,p,L])=>{let o='';for(let d=ht%60;d<L;d+=60){const q=p.getPointAtLength(d);o+=`<circle class="d ${c==='m'?(d<L/2?'b':'r'):c}" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="7.5"/>`}return o}).join('')};
+const pickSide=k=>{k=k==='lungs2'?'lungs':k;view=k;const v=HS[k];mark($('hc'),k);$('hi0').hidden=v.img!==0;$('hi1').hidden=v.img!==1;
+ $('hrt').setAttribute('viewBox',v.img?'0 0 1000 796':'0 0 1000 604');$('hcap').textContent=v.cap;show('hpn',v.h,...v.x);
+ $('hrt').innerHTML=Object.entries(v.area).map(([a,pts])=>`<polygon ${B(a,NAME[a])} class="${a===k||(a==='lungs2'&&k==='lungs')?'on':''}" points="${pts}"/>`).join('')
+  +v.flow.map(([c,d],i)=>`<path id="hf${i}" d="${d}" fill="none"/>`).join('')+'<g id="hd"></g>'
+  +v.at.map((ps,i)=>ps.map(([x,y])=>`<g class="n" style="animation-delay:${i*.45}s"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y+8}">${i+1}</text></g>`).join('')).join('');
+ paths=v.flow.map(([c],i)=>[c,$('hf'+i),$('hf'+i).getTotalLength()]);drawH(0)};
 chips($('hc'),HS,pickSide);taps($('hrt'),pickSide);pickSide('right');
+let hOn=false,hPrev=0;new IntersectionObserver(es=>{hOn=es[0].isIntersecting}).observe($('hrt'));
+const hTick=n=>{const dt=Math.min(.05,(n-hPrev)/1000);hPrev=n;if(hOn)drawH(dt);requestAnimationFrame(hTick)};if(!still)requestAnimationFrame(hTick);
 }
 
 /* ---------- mini tests: every card, step and question has more than one wording ---------- */
