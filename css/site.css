@@ -71,3 +71,6 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;bo
 .q b{display:block;font:600 21px/1.15 Fredoka,system-ui,sans-serif;margin:2px 0 6px}.q span{display:block;font-size:15px}.q .tag{font-weight:700}.q.soon{opacity:.75}
 .badge{display:inline-block;border:2px dashed var(--ink);border-radius:99px;padding:4px 12px;font-weight:600;font-size:15px;margin:0 0 12px}.badge.won{border-style:solid;background:var(--nerve);color:#17312a}
 @media(max-width:520px){.bar #where{visibility:hidden}}
+/* ---- heart ---- */
+#hrt [data-k]{cursor:pointer;transition:opacity .25s}#hrt[data-side=right] [data-k=left],#hrt[data-side=left] [data-k=right]{opacity:.28}
+#hrt text{font-size:15px}#hrt .in{fill:#fff;font-size:13px;pointer-events:none}#hrt [role=button]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
