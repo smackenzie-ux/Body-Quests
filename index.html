@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17312a">
+<meta name="apple-mobile-web-app-title" content="Body Quests">
 <title>Body Quests</title>
 <meta name="description" content="A gamified course on how the human body works: 13 quests, each one an everyday moment traced across your body systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +26,11 @@
 <p>Your progress is saved in this browser. The save line is a backup you can paste into a chat to pick up where you left off.</p>
 <output id="save"></output>
 <div class="row"><button id="copy">Copy save line</button><button id="reset">Start over</button></div>
+<h3 style="margin-top:28px">Phone and laptop</h3>
+<p>Each device keeps its own progress. To carry yours across, copy a progress code here, open this page on the other device, and paste it in.</p>
+<div class="row"><button id="code">Copy progress code</button></div>
+<div class="row"><input id="paste" aria-label="Paste a progress code" placeholder="Paste a progress code" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="load">Load it</button></div>
+<p class="fb" id="codefb" role="status"></p>
 <p class="small">How scoring works: 25 XP for each final question you get right on the first try, a new level every 100 XP, and a badge for each finished unit. Missed questions come back reworded, and the topics return in later review rounds.</p>
 </div></section>
 <script type="module" src="js/home.js"></script>

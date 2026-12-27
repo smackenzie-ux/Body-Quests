@@ -72,11 +72,21 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;bo
 .badge{display:inline-block;border:2px dashed var(--ink);border-radius:99px;padding:4px 12px;font-weight:600;font-size:15px;margin:0 0 12px}.badge.won{border-style:solid;background:var(--nerve);color:#17312a}
 @media(max-width:520px){.bar #where{visibility:hidden}}
 /* ---- heart: a textbook illustration with a tappable overlay ---- */
-.pic.heart{max-width:640px;background:#fff;border-radius:18px;overflow:hidden}.pic.heart img{border-radius:0}
-#hrt{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
+#hrt{max-width:640px;border-radius:18px;background:#fff;overflow:hidden}
 #hrt polygon{fill:transparent;stroke:transparent;stroke-width:5;stroke-linejoin:round;cursor:pointer;outline:none}
 #hrt polygon.on{fill:#f2b70522;stroke:#f2b705}#hrt polygon:focus-visible{stroke:#3f7fd6}
-#hrt .n circle{fill:#f2b705;stroke:#17312a;stroke-width:3}.pic.heart img[hidden]{display:none}#hrt .n text{fill:#17312a;font:700 22px Figtree,system-ui,sans-serif;text-anchor:middle}
+#hrt .n circle{fill:#f2b705;stroke:#17312a;stroke-width:3}#hrt .n text{fill:#17312a;font:700 22px Figtree,system-ui,sans-serif;text-anchor:middle}
 #hrt .d{pointer-events:none;stroke-width:3}#hrt .d.b{fill:#cfe6ff;stroke:#0b2f6b}#hrt .d.r{fill:#ffe1da;stroke:#7a1010}
 #hrt .n{animation:pop .4s ease backwards;transform-box:fill-box;transform-origin:center;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#hrt .n{animation:none}}
+/* ---- phone: keep each picture on screen, pinned under the top bar, while its text and controls scroll ---- */
+.slide{--sbg:var(--bg)}.slide.tint{--sbg:var(--soft)}
+#paste{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;flex:1 1 12em;padding:8px 10px;border-radius:12px;border:2px solid var(--btn);background:var(--bg);color:var(--ink)}
+@media(max-width:679px){
+.slide.on{padding-top:0;padding-bottom:96px}.slide.on>.in{padding-top:18px}
+.two>figure{display:contents}
+.two>figure>:first-child{order:-2;position:sticky;top:46px;z-index:5;background:var(--sbg);box-shadow:0 0 0 8px var(--sbg);width:100%;height:40dvh;max-width:none}
+.two>figure>:first-child{margin-bottom:10px}.two>figure>#hrt{background:#fff;width:auto;max-width:100%;justify-self:center;box-shadow:-45vw 0 0 var(--sbg),45vw 0 0 var(--sbg),0 0 0 8px var(--sbg)}.two>figure>figcaption{order:-1;margin:0}
+.two>figure>.pic img{height:40dvh;object-fit:cover}
+h2{font-size:26px}body{font-size:16px}
+}

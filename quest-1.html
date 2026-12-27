@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17312a">
+<meta name="apple-mobile-web-app-title" content="Body Quests">
 <title>Quest 1: The squat · Body Quests</title>
 <meta name="description" content="One squat, traced through your brain, nerves, muscles, heart and lungs. Slides, mini tests and a final quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,10 +27,10 @@
 
 <section class="slide tint"><div class="in two">
 <div><p class="kick">Topic 1 of 6</p><h2>Muscles brake, then lift</h2>
-<p>That’s you in the drawing, to scale at 6′2″. Move the slider, or tap any muscle to see its job.</p>
+<p>That’s you in the drawing, to scale at 6′2″. Move the slider, and tap a muscle or its name to see its job.</p>
 <label for="depth" id="phase">Standing tall</label><input type="range" id="depth" min="0" max="100" value="0">
 <div class="row"><button class="go" id="rep">Do a rep</button><span id="tally" role="status"></span></div>
-<div class="panel" id="mp" aria-live="polite"></div>
+<div class="row" id="mc"></div><div class="panel" id="mp" aria-live="polite"></div>
 <p style="margin-top:16px">Your legs lift most of your body weight: everything except your shins and feet, which barely rise. Your long femurs (thigh bones) carry your hips far behind your feet, so you lean well forward to keep your weight over them. Your back muscles hold that lean steady.</p>
 <div class="row"><label for="lb">Your weight in lb, to see the load:</label><input id="lb" inputmode="decimal" autocomplete="off" style="font:600 16px Figtree,sans-serif;min-height:44px;width:6em;padding:8px 10px;border-radius:12px;border:2px solid var(--btn);background:var(--bg);color:var(--ink)"></div>
 <p class="small">Optional. It is saved only in this browser and is never sent anywhere. The drawing uses typical proportions for your height, except for thigh bones about 21 inches long, roughly 15% longer than average. The ruler beside you is in feet.</p></div>
@@ -69,9 +71,7 @@
 <div><p class="kick">Topic 4 of 6</p><h2>Your heart is two pumps</h2>
 <p>Your heart and lungs work as a team. The heart is really two pumps sharing one wall: one sends blood to your lungs, the other sends it to the rest of you. Follow the blood through all three stops, or tap the picture.</p>
 <div class="row" id="hc"></div><div class="panel" id="hpn" aria-live="polite"></div></div>
-<figure><div class="pic heart"><img id="hi0" alt="Textbook illustration of the heart cut open from the front, showing the four chambers, the valves and the large vessels, each labeled" src="img/heart.jpg" width="1200" height="725" style="height:auto">
-<img id="hi1" hidden alt="Textbook illustration of the open chest from the front: the heart sits between the right and left lungs, inside the ribs and above the diaphragm" src="img/chest.jpg" width="1200" height="956" style="height:auto">
-<svg id="hrt" viewBox="0 0 1000 604" role="group" aria-label="Tappable heart and lungs"></svg></div>
+<figure><svg id="hrt" viewBox="0 0 1000 604" role="group" aria-label="Textbook illustrations of the heart cut open from the front, and of the heart sitting between the lungs, with tappable parts"></svg>
 <figcaption id="hcap"></figcaption></figure>
 </div></section>
 

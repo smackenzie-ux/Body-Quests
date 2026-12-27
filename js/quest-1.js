@@ -98,8 +98,8 @@ const drawSquat=()=>{
  document.querySelectorAll('#sq .ring').forEach(p=>{const k=p.parentNode.dataset.k;p.setAttribute('fill',moving&&(k==='quads'||k==='glutes'||k===mus)?'var(--mus)':'var(--dim)')});
  $('phase').textContent=depth<.03?'Standing tall':depth>.97?'At the bottom':dir>0?'On the way down':'On the way up';
 };
-const pickM=k=>{mus=k;mark($('sq'),k);const m=M[k];show('mp',m.t,'<b>Pulls:</b> '+m.p,'<b>Down:</b> '+m.d,'<b>Up:</b> '+m.u);drawSquat()};
-taps($('sq'),pickM);pickM('quads');
+const pickM=k=>{mus=k;mark($('sq'),k);mark($('mc'),k);const m=M[k];show('mp',m.t,'<b>Pulls:</b> '+m.p,'<b>Down:</b> '+m.d,'<b>Up:</b> '+m.u);drawSquat()};
+chips($('mc'),M,pickM);taps($('sq'),pickM);pickM('quads');
 let repId=0;
 $('depth').addEventListener('input',e=>{repId++;$('rep').textContent='Do a rep';const v=e.target.value/100;dir=v>=depth?1:-1;depth=v;drawSquat()});
 $('rep').addEventListener('click',()=>{const id=++repId,t0=performance.now();$('rep').textContent='Squatting…';
@@ -228,15 +228,16 @@ const HS={
   cap:'Notice how much thicker the muscle is around the left ventricle than the right. The aorta starts behind the blue pulmonary trunk, so the dots disappear there and come out at the top.',
   x:['<b>1.</b> The <b>pulmonary veins</b> bring blood back from both lungs, loaded with fresh oxygen.','<b>2.</b> It collects in the <b>left atrium</b>.','<b>3.</b> It passes through the mitral valve into the <b>left ventricle</b>.','<b>4.</b> The ventricle squeezes it out through the <b>aorta</b> to your whole body, squat muscles included. Its wall is two to three times thicker than the right’s, because it pushes blood all the way to your toes. Both sides still pump the same amount with every beat.']}};
 const NAME={right:'Right side of the heart',left:'Left side of the heart',lungs:'Right lung',lungs2:'Left lung'};
+const IMG=[['img/heart.jpg',604,'235 0 500 604'],['img/chest.jpg',796,'130 130 740 610']],small=matchMedia('(max-width:679px)');
 let view='right',paths=[],ht=0;
 const drawH=dt=>{ht=(ht+dt*90)%60;$('hd').innerHTML=paths.map(([c,p,L])=>{let o='';for(let d=ht%60;d<L;d+=60){const q=p.getPointAtLength(d);o+=`<circle class="d ${c==='m'?(d<L/2?'b':'r'):c}" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="7.5"/>`}return o}).join('')};
-const pickSide=k=>{k=k==='lungs2'?'lungs':k;view=k;const v=HS[k];mark($('hc'),k);$('hi0').hidden=v.img!==0;$('hi1').hidden=v.img!==1;
- $('hrt').setAttribute('viewBox',v.img?'0 0 1000 796':'0 0 1000 604');$('hcap').textContent=v.cap;show('hpn',v.h,...v.x);
- $('hrt').innerHTML=Object.entries(v.area).map(([a,pts])=>`<polygon ${B(a,NAME[a])} class="${a===k||(a==='lungs2'&&k==='lungs')?'on':''}" points="${pts}"/>`).join('')
+const pickSide=k=>{k=k==='lungs2'?'lungs':k;view=k;const v=HS[k];mark($('hc'),k);const [src,ih,crop]=IMG[v.img];
+ $('hrt').setAttribute('viewBox',small.matches?crop:`0 0 1000 ${ih}`);$('hcap').textContent=v.cap;show('hpn',v.h,...v.x);
+ $('hrt').innerHTML=`<rect width="1000" height="${ih}" fill="#fff"/><image href="${src}" width="1000" height="${ih}"/>`+Object.entries(v.area).map(([a,pts])=>`<polygon ${B(a,NAME[a])} class="${a===k||(a==='lungs2'&&k==='lungs')?'on':''}" points="${pts}"/>`).join('')
   +v.flow.map(([c,d],i)=>`<path id="hf${i}" d="${d}" fill="none"/>`).join('')+'<g id="hd"></g>'
   +v.at.map((ps,i)=>ps.map(([x,y])=>`<g class="n" style="animation-delay:${i*.45}s"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y+8}">${i+1}</text></g>`).join('')).join('');
  paths=v.flow.map(([c],i)=>[c,$('hf'+i),$('hf'+i).getTotalLength()]);drawH(0)};
-chips($('hc'),HS,pickSide);taps($('hrt'),pickSide);pickSide('right');
+chips($('hc'),HS,pickSide);taps($('hrt'),pickSide);pickSide('right');small.addEventListener('change',()=>pickSide(view));
 let hOn=false,hPrev=0;new IntersectionObserver(es=>{hOn=es[0].isIntersecting}).observe($('hrt'));
 const hTick=n=>{const dt=Math.min(.05,(n-hPrev)/1000);hPrev=n;if(hOn)drawH(dt);requestAnimationFrame(hTick)};if(!still)requestAnimationFrame(hTick);
 }

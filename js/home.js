@@ -1,5 +1,5 @@
 // Course home: totals, the quest list, badges and the save line.
-import { load, clear, totals, saveLine } from './store.js';
+import { load, save, clear, totals, saveLine } from './store.js';
 import { UNITS } from './course.js';
 
 const $ = id => document.getElementById(id);
@@ -37,4 +37,24 @@ let armed = false;
 $('reset').onclick = () => {
   if (!armed) { armed = true; $('reset').textContent = 'Tap again to erase all progress'; return; }
   clear(); location.reload();
+};
+
+// Carry progress between devices: the code is this browser's saved progress, packed into text.
+const pack = () => 'BQ1.' + btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+const unpack = text => {
+  const m = text.trim().match(/^BQ1\.([A-Za-z0-9+/=]+)$/);
+  if (!m) return null;
+  try {
+    const s = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+    return s && typeof s === 'object' && s.quests && typeof s.quests === 'object' ? { quests: s.quests } : null;
+  } catch { return null; }
+};
+$('code').onclick = async () => {
+  try { await navigator.clipboard.writeText(pack()); $('codefb').textContent = 'Copied. Send it to yourself, then paste it on your other device.'; }
+  catch { $('paste').value = pack(); $('paste').select(); $('codefb').textContent = 'Copy the code from the box.'; }
+};
+$('load').onclick = () => {
+  const s = unpack($('paste').value);
+  if (!s) { $('codefb').textContent = 'That doesn’t look like a progress code. Copy it again from your other device.'; return; }
+  save(s); location.reload();
 };
