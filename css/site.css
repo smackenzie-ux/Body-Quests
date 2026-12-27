@@ -90,3 +90,6 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;bo
 .two>figure>.pic img{height:40dvh;object-fit:cover}
 h2{font-size:26px}body{font-size:16px}
 }
+/* ---- which rope is which ---- */
+.key{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px}.key li{display:flex;gap:12px;align-items:flex-start}
+.sw{flex:none;width:46px;margin-top:9px;border-radius:9px}.sw.my{height:12px;background:var(--mus)}.sw.ac{height:6px;background:var(--blue)}

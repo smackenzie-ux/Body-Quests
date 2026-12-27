@@ -138,20 +138,24 @@ $('send').addEventListener('click',()=>{const id=++sigId,t0=performance.now(),g=
 /* ---------- sarcomere ---------- */
 let ca=false,atp=true,c=0,ph=0;
 const thick=[92,162],thin=[57,127,197];
-const drawSar=()=>{const z=15+c*25,zr=380-z,grip=atp?ca:c>.02||ca;let o='';
+let hl='both';
+const drawSar=()=>{const z=15+c*25,zr=380-z,grip=atp?ca:c>.02||ca;let o=`<g opacity="${hl==='myosin'?.2:1}">`;
  for(const y of thin){for(const [a,b] of[[z,z+150],[zr-150,zr]]){o+=`<path d="M${a} ${y}H${b}" stroke="var(--blue)" stroke-width="8" stroke-linecap="round"/>`;if(ca)for(let i=0;i<6;i++)o+=`<circle cx="${a+15+i*24}" cy="${y}" r="4.5" fill="var(--nerve)" stroke="var(--ink)" stroke-width="1"/>`}}
+ o+=`</g><g opacity="${hl==='actin'?.2:1}">`;
  for(const y of thick){for(let i=0;i<4;i++)for(const s of[-1,1])for(const v of[-1,1]){
    const x=190+s*(24+i*19),p=(ph+i*.27+(v>0?.4:0))%1,hold=grip&&(!atp||p<.6),w=atp&&ca?(p<.6?lerp(1,-1,p/.6):lerp(-1,1,(p-.6)/.4)):atp?.7:-.5,len=hold?31:20;
    o+=`<path d="M${x} ${y}L${x+s*w*7} ${y+v*len}" stroke="var(--mus)" stroke-width="4" stroke-linecap="round"/><circle cx="${x+s*w*7}" cy="${y+v*(len-3)}" r="5" fill="var(--mus)"/>`}
   o+=`<path d="M88 ${y}H292" stroke="var(--mus)" stroke-width="13" stroke-linecap="round"/>`}
+ o+='</g>';
  for(const x of[z,zr])o+=`<path d="M${x} 40V214" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>`;
- $('sar').innerHTML=`<text x="${z}" y="26" text-anchor="${c>.4?'middle':'start'}" ${c>.4?'':'dx="-12"'}>Z disc</text><text x="190" y="26" text-anchor="middle" style="fill:var(--mus)">Myosin (thick)</text><text x="${zr}" y="26" text-anchor="${c>.4?'middle':'end'}" ${c>.4?'':'dx="12"'}>Z disc</text>${o}
- <text x="${z+10}" y="222" style="fill:var(--blue)">Actin (thin)</text><path d="M${z} 236v12M${zr} 236v12M${z} 242H${zr}" stroke="var(--ink)" stroke-width="2" fill="none"/><text x="190" y="264" text-anchor="middle">One sarcomere: about ${(2.8-.4*c).toFixed(1)} micrometers</text>`};
+ $('sar').innerHTML=`<text x="${z}" y="26" text-anchor="${c>.4?'middle':'start'}" ${c>.4?'':'dx="-12"'}>Z disc</text><text x="190" y="26" text-anchor="middle" style="fill:var(--mus)">Myosin: thick, with heads</text><path d="M190 32V${thick[0]-9}" stroke="var(--mus)" stroke-width="2"/><text x="${zr}" y="26" text-anchor="${c>.4?'middle':'end'}" ${c>.4?'':'dx="12"'}>Z disc</text>${o}
+ <text x="${z+10}" y="232" style="fill:var(--blue)">Actin: thin, fixed to the Z disc</text><path d="M${z+40} 218V${thin[thin.length-1]+6}" stroke="var(--blue)" stroke-width="2"/><path d="M${z} 240v12M${zr} 240v12M${z} 246H${zr}" stroke="var(--ink)" stroke-width="2" fill="none"/><text x="190" y="268" text-anchor="middle">One sarcomere: about ${(2.8-.4*c).toFixed(1)} micrometers</text>`};
 const say=()=>{$('ca').textContent='Calcium: '+(ca?'on':'off');$('atp').textContent='ATP energy: '+(atp?'on':'off');$('ca').setAttribute('aria-pressed',ca);$('atp').setAttribute('aria-pressed',atp);
  atp?ca?show('fp','Pulling','The nerve signal released <b>calcium</b>, which uncovers the grip spots on actin. Myosin heads grab, pull, let go and grab again.'):show('fp','Resting','No calcium, so the grip spots stay covered. The heads are loaded and ready but can’t grab. Try switching calcium on.')
  :(ca||c>.02)?show('fp','Locked','Surprise: <b>ATP</b> is what lets a head let go. Without it, the heads stay stuck on. That is why a body stiffens after death, called rigor mortis. In a living squat, you tire long before this.'):show('fp','Out of energy','Nothing is gripping yet. Switch calcium on and see what happens without ATP.')};
 $('ca').addEventListener('click',()=>{ca=!ca;say();if(still)settle()});$('atp').addEventListener('click',()=>{atp=!atp;say();if(still)settle()});
 const settle=()=>{if(atp)c=ca?1:0;drawSar()};say();drawSar();
+const HL={both:{t:'Show both'},myosin:{t:'Only myosin'},actin:{t:'Only actin'}},pickHL=k=>{hl=k;mark($('hl'),k);drawSar()};chips($('hl'),HL,pickHL);pickHL('both');
 
 /* ---------- blood ---------- */
 const F={
