@@ -49,6 +49,9 @@ export function quest(cfg) {
   const state = load();
   const st = state.quests[cfg.id] ??= {};
   st.mini ??= {};   // finished mini tests
+  st.pred ??= {};   // predictions made before each topic
+  st.try ??= {};    // guided steps ticked off on each slide
+  st.rate ??= {};   // how close each spoken explanation was to the model answer
   st.vars ??= {};   // how many times each final question was missed, which picks its wording
   const keep = () => save(state);
   const slides = [...document.querySelectorAll('.slide')];
@@ -78,7 +81,60 @@ export function quest(cfg) {
   };
   $('back').onclick = () => go(at - 1);
   $('next').onclick = () => go(at + 1);
-  document.addEventListener('click', e => { if (e.target.closest('[data-next]')) go(at + 1); });
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) return go(at + 1);
+    const jump = e.target.closest('[data-goto]');
+    if (jump) { const i = slides.findIndex(s => s.id === jump.dataset.goto); if (i >= 0) go(i); }
+  });
+
+  /* ---------- predict first: a question before the topic, answered by the mini test ---------- */
+  const predicts = cfg.predict || {};
+  const drawPredict = key => {
+    const el = document.querySelector(`[data-predict="${key}"]`), p = predicts[key], got = st.pred[key];
+    if (!el) return;
+    el.innerHTML = got == null
+      ? `<p class="kick">Predict first · no score</p><p><b>${p.q}</b></p><div class="stack">${p.opts.map((o, j) => `<button data-j="${j}">${o}</button>`).join('')}</div>`
+      : `<p class="kick">Prediction locked in</p><p><b>${p.q}</b></p><p>You said: “${p.opts[got]}” Now explore this slide and see whether you still agree. The mini test will settle it.</p>`;
+    el.onclick = ev => {
+      const b = ev.target.closest('[data-j]');
+      if (!b) return;
+      st.pred[key] = +b.dataset.j; keep(); drawPredict(key);
+    };
+  };
+  Object.keys(predicts).forEach(drawPredict);
+  const verdict = e => {
+    const key = Object.keys(predicts).find(k => predicts[k].mini === e.id), p = predicts[key];
+    if (!p || st.pred[key] == null) return '';
+    return st.pred[key] === p.a
+      ? `<p><b>Your prediction held up:</b> “${p.opts[p.a]}”</p>`
+      : `<p><b>You predicted</b> “${p.opts[st.pred[key]]}” <b>It turned out to be</b> “${p.opts[p.a]}” Changing your mind is what learning looks like.</p>`;
+  };
+
+  /* ---------- try this: guided steps that tick themselves off as you do them ---------- */
+  const tasks = cfg.tasks || {}, tapped = {};
+  const drawTry = key => {
+    const el = document.querySelector(`[data-try="${key}"]`), done = st.try[key] || [];
+    if (el) el.innerHTML = `<p class="kick">Try this</p><ul>${tasks[key].map((t, i) => `<li class="${done[i] ? 'done' : ''}"><span aria-hidden="true">${done[i] ? '✓' : '○'}</span> ${t.t}${done[i] ? '<span class="sr"> (done)</span>' : ''}</li>`).join('')}</ul>`;
+  };
+  const checkTry = ev => {
+    if (!ev.target.closest) return;
+    for (const [key, list] of Object.entries(tasks)) list.forEach((t, i) => {
+      if (t.ev !== ev.type || (st.try[key] || [])[i]) return;
+      const hit = ev.target.closest(t.sel);
+      if (!hit || (t.min != null && +hit.value < t.min)) return;
+      if (t.all) {
+        const k = ev.target.closest('[data-k]')?.dataset.k;
+        if (!k) return;
+        (tapped[key + i] ??= new Set()).add(k);
+        if (tapped[key + i].size < t.all) return;
+      }
+      (st.try[key] ??= [])[i] = 1; keep(); drawTry(key);
+      celebrate(document.querySelector(`[data-try="${key}"]`), 'spark');
+    });
+  };
+  Object.keys(tasks).forEach(drawTry);
+  document.addEventListener('click', checkTry, true);
+  document.addEventListener('input', checkTry, true);
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,button,select,textarea,[role=button],a')) return;
     if (e.key === 'ArrowRight' && !$('next').disabled && !$('next').hidden) go(at + 1);
@@ -86,7 +142,7 @@ export function quest(cfg) {
   });
 
   /* ---------- mini tests ---------- */
-  const frame = (e, body) => `<p class="kick">Mini test ${e.n} of ${cfg.mini.length} · ${e.kind}</p><h2>${e.title}</h2>${body}<p class="fb" role="status"></p>`;
+  const frame = (e, body) => `<p class="kick">Mini test ${e.n} of ${cfg.mini.length} · ${e.kind}</p><h2>${e.title}</h2>${e.lead || ''}${body}<p class="fb" role="status"></p>`;
   const tell = (el, text, good) => {
     const fb = el.querySelector('.fb');
     fb.textContent = text;
@@ -96,8 +152,18 @@ export function quest(cfg) {
   const right = el => { streak++; celebrate(el, 'spark'); return pick(YES) + (streak > 2 ? ` ${streak} in a row!` : ''); };
   const wrong = () => { streak = 0; };
   const summary = (el, e, msg) => {
-    el.onclick = el.onkeydown = null;
-    el.innerHTML = `<p class="kick">Mini test ${e.n} of ${cfg.mini.length} · done ✓</p><h2>${e.title}</h2><p class="pop"><b>${msg}</b> ${e.why}</p><div class="row"><button class="go" data-next>Next slide</button><button data-again>Try it again</button></div>`;
+    el.onkeydown = null;
+    const explain = e.explain ? `<div class="why"><p class="kick">Explain it · in your own words</p><p><b>${e.explain.q}</b></p><p class="small">Say your answer out loud or in your head first. Then compare.</p><button data-show>Compare with a model answer</button><div hidden><p>${e.explain.a}</p><p class="small">How close were you?</p><div class="row">${['Got it', 'Partly', 'Not yet'].map((r, i) => `<button data-rate="${i}" aria-pressed="${st.rate[e.id] === i}">${r}</button>`).join('')}</div><p class="fb" role="status"></p></div></div>` : '';
+    el.innerHTML = `<p class="kick">Mini test ${e.n} of ${cfg.mini.length} · done ✓</p><h2>${e.title}</h2><p class="pop"><b>${msg}</b> ${e.why}</p>${verdict(e)}${explain}<div class="row"><button class="go" data-next>Next slide</button><button data-again>Try it again</button></div>`;
+    el.onclick = ev => {
+      const show = ev.target.closest('[data-show]'), rate = ev.target.closest('[data-rate]');
+      if (show) { show.hidden = true; show.nextElementSibling.hidden = false; }
+      if (rate) {
+        st.rate[e.id] = +rate.dataset.rate; keep();
+        el.querySelectorAll('[data-rate]').forEach(b => b.setAttribute('aria-pressed', b === rate));
+        el.querySelector('.why .fb').textContent = ['Lovely. Explaining it yourself is what makes it stick.', 'Good. Read the model answer once more, then move on.', 'No problem. Go back a slide and try the picture again before moving on.'][st.rate[e.id]];
+      }
+    };
     el.querySelector('[data-again]').onclick = () => { RUN[e.type](el, e); tell(el, ''); };
   };
   const finish = (el, e, msg) => {

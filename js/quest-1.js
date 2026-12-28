@@ -108,8 +108,8 @@ $('rep').addEventListener('click',()=>{const id=++repId,t0=performance.now();$('
 /* ---------- signal ---------- */
 const S={
  brain:{t:'Brain',x:'The <b>motor cortex</b>, a strip across the top of your brain, plans the move and fires off the order.'},
- cord:{t:'Spinal cord',x:'The main cable. The order travels down it and is handed to motor neurons that leave for your legs. It is only about 18 inches long and ends above your waist.'},
- nerve:{t:'Motor neuron',x:'One neuron plus all the fibers it controls is a <b>motor unit</b>. For a heavier squat, your body switches on more of them. This one cell’s fiber runs about 17 inches, from your lower back to your thigh.'},
+ cord:{t:'Spinal cord',x:'The main cable. The order travels down it and is handed to motor neurons that leave for your legs. It is only about 18 inches long and ends near the bottom of your ribs.'},
+ nerve:{t:'Motor neuron',x:'One neuron plus all the fibers it controls is a <b>motor unit</b>. For a heavier squat, your body switches on more of them. This one cell’s fiber runs from your lower back to your thigh, about 17 inches on someone your height (an estimate).'},
  gap:{t:'The gap',x:'The nerve ending releases a chemical, <b>acetylcholine</b>. It drifts across to the muscle and starts a new electrical pulse there. The real gap is about 50 nanometers wide, far too small to see with an ordinary microscope.'},
  back:{t:'Report back',x:'Stretch sensors in your muscles and joints report your position. With your inner ear and eyes, they let your brain fix wobbles as you move.'}};
 $('sig').innerHTML=`<circle cx="102" cy="43" r="31" fill="var(--soft)"/><path d="M84 62H110V104H84z" fill="var(--soft)"/>
@@ -149,7 +149,7 @@ const drawSar=()=>{const z=15+c*25,zr=380-z,grip=atp?ca:c>.02||ca;let o=`<g opac
  o+='</g>';
  for(const x of[z,zr])o+=`<path d="M${x} 40V214" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>`;
  $('sar').innerHTML=`<text x="${z}" y="26" text-anchor="${c>.4?'middle':'start'}" ${c>.4?'':'dx="-12"'}>Z disc</text><text x="190" y="26" text-anchor="middle" style="fill:var(--mus)">Myosin: thick, with heads</text><path d="M190 32V${thick[0]-9}" stroke="var(--mus)" stroke-width="2"/><text x="${zr}" y="26" text-anchor="${c>.4?'middle':'end'}" ${c>.4?'':'dx="12"'}>Z disc</text>${o}
- <text x="${z+10}" y="232" style="fill:var(--blue)">Actin: thin, fixed to the Z disc</text><path d="M${z+40} 218V${thin[thin.length-1]+6}" stroke="var(--blue)" stroke-width="2"/><path d="M${z} 240v12M${zr} 240v12M${z} 246H${zr}" stroke="var(--ink)" stroke-width="2" fill="none"/><text x="190" y="268" text-anchor="middle">One sarcomere: about ${(2.8-.4*c).toFixed(1)} micrometers</text>`};
+ <text x="${z+10}" y="232" style="fill:var(--blue)">Actin: thin, fixed to the Z disc</text><path d="M${z+40} 218V${thin[thin.length-1]+6}" stroke="var(--blue)" stroke-width="2"/><path d="M${z} 240v12M${zr} 240v12M${z} 246H${zr}" stroke="var(--ink)" stroke-width="2" fill="none"/><text x="190" y="268" text-anchor="middle">${c<.03?'One sarcomere: about 2 micrometers at rest':`Now about ${Math.round(c*14)}% shorter`}</text>`};
 const say=()=>{$('ca').textContent='Calcium: '+(ca?'on':'off');$('atp').textContent='ATP energy: '+(atp?'on':'off');$('ca').setAttribute('aria-pressed',ca);$('atp').setAttribute('aria-pressed',atp);
  atp?ca?show('fp','Pulling','The nerve signal released <b>calcium</b>, which uncovers the grip spots on actin. Myosin heads grab, pull, let go and grab again.'):show('fp','Resting','No calcium, so the grip spots stay covered. The heads are loaded and ready but can’t grab. Try switching calcium on.')
  :(ca||c>.02)?show('fp','Locked','Surprise: <b>ATP</b> is what lets a head let go. Without it, the heads stay stuck on. That is why a body stiffens after death, called rigor mortis. In a living squat, you tire long before this.'):show('fp','Out of energy','Nothing is gripping yet. Switch calcium on and see what happens without ATP.')};
@@ -179,7 +179,7 @@ const drawDots=()=>{let o='';const sh=.2+.6*eff,used=22+Math.round(22*eff),dot=(
  const b=still?1:1+.07*Math.max(0,Math.sin(bt));$('beat').setAttribute('transform',`translate(190 172)scale(${b})translate(-190 -172)`)};
 let tm=0,bt=0;
 const setEff=()=>{const w=lerp(7,22,eff),v=lerp(15,8,eff);$('tubes').innerHTML=`<g fill="none" stroke="var(--line)"><path d="M215 170H320V262M60 262V170H165" stroke-width="18"/><path d="M320 262H60" stroke-width="${v}"/><path d="M320 262V350H60V262" stroke-width="${w}"/></g>`;
- $('shr').textContent=(eff>0&&eff<1?'~':'')+Math.round(20+60*eff)+'%';$('shl').textContent=eff===0?'of your blood flow goes to muscle at rest':eff===1?'can go to muscle in hard, whole-body exercise':'an estimate between rest (20%) and all-out (80%)';
+ $('shr').textContent=(eff>0&&eff<1?'~':'')+Math.round(20+60*eff)+'%';$('shl').textContent=eff===0?'or so of your blood flow goes to muscle at rest':eff===1?'can go to muscle in hard, whole-body exercise':'an estimate between rest (20%) and all-out (80%)';
  $('efl').textContent='Effort: '+(eff===0?'resting':eff<.4?'warming up':eff<.8?'working':'all-out');drawDots()};
 $('eff').addEventListener('input',e=>{eff=e.target.value/100;setEff()});
 const pickB=k=>{mark($('flo'),k);mark($('bc'),k);show('bp',F[k].t,F[k].x)};chips($('bc'),F,pickB);taps($('flo'),pickB);setEff();pickB('legs');
@@ -218,19 +218,19 @@ const HS={
   at:[[[392,96],[392,528]],[[300,300]],[[470,452]],[[545,188]]],
   flow:[['b','M345 78L343 215C335 270 335 310 360 350C385 390 410 440 430 440C450 440 452 340 458 290C462 250 480 200 500 170C530 148 590 135 645 128'],['b','M352 546L350 500'],['b','M318 142L272 152']],
   cap:'Notice how thin the muscle is around the right ventricle. You are looking at the heart from the front, so its right side is on the left of the picture. The right lung’s artery passes behind the aorta, so its dots disappear there.',
-  x:['<b>1.</b> Two big veins, the superior and inferior <b>vena cava</b>, bring back blood that has dropped off its oxygen around your body.','<b>2.</b> It collects in the <b>right atrium</b>.','<b>3.</b> It passes through the tricuspid valve into the <b>right ventricle</b>.','<b>4.</b> The ventricle squeezes it up the <b>pulmonary trunk</b>, which splits to carry it to both lungs. The lungs are close by, so this wall is thin.']},
+  x:['<b>1.</b> Two big veins, the superior and inferior <b>vena cava</b>, bring back blood that has dropped off its oxygen around your body.','<b>2.</b> It collects in the <b>right atrium</b>.','<b>3.</b> It passes through the tricuspid valve into the <b>right ventricle</b>.','<b>4.</b> The ventricle squeezes it up the <b>pulmonary trunk</b>, which splits to carry it to both lungs. The lungs are close by and easy to push blood through, so this wall is thin: about 3 to 5 millimeters.']},
  lungs:{t:'2. Lungs',img:1,h:'The lungs: swap the gases',
   area:{lungs:'300,255 350,250 385,330 375,400 380,520 330,560 250,600 225,560 235,400 260,300',lungs2:'555,245 610,240 690,300 725,420 735,600 690,580 640,540 625,470 600,400 560,340',right:'375,340 470,335 520,345 600,400 625,480 610,560 520,580 420,560 380,500 355,430'},
   at:[[[505,372]],[[290,330],[668,330]],[[505,470]]],
   flow:[['m','M375 390C320 300 240 330 250 430C255 520 330 520 372 412'],['m','M562 330C590 270 680 290 690 400C695 500 650 540 640 480C635 420 600 380 562 348']],
-  cap:'Notice that the heart sits between the two lungs, tipped toward your left, so the trip is only a few inches each way. The dots turn from blue to red as the blood picks up oxygen. The arteries and veins that join heart and lungs run behind the heart, out of sight from the front.',
+  cap:'Notice that the heart sits between the two lungs, with its tip pointing toward your left, so the trip to the lungs is a short one. The dots turn from blue to red as the blood picks up oxygen. The arteries and veins that join heart and lungs run behind the heart, out of sight from the front.',
   x:['<b>1.</b> The <b>pulmonary trunk</b> leaves the right ventricle and splits into one artery for each lung.','<b>2.</b> Inside the lungs the arteries branch into tiny capillaries wrapped around millions of air sacs, the <b>alveoli</b>. Oxygen moves from the air into your blood. Carbon dioxide moves out, and you breathe it away.','<b>3.</b> The refreshed blood returns through the <b>pulmonary veins</b> to the left side of the heart.','In a squat set, you breathe faster and deeper so each trip through the lungs can load more oxygen.']},
  left:{t:'3. Left side',img:0,h:'Left side: the body pump',
   area:{right:'300,255 345,215 420,245 435,290 500,330 520,430 545,480 500,570 410,545 335,485 300,400 290,320',left:'520,300 545,215 590,180 645,205 660,260 695,340 710,470 695,555 640,580 575,560 550,480 520,430 505,330'},
   at:[[[700,222],[248,292]],[[575,190]],[[648,440]],[[400,150]]],
   flow:[['r','M668 212L640 212C600 205 580 230 590 270C598 310 610 360 605 420C600 450 570 400 545 350C530 325 520 312 512 305'],['r','M262 262L298 240'],['r','M445 215C425 160 430 110 455 70L470 22']],
   cap:'Notice how much thicker the muscle is around the left ventricle than the right. The aorta starts behind the blue pulmonary trunk, so the dots disappear there and come out at the top.',
-  x:['<b>1.</b> The <b>pulmonary veins</b> bring blood back from both lungs, loaded with fresh oxygen.','<b>2.</b> It collects in the <b>left atrium</b>.','<b>3.</b> It passes through the mitral valve into the <b>left ventricle</b>.','<b>4.</b> The ventricle squeezes it out through the <b>aorta</b> to your whole body, squat muscles included. Its wall is two to three times thicker than the right’s, because it pushes blood all the way to your toes. Both sides still pump the same amount with every beat.']}};
+  x:['<b>1.</b> The <b>pulmonary veins</b> bring blood back from both lungs, loaded with fresh oxygen.','<b>2.</b> It collects in the <b>left atrium</b>.','<b>3.</b> It passes through the mitral valve into the <b>left ventricle</b>.','<b>4.</b> The ventricle squeezes it out through the <b>aorta</b> to your whole body, squat muscles included. Its wall is far thicker than the right’s, which is only about 3 to 5 millimeters, because it pushes blood all the way to your toes. Both sides still pump the same amount with every beat.']}};
 const NAME={right:'Right side of the heart',left:'Left side of the heart',lungs:'Right lung',lungs2:'Left lung'};
 const IMG=[['img/heart.jpg',604,'235 0 500 604'],['img/chest.jpg',796,'130 130 740 610']],small=matchMedia('(max-width:679px)');
 let view='right',paths=[],ht=0;
@@ -258,7 +258,8 @@ const MINI = [
       [['Your core staying tight like a belt', 'Your belly muscles bracing, the same length the whole rep', 'Your core holding your trunk stiff without moving it'], 2],
     ],
     hint: 'Ask yourself: is the muscle getting longer, getting shorter, or holding still while it pulls?',
-    why: 'Longer while pulling is eccentric. Shorter is concentric. Holding steady is isometric.' },
+    why: 'Longer while pulling is eccentric. Shorter is concentric. Holding steady is isometric.',
+    explain: { q: 'Gravity is already pulling you down. So why do your quads have to work on the way down?', a: 'Without them you would simply drop. They pull against gravity while they are being stretched longer, which lets you sink slowly. A muscle working as a brake like this is doing an eccentric contraction.' } },
   { id: 'ex2', type: 'order', kind: 'Put it in order', title: 'Trace the signal’s trip', shuf: [3, 0, 4, 2, 1],
     steps: [
       ['Your motor cortex fires off the order', 'The movement area of your brain starts the message'],
@@ -268,7 +269,16 @@ const MINI = [
       ['A new pulse spreads along the muscle fiber', 'The muscle fiber fires its own electrical pulse'],
     ],
     hint: 'Go back one slide, press “Send the signal” and watch where the dot goes.',
-    why: 'Brain, spinal cord, motor neuron, a chemical across the gap, then the muscle fiber fires.' },
+    why: 'Brain, spinal cord, motor neuron, a chemical across the gap, then the muscle fiber fires.',
+    explain: { q: 'Why does the message need a chemical step at all? Why not electricity the whole way?', a: 'The nerve and the muscle fiber are separate cells with a tiny gap between them. The electrical pulse cannot cross it. So the nerve ending releases acetylcholine, which crosses the gap and starts a brand new pulse in the muscle fiber.' } },
+  { id: 'fb1', type: 'mcq', kind: 'Flashback to topic 1', title: 'Still got it?',
+    v: [
+      { q: 'Standing up out of the squat, your quads get shorter as they pull. Which kind of contraction is that?', opts: ['Eccentric', 'Concentric', 'Isometric'], a: 1 },
+      { q: 'A muscle pulls hard but stays the same length, like your back muscles holding your lean. Which kind of contraction is that?', opts: ['Eccentric', 'Concentric', 'Isometric'], a: 2 },
+      { q: 'A muscle pulls while it is being stretched longer, like your quads on the way down. Which kind of contraction is that?', opts: ['Eccentric', 'Concentric', 'Isometric'], a: 0 },
+    ],
+    hint: 'Is the muscle getting shorter, getting longer, or staying the same length while it pulls?',
+    why: 'Shorter is concentric, longer is eccentric, and the same length is isometric. Pulling that back out of memory after a gap is what makes it last.' },
   { id: 'ex3', type: 'fill', kind: 'Fill in the notes', title: 'How a fiber pulls', extra: ['oxygen', 'tendon'],
     texts: [
       'A nerve signal releases [calcium] inside the muscle fiber. It uncovers the grip spots on [actin]. Then [myosin] heads grab on and pull. Each head needs a fresh [ATP] to let go. As the ropes slide past each other, the [sarcomere] gets shorter.',
@@ -276,7 +286,8 @@ const MINI = [
       'One repeating unit of a muscle fiber is called a [sarcomere]. The “go” switch for contraction is [calcium]. The energy that lets a head let go and reach again is [ATP]. The heads that do the pulling belong to [myosin], and the rope being pulled is [actin].',
     ],
     hint: 'The calcium and ATP switches two slides back show what each one does.',
-    why: 'Calcium is the “go” switch, and ATP powers both the pull and the letting go.' },
+    why: 'Calcium is the “go” switch, and ATP powers both the pull and the letting go.',
+    explain: { q: 'How can a sarcomere get shorter when neither rope gets shorter?', a: 'The myosin heads pull the actin ropes inward from both ends, so the ropes overlap more. The Z discs that the actin is fixed to are dragged closer together. The unit shortens, but each rope keeps its length.' } },
   { id: 'ex4', type: 'num', kind: 'Work it out', title: 'How much blood is that?', tol: 0.06,
     v: [
       { q: 'At rest, your heart pumps about 5 liters of blood a minute, and about 20% of it goes to your muscles. How many liters a minute is that?', a: 1, unit: 'liters a minute' },
@@ -284,7 +295,17 @@ const MINI = [
       { q: 'Partway into a workout, say your heart pumps 10 liters a minute and half of it goes to your muscles. How many liters a minute is that?', a: 5, unit: 'liters a minute' },
     ],
     hint: 'Turn the percent into a fraction, then multiply it by the liters per minute.',
-    why: 'At rest, muscle gets about 1 of your 5 liters a minute. In hard exercise the heart can pump 4 to 5 times as much, and muscle can take about 80% of it.' },
+    why: 'At rest, muscle gets roughly 1 of your 5 liters a minute. In hard exercise the heart can pump 4 to 5 times as much, and muscle can take about 80% of it.',
+    lead: '<div class="worked"><p class="kick">Worked example</p><p>A heart pumps 6 liters a minute, and 25% goes to the kidneys. Step 1: turn the percent into a fraction. 25% is one quarter. Step 2: multiply. One quarter of 6 is <b>1.5 liters a minute</b>. Now your turn.</p></div>',
+    explain: { q: 'Why does the left ventricle need a much thicker wall than the right?', a: 'The right side only pushes blood next door to the lungs, which takes little pressure. The left side pushes blood through the whole body, from head to toes, so it needs far more force and far more muscle.' } },
+  { id: 'fb2', type: 'mcq', kind: 'Flashback to topics 2 and 3', title: 'Still got it?',
+    v: [
+      { q: 'What crosses the tiny gap from the nerve ending to the muscle fiber?', opts: ['An electrical spark', 'Acetylcholine', 'Calcium', 'ATP'], a: 1 },
+      { q: 'What uncovers the grip spots on actin so that myosin can grab on?', opts: ['ATP', 'Oxygen', 'Calcium', 'Acetylcholine'], a: 2 },
+      { q: 'What does a myosin head need before it can let go of actin?', opts: ['Calcium', 'A fresh ATP', 'More actin', 'A new nerve signal'], a: 1 },
+    ],
+    hint: 'Three helpers: one chemical crosses the gap, one is the “go” switch inside the fiber, and one is the energy.',
+    why: 'Acetylcholine crosses the gap, calcium uncovers the grip spots, and ATP lets the heads let go and pull again.' },
   { id: 'ex5', type: 'sort', kind: 'Sort it', title: 'Which fuel system leads?', bins: ['Creatine phosphate', 'Glycolysis', 'Aerobic'],
     cards: [
       [['The first 5 seconds of fast squats', 'The opening few seconds of an all-out effort', 'Three quick, explosive reps'], 0],
@@ -294,7 +315,8 @@ const MINI = [
       [['Sitting and reading', 'Resting on the couch', 'Standing in line'], 2],
     ],
     hint: 'Think about how long the effort lasts: a few seconds, about a minute, or much longer.',
-    why: 'Creatine phosphate covers the first seconds, glycolysis about a minute, and aerobic respiration anything longer or easier.' },
+    why: 'Creatine phosphate covers the first seconds, glycolysis about a minute, and aerobic respiration anything longer or easier.',
+    explain: { q: 'Creatine phosphate is the fastest system. Why can’t it power a two-hour hike?', a: 'The muscle stores only a small amount of it, enough for seconds. Aerobic respiration is slower to get going, but it keeps making ATP for as long as oxygen and fuel keep arriving.' } },
   { id: 'ex6', type: 'mcq', kind: 'Quick check', title: 'Who gives the order?',
     v: [
       { q: 'Halfway through a set, your heart speeds up. Which system told it to?', opts: ['Bones and joints', 'Brain and nerves', 'Lungs', 'Muscles'], a: 1 },
@@ -302,7 +324,18 @@ const MINI = [
       { q: 'In the five-systems diagram, which system has the “Speed up” arrow pointing at the heart?', opts: ['Brain and nerves', 'Muscles', 'Bones and joints', 'Lungs'], a: 0 },
     ],
     hint: 'Go back one slide, tap each system in the diagram and look for “Speed up”.',
-    why: 'Your brain and nerves tell the heart to beat faster, so more oxygen reaches the working muscle.' },
+    why: 'Your brain and nerves tell the heart to beat faster, so more oxygen reaches the working muscle.',
+    explain: { q: 'Your legs do the work in a squat. So why does your breathing speed up?', a: 'Working muscle uses oxygen and makes carbon dioxide faster. Your brain raises your breathing and heart rate so the blood can load more oxygen in the lungs, deliver it to the legs, and carry the carbon dioxide away.' } },
+  { id: 'ex7', type: 'order', kind: 'Put it all together', title: 'One squat, start to finish', shuf: [2, 4, 0, 3, 1],
+    steps: [
+      ['Your motor cortex sends the order down your spinal cord', 'The movement area of your brain fires, and the pulse runs down your back'],
+      ['Acetylcholine crosses the gap and the muscle fiber fires', 'A chemical carries the message from nerve ending to muscle fiber'],
+      ['Calcium floods the fiber and uncovers the grip spots on actin', 'The “go” switch is released inside the fiber, and actin is ready to be grabbed'],
+      ['Myosin heads pull, using ATP, and the sarcomeres shorten', 'The thick ropes haul the thin ropes inward, burning energy'],
+      ['Your heart and lungs speed up to resupply oxygen and fuel', 'More blood is sent to the legs to replace what the muscle used'],
+    ],
+    hint: 'Start in the brain, work outward to the muscle, then think about what the muscle runs low on.',
+    why: 'That is the whole chain: brain, nerve, chemical, calcium, sliding ropes, then heart and lungs keeping the supply going.' },
 ];
 
 /* ---------- final questions: a miss brings the same idea back in new words ---------- */
@@ -334,5 +367,27 @@ const QUIZ = [
   ] },
 ];
 
-quest({ id: 1, mini: MINI, quiz: QUIZ });
+/* ---------- predict first: asked before each topic, settled by its mini test ---------- */
+const PREDICT = {
+  p1: { mini: 'ex1', q: 'On the way down in a squat, are your thigh muscles working?', opts: ['No. Gravity does it all, and they rest.', 'Yes. They work as brakes while they get longer.', 'Yes. They shorten to pull you down.'], a: 1 },
+  p2: { mini: 'ex2', q: 'How does an order get from a nerve into a muscle?', opts: ['The nerve is wired straight in, so electricity flows across.', 'A chemical crosses a tiny gap between them.', 'Blood carries it over.'], a: 1 },
+  p3: { mini: 'ex3', q: 'When a muscle shortens, what happens to the tiny ropes inside it?', opts: ['Each rope shrinks.', 'They slide past each other and keep their length.', 'They coil up like springs.'], a: 1 },
+  p4: { mini: 'ex4', q: 'Which side of your heart has the thicker wall?', opts: ['The right side.', 'The left side.', 'They are the same.'], a: 1 },
+  p5: { mini: 'ex5', q: 'Which fuel system is slowest to get going but can keep running for hours?', opts: ['Creatine phosphate.', 'Glycolysis.', 'Aerobic respiration.'], a: 2 },
+  p6: { mini: 'ex6', q: 'Mid-set, your heart speeds up. What tells it to?', opts: ['The leg muscles.', 'The brain and nerves.', 'The lungs.'], a: 1 },
+};
+
+/* ---------- try this: guided steps on each slide, ticked off when you do them ---------- */
+const TASKS = {
+  squat: [{ t: 'Drag the slider all the way down to the bottom of the squat.', sel: '#depth', ev: 'input', min: 95 }, { t: 'Tap the glutes and read what they do on the way up.', sel: '[data-k=glutes]', ev: 'click' }, { t: 'Press “Do a rep” and watch which arrows are on a muscle getting longer.', sel: '#rep', ev: 'click' }],
+  signal: [{ t: 'Press “Send the signal” and follow the dot.', sel: '#send', ev: 'click' }, { t: 'Tap “The gap” to see what crosses it.', sel: '[data-k=gap]', ev: 'click' }],
+  sarc: [{ t: 'Switch calcium on and watch the ropes.', sel: '#ca', ev: 'click' }, { t: 'Now switch ATP off. What do the heads do?', sel: '#atp', ev: 'click' }, { t: 'Show only myosin, then only actin.', sel: '#hl', ev: 'click', all: 2 }],
+  photo: [{ t: 'Tap “Nuclei” and find out why one fiber has so many.', sel: '#h1', ev: 'click' }],
+  heart: [{ t: 'Visit all three stops: right side, lungs, left side.', sel: '#hc', ev: 'click', all: 3 }],
+  blood: [{ t: 'Slide the effort up to all-out and watch the dots.', sel: '#eff', ev: 'input', min: 95 }, { t: 'Tap “Veins” to see how blood gets back up from your legs.', sel: '[data-k=veins]', ev: 'click' }],
+  fuel: [{ t: 'Tap all three fuel systems.', sel: '#fc', ev: 'click', all: 3 }],
+  systems: [{ t: 'Tap “Brain and nerves” and find the “Speed up” arrow.', sel: '#loop [data-k=nerves]', ev: 'click' }, { t: 'Tap “Muscles” and see what they hand back.', sel: '#loop [data-k=muscles]', ev: 'click' }],
+};
+
+quest({ id: 1, mini: MINI, quiz: QUIZ, predict: PREDICT, tasks: TASKS });
 tally();

@@ -23,6 +23,7 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` through any
 - `quest-1.html` and `js/quest-1.js`: one quest, with its drawings, mini tests and final questions
 - `js/engine.js`: slides, mini tests, the final quiz and celebrations, shared by every quest
 - `js/store.js`: saved progress
+- `sources.html`: where every fact was checked, and the research behind the lesson design
 - `js/course.js`: the syllabus
 
 ## Credits
