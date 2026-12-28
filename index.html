@@ -20,7 +20,13 @@
 <div class="meter" aria-hidden="true"><i id="meter"></i></div><p class="small" id="tonext"></p>
 <div class="row" id="cta"></div>
 </div></header>
-<section><div class="in" id="units"></div></section>
+<section><div class="in"><div id="review" hidden></div><div id="units"></div></div></section>
+<section class="white"><div class="in narrow" id="progress">
+<h2>Your progress</h2>
+<h3>How far along</h3><div id="pc"></div>
+<h3 style="margin-top:24px">Right and wrong answers</h3><div id="ans"></div>
+<p class="small">Every answer counts here, including second tries, so a wrong answer followed by the right one adds one to each side. Counting began on 28 December 2026; answers before that were not recorded.</p>
+</div></section>
 <section class="tint"><div class="in narrow">
 <h2>Your save line</h2>
 <p>Your progress is saved in this browser. The save line is a backup you can paste into a chat to pick up where you left off.</p>
@@ -32,7 +38,7 @@
 <div class="row"><input id="paste" aria-label="Paste a progress code" placeholder="Paste a progress code" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="load">Load it</button></div>
 <p class="fb" id="codefb" role="status"></p>
 <p class="small"><a href="sources.html">Sources for every fact, and the research behind the lesson design</a></p>
-<p class="small">How scoring works: 25 XP for each final question you get right on the first try, a new level every 100 XP, and a badge for each finished unit. Missed questions come back reworded, and the topics return in later review rounds.</p>
+<p class="small">How scoring works: 25 XP for each final question you get right on the first try, a new level every 100 XP, and a badge for each finished unit. Missed questions come back reworded. A three-question review opens a day after you finish a quest, worth 10 XP a question, and each review after that waits longer: 3 days, a week, two weeks, a month.</p>
 </div></section>
 <script type="module" src="js/home.js"></script>
 </body>

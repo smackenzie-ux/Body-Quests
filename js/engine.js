@@ -54,6 +54,10 @@ export function quest(cfg) {
   st.rate ??= {};   // how close each spoken explanation was to the model answer
   st.vars ??= {};   // how many times each final question was missed, which picks its wording
   const keep = () => save(state);
+  // Running count of answers, for the progress section on the home page.
+  st.tally ??= { mini: [0, 0], quiz: [0, 0] };
+  st.total = { mini: cfg.mini.length };
+  const count = (kind, ok) => { st.tally[kind][ok ? 0 : 1]++; keep(); };
   const slides = [...document.querySelectorAll('.slide')];
   let at = -1, streak = 0;
 
@@ -149,8 +153,8 @@ export function quest(cfg) {
     fb.classList.toggle('pop', !!good);
     (el.querySelector('.cur') || el.querySelector('button:not(:disabled),input'))?.focus({ preventScroll: true });
   };
-  const right = el => { streak++; celebrate(el, 'spark'); return pick(YES) + (streak > 2 ? ` ${streak} in a row!` : ''); };
-  const wrong = () => { streak = 0; };
+  const right = el => { streak++; count('mini', true); celebrate(el, 'spark'); return pick(YES) + (streak > 2 ? ` ${streak} in a row!` : ''); };
+  const wrong = (kind = 'mini') => { streak = 0; count(kind, false); };
   const summary = (el, e, msg) => {
     el.onkeydown = null;
     const explain = e.explain ? `<div class="why"><p class="kick">Explain it · in your own words</p><p><b>${e.explain.q}</b></p><p class="small">Answer before you look. Trying first is what makes the model answer useful.</p><textarea data-mine rows="3" aria-label="Your explanation" placeholder="Type a sentence or two"></textarea><div class="row" data-gate><button data-show disabled>Compare with a model answer</button><button data-show data-aloud>I said it out loud</button></div><div hidden><p>${e.explain.a}</p><p class="small">How close were you?</p><div class="row">${['Got it', 'Partly', 'Not yet'].map((r, i) => `<button data-rate="${i}" aria-pressed="${st.rate[e.id] === i}">${r}</button>`).join('')}</div><p class="fb" role="status"></p></div></div>` : '';
@@ -313,14 +317,14 @@ export function quest(cfg) {
     const results = () => {
       const hits = cfg.quiz.filter((_, i) => first[i]).length, xp = 25 * hits;
       const before = totals(state).level;
-      st.done = true; st.xp = Math.max(st.xp || 0, xp);
+      st.done = true; st.doneAt = st.doneAt || Date.now(); st.xp = Math.max(st.xp || 0, xp);
       st.missed = cfg.quiz.filter((_, i) => !first[i]).map(q => q.k);
       keep(); chip();
       const t = totals(state);
       quizEl.innerHTML = `<p class="kick">Quest ${cfg.id} complete ✓</p><h2 tabindex="-1" class="pop">${hits === cfg.quiz.length ? 'A clean sweep!' : 'Quest complete!'}</h2>
 <p><span class="big">${xp} XP</span><br>${hits} of ${cfg.quiz.length} right on the first try.${st.xp > xp ? ` Your best here is still ${st.xp} XP.` : ''}</p>
 <p>${t.level > before ? `<b>Level up!</b> You are now level ${t.level}.` : `You are level ${t.level}, ${t.toNext} XP from level ${t.level + 1}.`}</p>
-<p>${st.missed.length ? `Worth another look: ${st.missed.join(', ')}. These come back in the next quest’s review round.` : 'Nothing to review. Your legs would be proud.'}</p>${saveBox()}${endButtons}`;
+<p>${st.missed.length ? `Worth another look: ${st.missed.join(', ')}. These come back first in your review.` : 'Nothing missed. Your legs would be proud.'}</p><p><b>Come back tomorrow.</b> A three-question review opens on the home page a day from now. Recalling after a gap is what makes this stick.</p>${saveBox()}${endButtons}`;
       wireEnd();
       celebrate(null, 'big');
     };
@@ -350,11 +354,11 @@ export function quest(cfg) {
       if (ok) {
         const firstTry = first[k] === undefined;
         if (firstTry) first[k] = true;
-        queue.shift(); streak++;
+        queue.shift(); streak++; count('quiz', true);
         msg = firstTry ? `${pick(YES)} +25 XP${streak > 2 ? ` · ${streak} in a row!` : ''}` : 'Got it this time! No XP for a second chance, but the idea is yours now.';
         celebrate(b, 'small');
       } else {
-        wrong();
+        wrong('quiz');
         if (first[k] === undefined) first[k] = false;
         st.vars[k] = (st.vars[k] || 0) + 1; keep();
         queue.push(queue.shift());
