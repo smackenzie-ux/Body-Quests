@@ -153,11 +153,12 @@ export function quest(cfg) {
   const wrong = () => { streak = 0; };
   const summary = (el, e, msg) => {
     el.onkeydown = null;
-    const explain = e.explain ? `<div class="why"><p class="kick">Explain it · in your own words</p><p><b>${e.explain.q}</b></p><p class="small">Say your answer out loud or in your head first. Then compare.</p><button data-show>Compare with a model answer</button><div hidden><p>${e.explain.a}</p><p class="small">How close were you?</p><div class="row">${['Got it', 'Partly', 'Not yet'].map((r, i) => `<button data-rate="${i}" aria-pressed="${st.rate[e.id] === i}">${r}</button>`).join('')}</div><p class="fb" role="status"></p></div></div>` : '';
+    const explain = e.explain ? `<div class="why"><p class="kick">Explain it · in your own words</p><p><b>${e.explain.q}</b></p><p class="small">Answer before you look. Trying first is what makes the model answer useful.</p><textarea data-mine rows="3" aria-label="Your explanation" placeholder="Type a sentence or two"></textarea><div class="row" data-gate><button data-show disabled>Compare with a model answer</button><button data-show data-aloud>I said it out loud</button></div><div hidden><p>${e.explain.a}</p><p class="small">How close were you?</p><div class="row">${['Got it', 'Partly', 'Not yet'].map((r, i) => `<button data-rate="${i}" aria-pressed="${st.rate[e.id] === i}">${r}</button>`).join('')}</div><p class="fb" role="status"></p></div></div>` : '';
     el.innerHTML = `<p class="kick">Mini test ${e.n} of ${cfg.mini.length} · done ✓</p><h2>${e.title}</h2><p class="pop"><b>${msg}</b> ${e.why}</p>${verdict(e)}${explain}<div class="row"><button class="go" data-next>Next slide</button><button data-again>Try it again</button></div>`;
+    el.oninput = ev => { if (ev.target.matches('[data-mine]')) el.querySelector('[data-show]:not([data-aloud])').disabled = ev.target.value.trim().length < 12; };
     el.onclick = ev => {
       const show = ev.target.closest('[data-show]'), rate = ev.target.closest('[data-rate]');
-      if (show) { show.hidden = true; show.nextElementSibling.hidden = false; }
+      if (show) { const g = show.closest('[data-gate]'); g.hidden = true; g.nextElementSibling.hidden = false; }
       if (rate) {
         st.rate[e.id] = +rate.dataset.rate; keep();
         el.querySelectorAll('[data-rate]').forEach(b => b.setAttribute('aria-pressed', b === rate));
@@ -329,10 +330,13 @@ export function quest(cfg) {
       const asked = Object.keys(first).length;
       quizEl.innerHTML = `<div class="pips" aria-hidden="true">${cfg.quiz.map((_, i) => `<i class="${first[i] ? 'y' : first[i] === false ? 'n' : ''}${i === k ? ' c' : ''}"></i>`).join('')}</div>
 <p class="kick">${retry ? 'Second chance · same idea, new words' : `Final question ${asked + 1} of ${cfg.quiz.length} · 25 XP`}</p><h2 tabindex="-1">${v.q}</h2>
-<div class="stack">${shuffle(v.opts.map((o, j) => [o, j])).map(([o, j]) => `<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div id="qfb"></div>`;
+<div class="recall"><p class="small">Recall first: say your answer in your head before you look at the choices.</p><button class="go" data-reveal>I have an answer · show the choices</button></div>
+<div class="stack" hidden>${shuffle(v.opts.map((o, j) => [o, j])).map(([o, j]) => `<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div id="qfb"></div>`;
       locked = false;
     };
     quizEl.onclick = ev => {
+      const rv = ev.target.closest('[data-reveal]');
+      if (rv) { rv.parentElement.hidden = true; const stack = quizEl.querySelector('.stack'); stack.hidden = false; stack.querySelector('.opt').focus({ preventScroll: true }); return; }
       const b = ev.target.closest('.opt');
       if (!b || locked) return;
       locked = true;
