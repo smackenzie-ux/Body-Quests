@@ -14,6 +14,18 @@
    "med"
   ],
   [
+   "The kidneys filter about 120 milliliters a minute, or 180 liters a day, and receive 20 to 25 percent of the heart’s output, about 1.0 to 1.1 liters a minute. About 178.5 of the 180 liters are returned, leaving about 1.5 liters of urine a day.",
+   "StatPearls, Physiology, Glomerular Filtration Rate",
+   "https://www.ncbi.nlm.nih.gov/books/NBK500032/",
+   "med"
+  ],
+  [
+   "Osmoreceptors in the hypothalamus respond to changes in blood concentration as small as 2 mOsm per liter. ADH is made in the hypothalamus and released from the posterior pituitary. It makes collecting duct cells insert aquaporin-2 water channels, so more water is kept and the urine is concentrated. Low blood volume also releases ADH. Without ADH, large volumes of dilute urine are lost.",
+   "StatPearls, Physiology, Vasopressin",
+   "https://www.ncbi.nlm.nih.gov/books/NBK526069/",
+   "med"
+  ],
+  [
    "The kidneys receive about 25 percent of the heart’s resting output. Each has about 1.3 million nephrons. They filter about 180 liters a day (150 in women), return 99 percent, and produce 1 to 2 liters of urine.",
    "OpenStax Anatomy and Physiology, chapter 25",
    "OS",
@@ -30,6 +42,15 @@
    "OpenStax Anatomy and Physiology, chapters 25 and 26",
    "OS",
    "text"
+  ],
+  [
+   "The count of about 1.3 million nephrons in each kidney is from the college textbook only.",
+   "",
+   "",
+   "none"
   ]
+ ],
+ "changed": [
+  "“About 25 percent of the heart’s output” became “20 to 25 percent, roughly a liter a minute”."
  ]
 }

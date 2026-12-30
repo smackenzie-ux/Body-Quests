@@ -1,41 +1,50 @@
 {
-"title": "Touching a hot pan",
-"rows": [
-[
-"Thinly myelinated A-delta fibers conduct at about 5 to 40 meters a second and carry the first, fast pain. Unmyelinated C fibers conduct at about 0.5 to 2 meters a second and carry the later, dull pain. The lesson’s 20 and 1 meters a second sit inside those ranges.",
-"StatPearls, Physiology, Nociception",
-"https://www.ncbi.nlm.nih.gov/books/NBK551562/",
-"med"
-],
-[
-"The hot-stove withdrawal reflex runs from a painful stimulus through a synapse and an interneuron in the spinal cord to a motor neuron that contracts the biceps. It also inhibits the opposing muscle and adjusts posture.",
-"OpenStax Anatomy and Physiology, chapters 12, 14 and 15",
-"OS",
-"text"
-],
-[
-"Myelinated axons conduct faster than unmyelinated ones. Thin, unmyelinated pain axons deliver their signal later than other sensations.",
-"OpenStax Anatomy and Physiology, chapter 12",
-"OS",
-"text"
-],
-[
-"The semicircular canals sense head rotation. The utricle and saccule sense head position, tilt and straight-line acceleration, using hair cells weighed down by crystals. The cerebellum coordinates balance.",
-"OpenStax Anatomy and Physiology, chapters 14 and 16",
-"OS",
-"text"
-],
-[
-"A motor neuron releases acetylcholine at the neuromuscular junction.",
-"OpenStax Anatomy and Physiology, chapter 10",
-"OS",
-"text"
-],
-[
-"The timeline slider (hand moving by about 150 milliseconds, sharp pain by about 300, burning pain after about a second) shows the typical order with illustrative timings.",
-"",
-"",
-"none"
-]
-]
+ "title": "Touching a hot pan",
+ "rows": [
+  [
+   "Thinly myelinated A-delta fibers conduct at about 5 to 40 meters a second and carry the first, fast pain. Unmyelinated C fibers conduct at about 0.5 to 2 meters a second and carry the later, dull pain. The lesson’s 20 and 1 meters a second sit inside those ranges.",
+   "StatPearls, Physiology, Nociception",
+   "https://www.ncbi.nlm.nih.gov/books/NBK551562/",
+   "med"
+  ],
+  [
+   "In lab tests of the withdrawal reflex, triggered through A-delta pain fibers, the muscle response is scored 90 to 150 milliseconds after the stimulus. Voluntary movement can only begin at about 150 milliseconds. This was measured in the leg, not the arm.",
+   "Rhudy and France, Defining the nociceptive flexion reflex threshold in human participants, Pain 2006",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1993909/",
+   "med"
+  ],
+  [
+   "The hot-stove withdrawal reflex runs from a painful stimulus through a synapse and an interneuron in the spinal cord to a motor neuron that contracts the biceps. It also inhibits the opposing muscle and adjusts posture.",
+   "OpenStax Anatomy and Physiology, chapters 12, 14 and 15",
+   "OS",
+   "text"
+  ],
+  [
+   "Myelinated axons conduct faster than unmyelinated ones. Thin, unmyelinated pain axons deliver their signal later than other sensations.",
+   "OpenStax Anatomy and Physiology, chapter 12",
+   "OS",
+   "text"
+  ],
+  [
+   "The semicircular canals sense head rotation. The utricle and saccule sense head position, tilt and straight-line acceleration, using hair cells weighed down by crystals. The cerebellum coordinates balance.",
+   "OpenStax Anatomy and Physiology, chapters 14 and 16",
+   "OS",
+   "text"
+  ],
+  [
+   "A motor neuron releases acetylcholine at the neuromuscular junction.",
+   "OpenStax Anatomy and Physiology, chapter 10",
+   "OS",
+   "text"
+  ],
+  [
+   "On the timeline slider, sharp pain by about 300 milliseconds and dull pain after about a second are illustrative timings, not measurements.",
+   "",
+   "",
+   "none"
+  ]
+ ],
+ "changed": [
+  "The timeline caption now gives the measured window for the reflex, 90 to 150 milliseconds."
+ ]
 }

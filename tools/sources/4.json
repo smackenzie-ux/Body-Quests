@@ -1,9 +1,69 @@
-{"title":"Eating a meal","rows":[
-["The digestive tract is about 7.62 meters (25 feet) long during life, and the small intestine about 3.05 meters (10 feet) in a living person.","OpenStax Anatomy and Physiology, chapter 23","OS","text"],
-["Salivary amylase begins starch digestion in the mouth. The stomach churns food with hydrochloric acid into chyme, pepsin begins protein digestion, and little is absorbed there. Most chemical digestion and nearly all absorption happen in the small intestine. The large intestine absorbs water and forms stool.","OpenStax Anatomy and Physiology, chapter 23","OS","text"],
-["The pancreas supplies enzymes and bicarbonate to the small intestine. The liver makes bile, the gallbladder stores it, and bile salts emulsify fat so that lipase can work.","OpenStax Anatomy and Physiology, chapter 23","OS","text"],
-["Villi and microvilli increase the absorbing surface. Sugars and amino acids enter blood capillaries and travel in the hepatic portal vein to the liver. Fats enter the lymph vessels (lacteals).","OpenStax Anatomy and Physiology, chapter 23","OS","text"],
-["Beta cells in the pancreatic islets release insulin when blood glucose rises. Insulin moves glucose into muscle and fat cells and promotes glycogen storage in the liver.","OpenStax Anatomy and Physiology, chapter 17","OS","text"],
-["The “hours after the meal” slider shows a typical pattern (stomach emptying over a few hours, blood glucose peaking within the first hour). Its curves are illustrations, not measurements.","","","none"],
-["The gallbladder-removal explanation is reasoned from how bile storage works and was not checked against a medical reference.","","","none"]
-]}
+{
+ "title": "Eating a meal",
+ "rows": [
+  [
+   "Salivary amylase starts carbohydrate digestion. Stomach acid holds the pH at 1.5 to 2, pepsin digests protein, and churning makes chyme. The liver makes bile, which is stored in the gallbladder and emulsifies fat. About 90 percent of absorption happens in the small intestine, where villi covered in microvilli enlarge the surface. Capillaries carry nutrients to the hepatic portal circulation and lacteals carry fats. The large intestine absorbs water.",
+   "StatPearls, Physiology, Gastrointestinal",
+   "https://www.ncbi.nlm.nih.gov/books/NBK537103/",
+   "med"
+  ],
+  [
+   "The gallbladder stores and concentrates bile. Fatty acids and amino acids in the small intestine release cholecystokinin, which makes the gallbladder contract and relaxes the valve of the bile duct.",
+   "StatPearls, Physiology, Gallbladder",
+   "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+   "med"
+  ],
+  [
+   "The pancreatic ducts secrete a bicarbonate-rich fluid, about 2.5 liters a day, that neutralizes the stomach acid entering the small intestine.",
+   "Pandol, The Exocrine Pancreas, 2010",
+   "https://www.ncbi.nlm.nih.gov/books/NBK54130/",
+   "med"
+  ],
+  [
+   "The digestive tract is about 7.62 meters (25 feet) long during life, and the small intestine about 3.05 meters (10 feet) in a living person.",
+   "OpenStax Anatomy and Physiology, chapter 23",
+   "OS",
+   "text"
+  ],
+  [
+   "Salivary amylase begins starch digestion in the mouth. The stomach churns food with hydrochloric acid into chyme, pepsin begins protein digestion, and little is absorbed there. Most chemical digestion and nearly all absorption happen in the small intestine. The large intestine absorbs water and forms stool.",
+   "OpenStax Anatomy and Physiology, chapter 23",
+   "OS",
+   "text"
+  ],
+  [
+   "The pancreas supplies enzymes and bicarbonate to the small intestine. The liver makes bile, the gallbladder stores it, and bile salts emulsify fat so that lipase can work.",
+   "OpenStax Anatomy and Physiology, chapter 23",
+   "OS",
+   "text"
+  ],
+  [
+   "Villi and microvilli increase the absorbing surface. Sugars and amino acids enter blood capillaries and travel in the hepatic portal vein to the liver. Fats enter the lymph vessels (lacteals).",
+   "OpenStax Anatomy and Physiology, chapter 23",
+   "OS",
+   "text"
+  ],
+  [
+   "Beta cells in the pancreatic islets release insulin when blood glucose rises. Insulin moves glucose into muscle and fat cells and promotes glycogen storage in the liver.",
+   "OpenStax Anatomy and Physiology, chapter 17",
+   "OS",
+   "text"
+  ],
+  [
+   "The “hours after the meal” slider shows a typical pattern (stomach emptying over a few hours, blood glucose peaking within the first hour). Its curves are illustrations, not measurements.",
+   "",
+   "",
+   "none"
+  ],
+  [
+   "The lengths of the digestive tract and small intestine, and the details of insulin’s action, are from the college textbook only.",
+   "",
+   "",
+   "none"
+  ]
+ ],
+ "changed": [
+  "“Nearly all absorption” in the small intestine became “about 90 percent”, and the stomach’s pH of 1.5 to 2 was added.",
+  "The question about gallbladder removal could not be confirmed, so it was replaced with one on how the gallbladder is triggered, which could."
+ ]
+}

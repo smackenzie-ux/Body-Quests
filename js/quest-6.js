@@ -20,7 +20,7 @@ lesson({
       visuals: [{ type: 'tour', img: 'img/kidney.jpg', w: 1000, h: 572, alt: 'Cut-away drawing of a kidney showing the outer cortex, the striped pyramids of the medulla, the funnel-shaped renal pelvis leading to the ureter, and the renal artery and vein entering at the hilum',
         caption: 'Notice that blood comes in and goes out at the same notch, and urine leaves by its own tube.', credit: 'Illustration: OpenStax Anatomy and Physiology, CC BY 3.0, with numbers added.',
         stops: [
-          { x: 53, y: 56, name: 'Renal artery', text: 'Brings blood in. About 25 percent of the heart’s resting output arrives here.' },
+          { x: 53, y: 56, name: 'Renal artery', text: 'Brings blood in. About 20 to 25 percent of the heart’s resting output arrives here, roughly a liter a minute.' },
           { x: 62, y: 83, name: 'Cortex', text: 'The outer layer. The filters, the glomeruli, are packed in here.' },
           { x: 73, y: 53, name: 'Medulla', text: 'The striped pyramids. The tubules and collecting ducts run through here, and this is where water is taken back to make urine concentrated.' },
           { x: 59, y: 42, name: 'Renal pelvis', text: 'A funnel that collects finished urine from the tips of the pyramids.' },

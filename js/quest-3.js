@@ -47,7 +47,7 @@ lesson({
         'Pain travels on two kinds of fiber. Thin, lightly myelinated fibers (called A-delta fibers) carry the <b>first pain</b>: sharp, quick and easy to locate. Bare, unmyelinated fibers (called C fibers) carry the <b>second pain</b>: dull, aching and slow to fade.',
       ],
       more: ['While the reflex bends your elbow, it also quiets the muscle that would straighten it. The same incoming signal excites the motor neurons to your biceps and, through an inhibitory interneuron, switches off the motor neurons to your triceps. This is called <b>reciprocal inhibition</b>.'],
-      visuals: [{ type: 'dial', min: 0, max: 1200, step: 10, caption: 'Notice the order: the hand moves, then the sharp pain arrives, then the dull pain. The timings are typical round figures, not measurements of you.',
+      visuals: [{ type: 'dial', min: 0, max: 1200, step: 10, caption: 'Notice the order: the hand moves, then the sharp pain arrives, then the dull pain. In lab tests of this reflex the muscle starts to respond 90 to 150 milliseconds after the stimulus. The pain timings are typical round figures, not measurements of you.',
         label: x => `Time since touching the pan: ${x} milliseconds`,
         task: 'Drag the slider from 0 to 1,200 milliseconds and watch what arrives when.',
         bars: [
