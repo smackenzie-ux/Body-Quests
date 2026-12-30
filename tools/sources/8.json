@@ -26,6 +26,18 @@
    "med"
   ],
   [
+   "Jet lag is the body clock out of step with local time after fast travel across time zones. Untreated, the clock shifts about 1 time zone a day after flying east and about 1.5 after flying west. Light is the strongest cue for resetting it.",
+   "Ambesh and others, Jet lag: Heuristics and therapeutics, Journal of Family Medicine and Primary Care 2018",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6069654/",
+   "med"
+  ],
+  [
+   "A daytime nap lowers the sleep pressure carried into the night, measured as less slow-wave activity in the first hour of night sleep. This study was in adolescents.",
+   "Cousins and others, Splitting sleep between the night and a daytime nap, Scientific Reports 2021",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935993/",
+   "med"
+  ],
+  [
    "The pineal gland secretes melatonin. Light, signaled through the suprachiasmatic nucleus, inhibits its production, and falling light in the evening raises it and causes drowsiness.",
    "OpenStax Anatomy and Physiology, chapter 17",
    "OS",
@@ -39,12 +51,6 @@
   ],
   [
    "The “time of day” slider shows the typical daily pattern of light, sleep pressure and melatonin. Its curves are illustrations, not measurements.",
-   "",
-   "",
-   "none"
-  ],
-  [
-   "The examples about naps and jet lag are reasoned from the two processes above and were not checked against a medical reference.",
    "",
    "",
    "none"

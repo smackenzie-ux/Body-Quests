@@ -20,6 +20,12 @@
    "med"
   ],
   [
+   "The small intestine averages 3 to 5 meters: a duodenum of 20 to 25 centimeters, a jejunum of roughly 2.5 meters and an ileum of around 3 meters. Villi covered with microvilli enlarge its absorbing surface.",
+   "StatPearls, Anatomy, Abdomen and Pelvis, Small Intestine",
+   "https://www.ncbi.nlm.nih.gov/books/NBK459366/",
+   "med"
+  ],
+  [
    "The digestive tract is about 7.62 meters (25 feet) long during life, and the small intestine about 3.05 meters (10 feet) in a living person.",
    "OpenStax Anatomy and Physiology, chapter 23",
    "OS",
@@ -56,7 +62,7 @@
    "none"
   ],
   [
-   "The lengths of the digestive tract and small intestine, and the details of insulin’s action, are from the college textbook only.",
+   "The 7.6 meter length of the whole digestive tract, and the details of insulin’s action, are from the college textbook only.",
    "",
    "",
    "none"
@@ -64,6 +70,7 @@
  ],
  "changed": [
   "“Nearly all absorption” in the small intestine became “about 90 percent”, and the stomach’s pH of 1.5 to 2 was added.",
-  "The question about gallbladder removal could not be confirmed, so it was replaced with one on how the gallbladder is triggered, which could."
+  "The question about gallbladder removal could not be confirmed, so it was replaced with one on how the gallbladder is triggered, which could.",
+  "The small intestine was “about 3 meters”. The medical reference gives 3 to 5 meters, so the lesson now says that."
  ]
 }

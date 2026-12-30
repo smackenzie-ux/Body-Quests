@@ -26,6 +26,12 @@
    "med"
   ],
   [
+   "A human kidney has just under 1 million nephrons on average, and normal counts range from a little over 200,000 to more than 2.5 million.",
+   "Schreuder, Safety in glomerular numbers, Pediatric Nephrology 2012",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422453/",
+   "med"
+  ],
+  [
    "The kidneys receive about 25 percent of the heart’s resting output. Each has about 1.3 million nephrons. They filter about 180 liters a day (150 in women), return 99 percent, and produce 1 to 2 liters of urine.",
    "OpenStax Anatomy and Physiology, chapter 25",
    "OS",
@@ -42,15 +48,10 @@
    "OpenStax Anatomy and Physiology, chapters 25 and 26",
    "OS",
    "text"
-  ],
-  [
-   "The count of about 1.3 million nephrons in each kidney is from the college textbook only.",
-   "",
-   "",
-   "none"
   ]
  ],
  "changed": [
-  "“About 25 percent of the heart’s output” became “20 to 25 percent, roughly a liter a minute”."
+  "“About 25 percent of the heart’s output” became “20 to 25 percent, roughly a liter a minute”.",
+  "“About 1.3 million nephrons” came from the college textbook. A medical review gives just under a million on average with a wide range, so the lesson now says that."
  ]
 }

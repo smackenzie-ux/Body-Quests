@@ -108,11 +108,11 @@ $('rep').addEventListener('click',()=>{const id=++repId,t0=performance.now();$('
 
 /* ---------- signal ---------- */
 const S={
- brain:{t:'Brain',x:'The <b>motor cortex</b>, a strip across the top of your brain, plans the move and fires off the order.'},
+ brain:{t:'Brain',x:'The <b>primary motor cortex</b>, a strip across the top of your brain, starts the move and helps plan and sequence it. Its order runs down to motor neurons in your spinal cord.'},
  cord:{t:'Spinal cord',x:'The main cable. The order travels down it and is handed to motor neurons that leave for your legs. It is only about 18 inches long and ends near the bottom of your ribs.'},
  nerve:{t:'Motor neuron',x:'One neuron plus all the fibers it controls is a <b>motor unit</b>. For a heavier squat, your body switches on more of them. This one cell’s fiber runs from your lower back to your thigh, about 17 inches on someone your height (an estimate).'},
  gap:{t:'The gap',x:'The nerve ending releases a chemical, <b>acetylcholine</b>. It drifts across to the muscle and starts a new electrical pulse there. The real gap is about 50 nanometers wide, far too small to see with an ordinary microscope.'},
- back:{t:'Report back',x:'Stretch sensors in your muscles and joints report your position. With your inner ear and eyes, they let your brain fix wobbles as you move.'}};
+ back:{t:'Report back',x:'Stretch sensors in your muscles, called muscle spindles, report each muscle’s length and how fast it is changing. With your inner ear and eyes, they let your brain fix wobbles as you move.'}};
 $('sig').innerHTML=`<circle cx="102" cy="43" r="31" fill="var(--soft)"/><path d="M84 62H110V104H84z" fill="var(--soft)"/>
 <path d="M68 112Q68 95 100 95Q132 95 132 112L134 205Q136 236 130 250L124 400H80L72 250Q62 232 66 205z" fill="var(--soft)"/>
 <path d="M110 262Q136 300 122 378H104Q100 318 110 262z" fill="var(--mus)"/><text x="136" y="392">Quads</text>
@@ -190,7 +190,7 @@ const pickE=k=>{mark($('fc'),k);const [a,b]=E[k].t.split(': ');show('ep',a,`<b>$
 
 /* ---------- loop ---------- */
 const N={nerves:['Brain and nerves',190,34],muscles:['Muscles',312,150],bones:['Bones and joints',268,318],blood:['Heart and blood',92,318],lungs:['Lungs',52,150]};
-const A=[['nerves','muscles','“Pull now”','tell muscles when and how hard to pull'],['nerves','blood','“Speed up”','tell the heart to beat faster'],['nerves','lungs','“Breathe”','set the breathing rhythm, working the muscles that move the lungs'],['muscles','bones','Force','pull on bones through tendons, so joints bend and straighten'],['muscles','blood','CO₂ and heat','hand over carbon dioxide and heat, and squeeze veins to push blood back up'],['bones','nerves','Position','sensors around the joints report where you are'],['blood','muscles','Oxygen, fuel','delivers oxygen and sugar'],['blood','lungs','CO₂','drops off carbon dioxide'],['lungs','blood','Oxygen','load oxygen into the blood']];
+const A=[['nerves','muscles','“Pull now”','tell muscles when and how hard to pull'],['nerves','blood','“Speed up”','tell the heart to beat faster'],['nerves','lungs','“Breathe”','set the breathing rhythm, working the muscles that move the lungs'],['muscles','bones','Force','pull on bones through tendons, so joints bend and straighten'],['muscles','blood','CO₂ and heat','hand over carbon dioxide and heat, and squeeze veins to push blood back up'],['bones','nerves','Position','stretch sensors in the muscles around each joint report where you are'],['blood','muscles','Oxygen, fuel','delivers oxygen and sugar'],['blood','lungs','CO₂','drops off carbon dioxide'],['lungs','blood','Oxygen','load oxygen into the blood']];
 const pickL=k=>{let o='<defs><marker id="ar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker></defs>',tx='';
  for(const [a,b,l] of[...A].sort((p,q)=>(p[0]===k)-(q[0]===k))){const on=a===k,[,x1,y1]=N[a],[,x2,y2]=N[b],d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d,edge=Math.min(74/Math.abs(ux||.001),26/Math.abs(uy||.001)),e1=Math.min(edge,d*.3),g=6,X=x1+ux*e1-uy*g,Y=y1+uy*e1+ux*g,P=x2-ux*(e1+4)-uy*g,Q=y2-uy*(e1+4)+ux*g;
   o+=`<path d="M${X} ${Y}L${P} ${Q}" stroke="${on?'var(--mus)':'var(--line)'}" stroke-width="${on?5:3}" marker-end="url(#ar)"/>`;

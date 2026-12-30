@@ -14,7 +14,7 @@ lesson({
       predict: { q: 'Your kidneys filter about 180 liters of fluid out of your blood each day. How much becomes urine?', opts: ['Most of it.', 'About half.', 'About 1 percent.'], a: 2 },
       body: [
         'Water is absorbed from your intestine into your blood. About a quarter of the blood your heart pumps at rest goes straight to your two <b>kidneys</b>.',
-        'Each kidney holds about 1.3 million tiny working units called <b>nephrons</b>. A nephron starts with a knot of leaky capillaries, the <b>glomerulus</b>, where blood pressure pushes water and small molecules out of the blood. That filtered fluid then runs along a long <b>tubule</b>, and the tubule takes back almost everything worth keeping: water, glucose, salts. What is left at the end is urine.',
+        'Each kidney holds just under a million tiny working units called <b>nephrons</b> on average. The number varies widely between people, from about 200,000 to more than 2.5 million. A nephron starts with a knot of leaky capillaries, the <b>glomerulus</b>, where blood pressure pushes water and small molecules out of the blood. That filtered fluid then runs along a long <b>tubule</b>, and the tubule takes back almost everything worth keeping: water, glucose, salts. What is left at the end is urine.',
       ],
       more: ['The numbers are striking. The kidneys filter roughly 180 liters a day and return about 99 percent of it, leaving 1 to 2 liters of urine.'],
       visuals: [{ type: 'tour', img: 'img/kidney.jpg', w: 1000, h: 572, alt: 'Cut-away drawing of a kidney showing the outer cortex, the striped pyramids of the medulla, the funnel-shaped renal pelvis leading to the ureter, and the renal artery and vein entering at the hilum',

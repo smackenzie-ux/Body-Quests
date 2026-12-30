@@ -26,7 +26,7 @@ lesson({
           { x: 58, y: 58, name: 'Stomach', text: 'Stores the meal and churns it with hydrochloric acid, at a pH of 1.5 to 2. The enzyme pepsin begins cutting up protein. Very little is absorbed here.' },
           { x: 38, y: 54, name: 'Liver', text: 'Makes bile, which helps with fat. It is also the first organ to receive the absorbed sugars and amino acids.' },
           { x: 47, y: 66, name: 'Pancreas', text: 'Tucked behind the stomach. It sends digestive enzymes and bicarbonate into the first part of the small intestine.' },
-          { x: 45, y: 79, name: 'Small intestine', text: 'About 3 meters long in a living person. Most chemical digestion is finished here and about 90 percent of absorption happens here.' },
+          { x: 45, y: 79, name: 'Small intestine', text: 'About 3 to 5 meters long. Most chemical digestion is finished here and about 90 percent of absorption happens here.' },
           { x: 64, y: 84, name: 'Large intestine', text: 'Absorbs water and salts, houses helpful bacteria, and forms the remains into stool.' },
         ] }],
       mini: { id: 'q4a', type: 'order', kind: 'Put it in order', title: 'The route of a bite', shuf: [2, 0, 4, 1, 3],
