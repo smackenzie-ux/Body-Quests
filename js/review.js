@@ -3,8 +3,9 @@
 import { load, save, totals, reviewDue, GAPS } from './store.js';
 import { celebrate } from './engine.js';
 import { QUIZ as Q1 } from './quest-1-quiz.js';
+import { QUIZ as Q2 } from './quest-2-quiz.js';
 
-const BANK = { 1: Q1 }; // add each quest's questions here as it is built
+const BANK = { 1: Q1, 2: Q2 }; // add each quest's questions here as it is built
 const PER = 3, XP = 10;
 const $ = id => document.getElementById(id);
 const el = $('rev');

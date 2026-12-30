@@ -112,3 +112,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .split{display:flex;height:14px;border-radius:9px;overflow:hidden;background:var(--line)}.split i{background:#1d7f55}.split u{background:#b8434e}
 .white .meter{background:var(--line)}
 .nav{padding-bottom:max(10px,env(safe-area-inset-bottom))}.bar{padding-top:max(10px,env(safe-area-inset-top))}
+.lw{display:grid;gap:20px clamp(20px,4vw,56px);align-items:start}@media(min-width:860px){.lw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lw .figs{position:sticky;top:70px}}
+.figs{display:grid;gap:26px}.wg{background:var(--sbg)}.wg .panel{min-height:110px;margin:10px 0 0}.wg figcaption{max-width:none;margin:10px 0 0}
+.pic2{position:relative;border-radius:14px;overflow:hidden;background:#fff;border:2px solid var(--line)}.pic2 img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);min-height:0;width:34px;height:34px;padding:0;border-radius:50%;background:#fff;color:#17312a;border:2px solid #17312a;font-weight:700;box-shadow:0 1px 4px #0005}.pin::after{content:"";position:absolute;inset:-7px}.pin[aria-pressed=true]{background:#f2b705}
+.chips{margin:10px 0 0}.chips button{min-height:44px;padding:6px 12px;font-size:15px}
+.flow{position:relative;list-style:none;margin:0;padding:0 0 0 34px;display:grid;gap:8px}.flow::before{content:"";position:absolute;left:12px;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--line)}
+.flow button{width:100%;text-align:start}.flow .dot{position:absolute;left:5px;top:0;width:18px;height:18px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);opacity:0;transition:transform .7s ease,opacity .2s}
+.bars{display:grid;gap:10px;margin:12px 0 0}.bar2 .plab{margin:0 0 4px}.track{height:16px;border-radius:9px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;width:0;border-radius:9px;transition:width .15s}
+.trace{display:block;width:100%;height:auto;margin:0 0 10px}.loopbox{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.loopbox li{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);font-size:15px}.loopbox li b{display:block}.loopbox li.on{border-color:var(--ink);background:var(--gold);color:#17312a}
+.arrows{margin:10px 0 0;padding-left:1.1em;font-size:.92em}.arrows li{margin:3px 0}.sysmap{display:block;width:100%;max-width:480px;margin:auto;height:auto}.sysmap [data-link]{transition:opacity .2s}
+@media(prefers-reduced-motion:reduce){.flow .dot,.track i{transition:none}}
