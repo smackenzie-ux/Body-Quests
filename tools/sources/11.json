@@ -20,20 +20,14 @@
    "med"
   ],
   [
-   "Mucus traps microbes, and cilia in the upper airways move it to the mouth to be swallowed into the acid of the stomach. Virus-infected cells secrete interferons, which make nearby cells produce antiviral proteins.",
-   "OpenStax Anatomy and Physiology, chapter 21",
-   "OS",
-   "text"
+   "Mucus traps microbes and cilia move them out. Interferon switches on antiviral defenses in uninfected cells. B cells arise in the bone marrow and T cells mature in the thymus. Activated B cells become antibody-secreting plasma cells or memory cells. Helper T cells direct other cells with chemical signals, and cytotoxic T cells kill infected cells. Memory cells respond more rapidly and efficiently on re-exposure, and vaccines use this. The adaptive response is delayed by hours to days.",
+   "Warrington and others, An introduction to immunology and immunopathology, Allergy, Asthma and Clinical Immunology 2011",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3245432/",
+   "med"
   ],
   [
-   "Antigen is carried to the lymph nodes, where T cell responses are mounted. B cells become antibody-secreting plasma cells, helper T cells secrete signals that enhance other immune responses, and cytotoxic T cells kill infected cells. B cells mature in the bone marrow and T cells in the thymus.",
-   "OpenStax Anatomy and Physiology, chapter 21",
-   "OS",
-   "text"
-  ],
-  [
-   "A first (primary) response leaves memory cells. On re-exposure the secondary response is faster and stronger, which is the basis of immune memory and of vaccination.",
-   "OpenStax Anatomy and Physiology, chapter 21",
+   "That T cell responses are mounted in the lymph nodes, and that swept-up mucus is swallowed into stomach acid, are from the college textbook only.",
+   "OpenStax Anatomy and Physiology",
    "OS",
    "text"
   ],

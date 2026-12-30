@@ -8,20 +8,20 @@
    "med"
   ],
   [
-   "T3 and T4 are built from iodine in the thyroid’s follicles and set the metabolic rate. Low T3 and T4 stimulate TRH from the hypothalamus, which triggers TSH from the anterior pituitary, which stimulates the thyroid. Rising T3 and T4 reduce TSH by negative feedback.",
-   "OpenStax Anatomy and Physiology, chapter 17",
-   "OS",
-   "text"
+   "Without enough iodine, T4 falls and the pituitary raises TSH. Under continued TSH stimulation the gland’s cells multiply and it grows into a goiter, while T4 stays low and TSH stays high. Adults need about 150 micrograms of iodine a day.",
+   "Ahad and Ganie, Iodine, Iodine metabolism and Iodine deficiency disorders revisited, Indian Journal of Endocrinology and Metabolism 2010",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3063534/",
+   "med"
   ],
   [
-   "Without enough dietary iodine the thyroid cannot make T3 and T4, TSH stays high, and the gland enlarges into a goiter.",
-   "OpenStax Anatomy and Physiology, chapter 17",
-   "OS",
-   "text"
+   "Negative feedback is the usual control: the output suppresses its own trigger, as when T3 and T4 inhibit TSH. Positive feedback amplifies the response, as with oxytocin and uterine contractions in childbirth.",
+   "StatPearls, Physiology, Endocrine Hormones",
+   "https://www.ncbi.nlm.nih.gov/books/NBK538498/",
+   "med"
   ],
   [
-   "A negative feedback loop has a sensor, a control center and an effector. Positive feedback intensifies a change and is normal only with a definite end point. Childbirth (stretch of the cervix, oxytocin, stronger contractions) and blood clotting are the standard examples.",
-   "OpenStax Anatomy and Physiology, chapter 1",
+   "The three named parts of a feedback loop (sensor, control center, effector) and the role of the stretching cervix in childbirth are from the college textbook only.",
+   "OpenStax Anatomy and Physiology",
    "OS",
    "text"
   ]

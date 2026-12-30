@@ -20,28 +20,22 @@
    "med"
   ],
   [
-   "Hemostasis has three steps: vascular spasm, a platelet plug and coagulation. Platelets release chemicals as they collect. Thrombin converts fibrinogen into a mesh of fibrin that traps platelets and blood cells. Clotting factors are made mainly by the liver, which needs vitamin K.",
-   "OpenStax Anatomy and Physiology, chapter 18",
-   "OS",
-   "text"
+   "After injury the vessel goes into spasm, platelets stick to exposed collagen, release their granules and form a temporary plug, and thrombin converts fibrinogen to fibrin, which stabilizes it. The liver makes most clotting factors, and vitamin K is needed for several clotting proteins to work. Thrombin activates factors that speed its own production, a positive feedback, and inhibitors such as antithrombin limit the clot.",
+   "Palta and others, Overview of the coagulation system, Indian Journal of Anaesthesia 2014",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4260295/",
+   "med"
   ],
   [
-   "Blood clotting is a positive feedback process with a definite end point.",
-   "OpenStax Anatomy and Physiology, chapter 1",
-   "OS",
-   "text"
+   "The cardinal signs of acute inflammation are heat, redness, swelling, pain and loss of function. Heat and redness come from increased blood flow and swelling from fluid leaking out of vessels. Activated mast cells release histamine. Acute inflammation starts at once and typically lasts a few days.",
+   "StatPearls, Acute Inflammatory Response",
+   "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+   "med"
   ],
   [
-   "The four cardinal signs of inflammation are redness, swelling, pain and heat. Mast cells release histamine, which widens vessels and makes them leaky, letting neutrophils, macrophages and fluid into the tissue.",
-   "OpenStax Anatomy and Physiology, chapter 21",
-   "OS",
-   "text"
-  ],
-  [
-   "Skin repair begins with a clot that scabs over. Fibroblasts lay down collagen, forming granulation tissue, capillaries follow, macrophages clear foreign matter, and the epidermis is rebuilt from basal stem cells. Cuts deeper than the epidermis leave a collagen-rich scar.",
-   "OpenStax Anatomy and Physiology, chapter 5",
-   "OS",
-   "text"
+   "Histamine from mast cells widens blood vessels.",
+   "Warrington and others, An introduction to immunology and immunopathology, Allergy, Asthma and Clinical Immunology 2011",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3245432/",
+   "med"
   ],
   [
    "The “time since the cut” slider shows the typical overlap of the healing phases over two weeks. Its timings are illustrations, not measurements.",
@@ -53,6 +47,7 @@
  "changed": [
   "“Strengthened for weeks” became: remodeling from about day 21 for up to a year, reaching about 80 percent of the original strength.",
   "Added when neutrophils and macrophages arrive.",
-  "The infection warning signs no longer include pus and now include worsening pain."
+  "The infection warning signs no longer include pus and now include worsening pain.",
+  "The lesson listed four signs of inflammation. The medical reference lists five, adding loss of function, so the lesson now mentions it."
  ]
 }

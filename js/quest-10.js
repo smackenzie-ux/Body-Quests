@@ -43,7 +43,7 @@ lesson({
     { goal: 'why the area turns red, warm, swollen and sore', title: 'Cleaning the site',
       predict: { q: 'An hour later the skin around the cut is red and warm. Is that a sign that something has gone wrong?', opts: ['Yes, it means infection.', 'No, it is a normal part of the repair.', 'It means the clot has failed.'], a: 1 },
       body: [
-        'The knife carried bacteria through your skin, and it left damaged cells behind. The body’s answer is <b>inflammation</b>. Its four classic signs are redness, heat, swelling and pain.',
+        'The knife carried bacteria through your skin, and it left damaged cells behind. The body’s answer is <b>inflammation</b>. Its classic signs are redness, heat, swelling and pain, and doctors add a fifth, loss of function.',
         'Cells in the tissue called <b>mast cells</b> release <b>histamine</b>. Histamine makes nearby blood vessels widen, so more blood arrives: that is the redness and heat. It also makes the vessel walls leaky, so fluid seeps into the tissue: that is the swelling. Through the same gaps come white blood cells, first <b>neutrophils</b> and then <b>macrophages</b>. Both are <b>phagocytes</b>, cells that engulf and digest bacteria and debris.',
       ],
       more: ['So mild redness and warmth in the first days are the repair crew at work. Redness that keeps spreading, pain that keeps getting worse, or a fever are different: those are signs of a skin infection, and a reason to see a doctor.'],

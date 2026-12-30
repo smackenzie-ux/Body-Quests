@@ -18,7 +18,7 @@ export const QUIZ = [
   { k: 'inflammation', why: 'Mast cells in the damaged tissue release histamine. Vessels widen, which brings redness and heat, and become leaky, which brings swelling and lets white blood cells through. Pain is the fourth sign.', v: [
     { q: 'The skin around your cut is red and warm. Why?', opts: ['The clot is hot', 'Bacteria give off heat', 'Blood vessels have widened, bringing more blood', 'Fibrin is red'], a: 2 },
     { q: 'Which chemical, released by mast cells, makes nearby blood vessels widen and leak?', opts: ['Insulin', 'Fibrin', 'Melatonin', 'Histamine'], a: 3 },
-    { q: 'What are the four classic signs of inflammation?', opts: ['Redness, heat, swelling and pain', 'Bleeding, scabbing, scarring and itching', 'Fever, cough, sneezing and fatigue', 'Paleness, cold, numbness and stiffness'], a: 0 },
+    { q: 'Which of these are classic signs of inflammation?', opts: ['Redness, heat, swelling and pain', 'Bleeding, scabbing, scarring and itching', 'Fever, cough, sneezing and fatigue', 'Paleness, cold, numbness and stiffness'], a: 0 },
   ] },
   { k: 'rebuilding and scars', why: 'Fibroblasts move in and lay down collagen, forming granulation tissue, and new capillaries follow. The epidermis regrows from its deepest layer. Repaired dermis is collagen-rich scar tissue, not the original structure.', v: [
     { q: 'Which cells rebuild the dermis by laying down collagen?', opts: ['Platelets', 'Fibroblasts', 'Neutrophils', 'Red blood cells'], a: 1 },

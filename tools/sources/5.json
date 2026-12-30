@@ -26,20 +26,20 @@
    "med"
   ],
   [
-   "In the fasting (postabsorptive) state, glucose and insulin fall, glucagon from the alpha cells rises, and the liver breaks down glycogen and releases glucose. Gluconeogenesis in the liver replaces the glucose that tissues use.",
-   "OpenStax Anatomy and Physiology, chapters 17 and 24",
-   "OS",
-   "text"
+   "In fasting, insulin falls and glucagon rises. Glucagon stimulates glycogen breakdown and gluconeogenesis. Glycogen is used up within about the first 24 hours, and after about 40 hours gluconeogenesis supplies more than 80 to 90 percent of glucose output, from amino acids released by muscle and from glycerol. Fat breakdown releases fatty acids and glycerol. Ketone production is negligible in a short fast and significant in starvation.",
+   "Karimi and others, Adaptive Effects of Endocrine Hormones on Metabolism of Macronutrients during Fasting and Starvation, Metabolites 2024",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC11205672/",
+   "med"
   ],
   [
-   "With insulin low, fat stores are broken down into fatty acids and glycerol. Glycerol can be used to make glucose, and most tissues burn fatty acids.",
-   "OpenStax Anatomy and Physiology, chapter 24",
-   "OS",
-   "text"
+   "The liver makes ketone bodies from fatty acids. Blood levels reach about 1 to 2 millimoles per liter after 1 to 2 days of fasting. After several weeks they supply about two-thirds of the brain’s energy, and muscle uses them too. The heart runs mainly on fatty acids, with ketones supplying about 6 percent of its energy.",
+   "Kolb and others, Ketone bodies: from enemy to friend and guardian angel, BMC Medicine 2021",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8656040/",
+   "med"
   ],
   [
-   "After a few days of starvation the liver makes ketone bodies from fats. They become a major fuel for the heart and other organs, and they reduce the breakdown of protein. Starvation states are rare in well-nourished people.",
-   "OpenStax Anatomy and Physiology, chapter 24",
+   "That ketones reduce the breakdown of protein is from the college textbook. The medical review says only that ketones let the brain rely less on newly made glucose.",
+   "OpenStax Anatomy and Physiology",
    "OS",
    "text"
   ],
@@ -52,6 +52,7 @@
  ],
  "changed": [
   "“An overnight fast uses much of the liver’s glycogen” became: about 80 grams, supplying most blood glucose for roughly the first 24 hours.",
-  "The type 1 diabetes sentence now gives the mechanism and names diabetic ketoacidosis."
+  "The type 1 diabetes sentence now gives the mechanism and names diabetic ketoacidosis.",
+  "The lesson said the heart and many other organs burn ketones. The reference shows ketones matter most for the brain (about two-thirds of its energy after several weeks) while the heart runs mainly on fatty acids, so the lesson now names the brain and muscles."
  ]
 }

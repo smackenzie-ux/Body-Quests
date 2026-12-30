@@ -82,15 +82,15 @@ lesson({
       predict: { q: 'In a fast that lasts days, what does the liver make from fat to help fuel the body?', opts: ['More glycogen.', 'Ketone bodies.', 'Insulin.'], a: 1 },
       body: [
         'Making glucose from amino acids has a cost: the amino acids come from protein, and much of your protein is muscle. A fast that lasts days needs a better plan.',
-        'The liver provides one. It turns fatty acids into small molecules called <b>ketone bodies</b> and releases them into the blood. Many tissues, including the heart, can burn ketones in place of glucose. That lowers the demand for new glucose, so less protein has to be broken down.',
+        'The liver provides one. It turns fatty acids into small molecules called <b>ketone bodies</b> and releases them into the blood. Your brain can burn ketones in place of much of its glucose, and your muscles use them too. Their level in the blood climbs to about 1 to 2 millimoles per liter after one to two days without food. After several weeks, ketones supply about two-thirds of the brain’s energy. That lowers the demand for new glucose, so less protein has to be broken down.',
       ],
       more: ['This is the starvation state, and well-nourished people rarely reach it. Skipping lunch or sleeping overnight does not get you there. In uncontrolled type 1 diabetes, ketones can build up to dangerous levels for a different reason: without insulin, fat tissue releases fatty acids and the liver turns them into ketones, even though glucose is plentiful in the blood. This is diabetic ketoacidosis, and it is a medical emergency.'],
-      visuals: [{ type: 'flow', play: 'Follow the fat', ask: 2, caption: 'Notice that fat reaches the brain’s neighbors as ketones, not as fat. The liver does the converting.',
+      visuals: [{ type: 'flow', play: 'Follow the fat', ask: 2, caption: 'Notice that fat reaches the brain as ketones, not as fat. The liver does the converting.',
         steps: [
           { name: 'Insulin stays low', text: 'With no food arriving, insulin stays low and glucagon stays high for days.' },
           { name: 'Fat cells release fatty acids', text: 'Stored fat is broken down into fatty acids and glycerol, and both enter the blood.' },
           { name: 'The liver makes ketone bodies', text: 'The liver takes in more fatty acids than it can burn and converts the excess into ketone bodies.' },
-          { name: 'Tissues burn ketones', text: 'The heart and many other organs take up ketones and burn them for energy in place of glucose.' },
+          { name: 'Tissues burn ketones', text: 'The brain and the muscles take up ketones and burn them for energy in place of glucose.' },
           { name: 'Protein is spared', text: 'Less glucose is needed, so less protein has to be broken down to make it.' },
         ] }],
       mini: { id: 'q5c', type: 'order', kind: 'Put it in order', title: 'From last meal to long fast', shuf: [3, 0, 4, 2, 1],
