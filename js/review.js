@@ -8,8 +8,9 @@ import { QUIZ as Q3 } from './quest-3-quiz.js';
 import { QUIZ as Q4 } from './quest-4-quiz.js';
 import { QUIZ as Q5 } from './quest-5-quiz.js';
 import { QUIZ as Q6 } from './quest-6-quiz.js';
+import { QUIZ as Q7 } from './quest-7-quiz.js';
 
-const BANK = { 1: Q1, 2: Q2, 3: Q3, 4: Q4, 5: Q5, 6: Q6 }; // add each quest's questions here as it is built
+const BANK = { 1: Q1, 2: Q2, 3: Q3, 4: Q4, 5: Q5, 6: Q6, 7: Q7 }; // add each quest's questions here as it is built
 const PER = 3, XP = 10;
 const $ = id => document.getElementById(id);
 const el = $('rev');
