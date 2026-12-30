@@ -1,0 +1,161 @@
+// Quest 12: the day after a workout. Soreness, repair and adaptation.
+import { lesson } from './lesson.js';
+import { QUIZ } from './quest-12-quiz.js';
+
+const pct = y => `${Math.round(y)}%`;
+
+lesson({
+  id: 12, unit: 'Unit 4: Defense and repair', title: 'The day after a workout',
+  intro: [
+    'Yesterday you did the squats from Quest 1, and a lot more of them than usual. You felt fine going to bed. This morning the stairs are a problem.',
+    'This quest explains why the soreness waited a day, who does the repairs, and why you end up stronger than before. Mistakes and sore legs have something in common: both are how the improvement gets made.',
+  ],
+  topics: [
+    { goal: 'why soreness shows up a day late, and what causes it', title: 'Why it hurts tomorrow',
+      predict: { q: 'What causes the soreness you feel the day after a hard workout?', opts: ['Lactic acid still sitting in the muscle.', 'Small-scale damage to the fibers, and the repair response.', 'Dehydration.'], a: 1 },
+      body: [
+        'The name for it is <b>delayed onset muscle soreness</b>. It appears about 12 to 24 hours after hard, unfamiliar exercise, peaks between one and three days, and fades within a week.',
+        'The main trigger is <b>eccentric</b> work, which you met in Quest 1: the muscle is pulling while being stretched longer, as your quads do on the way down into a squat or walking downhill. Under that load some <b>sarcomeres</b>, the tiny repeating units of the fiber, are stretched too far. Their structure is disrupted, especially at the <b>Z-lines</b> that mark their ends.',
+      ],
+      more: ['The damage is not what hurts at first. Over the following hours the repair response releases chemicals that make the pain nerve endings in the muscle more sensitive, which is why the soreness builds slowly. Lactic acid is an old explanation that has not held up: it is cleared soon after exercise.'],
+      visuals: [{ type: 'dial', min: 0, max: 168, step: 2, caption: 'Notice that soreness peaks a day or two after the workout, while the repair work is under way. The curves show the typical pattern, not measurements.',
+        label: x => x < 24 ? `Time since the workout: ${x} hours` : `Time since the workout: day ${Math.floor(x / 24)}, ${x % 24} hours`,
+        task: 'Drag the slider from the end of the workout to a week later.',
+        bars: [
+          { name: 'Soreness', max: 100, pts: [[0, 5], [12, 20], [24, 70], [48, 100], [72, 80], [120, 25], [168, 0]], fmt: pct, color: 'var(--mus)' },
+          { name: 'Cleanup by immune cells', max: 100, pts: [[0, 5], [6, 50], [24, 100], [72, 50], [120, 15], [168, 0]], fmt: pct, color: 'var(--blue)' },
+          { name: 'Rebuilding', max: 100, pts: [[0, 0], [24, 30], [72, 100], [120, 80], [168, 40]], fmt: pct, color: 'var(--acc)' },
+        ],
+        notes: [
+          { to: 12, h: 'Feeling fine', p: 'Some sarcomeres are disrupted, but pain nerve endings have not yet been sensitized. Immune cells are starting to arrive.' },
+          { to: 72, h: 'The sore days', p: 'Cleanup is in full swing and the chemicals it releases have made the muscle tender. Rebuilding is ramping up.' },
+          { to: 168, h: 'Recovery', p: 'Soreness fades as rebuilding takes over. The repaired fibers are a little better prepared than before.' },
+        ] }],
+      mini: { id: 'q12a', type: 'sort', kind: 'Sort it', title: 'True or myth?', bins: ['True', 'Myth'],
+        cards: [
+          [['Soreness peaks one to three days after the workout', 'Lowering a weight slowly can make you sorer than lifting it', 'The soreness fades within about a week'], 0],
+          [['Lactic acid sits in the muscle for days', 'Soreness means the muscle is permanently injured', 'The soreness starts during the last rep'], 1],
+          [['Walking downhill can leave your quads sore', 'Some sarcomeres are overstretched during eccentric work', 'Pain nerve endings become more sensitive in the hours after'], 0],
+          [['Only unfit people ever get sore', 'You should feel worst within the first hour', 'No soreness means the workout did nothing'], 1],
+        ],
+        hint: 'Think about timing (a day late), the trigger (eccentric work) and the cause (small-scale damage and the repair response).',
+        why: 'The soreness is delayed, triggered mostly by eccentric work, and caused by disrupted sarcomeres and the repair response, not by lactic acid.',
+        explain: { q: 'A friend says, “My legs are sore from yesterday’s lactic acid.” What would you tell them?', a: 'Lactic acid is cleared soon after exercise, so it cannot explain pain that peaks one to three days later. The soreness comes from small-scale disruption of sarcomeres during eccentric work, and from the repair response, which releases chemicals that make pain nerve endings more sensitive.' } } },
+
+    { goal: 'who repairs a damaged muscle fiber, and how', title: 'The repair crew',
+      predict: { q: 'Is the inflammation in a sore muscle helping or harming the repair?', opts: ['Harming. It should be stopped.', 'Helping. It is a necessary step.', 'It has nothing to do with repair.'], a: 1 },
+      body: [
+        'The repair follows the pattern you saw in the cut finger in Quest 10, on a much smaller scale. First the cleanup: <b>neutrophils</b> arrive and clear damaged material, followed by <b>macrophages</b>.',
+        'The macrophages also wake the builders. Lying on the surface of every muscle fiber are stem cells called <b>satellite cells</b>. On the macrophages’ signal they multiply and then join the damaged fiber, supporting the protein building needed to replace what was broken.',
+      ],
+      more: ['This is why the inflammation is now seen as a necessary part of recovery and not just a side effect. There is a limit, though. If the damage is more than the satellite cells can repair, as in a real muscle tear, the gap is filled with scar tissue, which cannot contract.'],
+      visuals: [
+        { type: 'flow', play: 'Start the repair', ask: 3, caption: 'Notice that cleanup comes before building, and that the immune cells call in the builders.',
+          steps: [
+            { name: 'Sarcomeres are disrupted', text: 'Hard eccentric work overstretches some sarcomeres and breaks up their Z-lines.' },
+            { name: 'Neutrophils arrive', text: 'Within hours these white blood cells move in and start clearing damaged material.' },
+            { name: 'Macrophages take over', text: 'They finish the cleanup and release signals that stimulate the satellite cells.' },
+            { name: 'Satellite cells multiply', text: 'These stem cells, normally quiet on the surface of the fiber, start dividing.' },
+            { name: 'They join the fiber', text: 'The new cells merge with the damaged fiber and support the building of new protein.' },
+            { name: 'Sarcomeres are rebuilt', text: 'New contractile protein is laid down.' },
+          ] },
+        { type: 'tour', img: 'img/muscle-fiber.jpg', w: 675, h: 741, alt: 'Three-level drawing of muscle structure: a whole muscle cut across to show bundles, one bundle enlarged to show the fibers inside it, and one fiber enlarged to show its outer membrane and the myofibrils packed inside',
+          caption: 'Notice the levels: a muscle is bundles of fibers, and a fiber is packed with myofibrils. The damage and repair in this quest happen at the smallest level.', credit: 'Illustration: OpenStax Anatomy and Physiology, CC BY 3.0, with numbers added.',
+          stops: [
+            { x: 20, y: 14, name: 'Whole muscle', text: 'What you can feel through the skin. It is wrapped in connective tissue and made of many bundles.' },
+            { x: 38, y: 47, name: 'Fascicle', text: 'One bundle of muscle fibers, with its own wrapping.' },
+            { x: 20, y: 82, name: 'Muscle fiber', text: 'A single muscle cell. It is long, has many nuclei, and is packed with myofibrils made of sarcomeres laid end to end.' },
+            { x: 48, y: 77, name: 'Sarcolemma', text: 'The fiber’s outer membrane. Satellite cells lie against it, waiting to be called on.' },
+          ] },
+      ],
+      mini: { id: 'q12b', type: 'order', kind: 'Put it in order', title: 'Repairing a fiber', shuf: [2, 4, 0, 3, 1],
+        steps: [
+          ['Eccentric work disrupts some sarcomeres', 'The damage is done during the workout'],
+          ['Neutrophils begin clearing debris', 'The first immune cells arrive'],
+          ['Macrophages signal the satellite cells', 'The cleanup crew calls in the builders'],
+          ['Satellite cells multiply and join the fiber', 'Stem cells merge with the damaged fiber'],
+          ['New protein is built and the fiber is repaired', 'The sarcomeres are rebuilt'],
+        ],
+        hint: 'Damage, first responders, the call for builders, the builders, then the rebuild.',
+        why: 'Damage, neutrophils, macrophages, satellite cells, new protein. Cleanup comes before construction.',
+        explain: { q: 'Why is some inflammation after a workout a good thing?', a: 'The immune cells that cause it do two jobs. They clear away the damaged material, and the macrophages release signals that make satellite cells multiply. Without that step the builders are not called in, so repair and adaptation depend on it.' } } },
+
+    { goal: 'how repeated training makes muscle stronger or more enduring', title: 'Coming back stronger',
+      predict: { q: 'When strength training makes a muscle bigger, what has happened?', opts: ['It has grown many new fibers.', 'Its existing fibers have become thicker.', 'It has filled with fluid.'], a: 1 },
+      body: [
+        'Repair does not just restore what was there. With repeated training the fiber adds extra structural protein, so it becomes thicker and can produce more force. This is <b>hypertrophy</b>. The number of fibers stays about the same: each one grows.',
+        'What you gain depends on what you ask for. <b>Resistance training</b>, such as squats with weight, mainly adds contractile protein. <b>Endurance training</b>, such as the hike in Quest 2, mainly adds mitochondria, myoglobin and capillaries, so fibers tire less easily without getting much bigger.',
+      ],
+      more: ['The muscle also protects itself. After one hard bout, the same workout a couple of weeks later causes far less soreness. The raw materials come from earlier quests: amino acids from the protein you digest (Quest 4), and deep sleep, when the body does much of its building (Quest 8). The World Health Organization recommends muscle-strengthening activity on two or more days a week. <a href="sources.html#q12">Sources</a>'],
+      visuals: [{ type: 'dial', min: 0, max: 12, caption: 'Notice that soreness after the same workout drops quickly, long before the fibers have grown much. The curves show the typical direction of change, not measurements.',
+        label: x => `Weeks of regular strength training: ${x}`,
+        task: 'Drag the slider from week 0 to week 12.',
+        bars: [
+          { name: 'Soreness after the same workout', max: 100, pts: [[0, 100], [2, 40], [4, 20], [12, 10]], fmt: pct, color: 'var(--mus)' },
+          { name: 'Strength', max: 100, pts: [[0, 40], [4, 60], [12, 100]], fmt: pct, color: 'var(--gold)' },
+          { name: 'Fiber thickness', max: 100, pts: [[0, 60], [4, 65], [12, 100]], fmt: pct, color: 'var(--acc)' },
+        ],
+        notes: [
+          { to: 2, h: 'The first sessions', p: 'Everything is unfamiliar and the soreness is at its worst.' },
+          { to: 6, h: 'Protected', p: 'The same workout now causes little soreness. Strength is climbing, partly because your nervous system is getting better at using the fibers you already have.' },
+          { to: 12, h: 'Built', p: 'The fibers themselves are measurably thicker, with more contractile protein in each.' },
+        ] }],
+      mini: { id: 'q12c', type: 'sort', kind: 'Sort it', title: 'Which kind of training?', bins: ['Resistance training', 'Endurance training'],
+        cards: [
+          [['Thicker fibers', 'More contractile protein in each fiber', 'Hypertrophy'], 0],
+          [['More mitochondria', 'More capillaries around each fiber', 'More myoglobin'], 1],
+          [['Heavy squats, few repetitions', 'A greater maximum force', 'Visibly larger muscles'], 0],
+          [['Long hikes or runs', 'Fibers that take longer to tire', 'A better oxygen supply to the fiber'], 1],
+        ],
+        hint: 'Resistance work builds force. Endurance work builds the oxygen supply.',
+        why: 'Resistance training thickens fibers with contractile protein. Endurance training adds mitochondria, myoglobin and capillaries.',
+        explain: { q: 'Why do a good night’s sleep and a meal with protein both matter after a hard workout?', a: 'Rebuilding a fiber means making new protein. The amino acids for it come from digested protein, and much of the body’s repair and building happens during deep sleep. Without either, the repair has less to work with.' } } },
+  ],
+  flashbacks: [
+    { after: 2, mini: { id: 'q12f1', type: 'mcq', kind: 'Flashback to Quests 10 and 11', title: 'Still got it?',
+      v: [
+        { q: 'Which cells make antibodies?', opts: ['B cells that have become plasma cells', 'Platelets', 'Fibroblasts'], a: 0 },
+        { q: 'Which cells lay down the collagen that forms a scar?', opts: ['Neutrophils', 'Fibroblasts', 'Satellite cells'], a: 1 },
+        { q: 'How does an infection cause a fever?', opts: ['The virus heats the blood', 'Muscles overheat', 'Pyrogens raise the set point in the hypothalamus'], a: 2 },
+      ],
+      hint: 'The antibody factories, the collagen builders, and the thermostat.',
+      why: 'Plasma cells make antibodies, fibroblasts build scars, and pyrogens turn up the hypothalamus.' } },
+  ],
+  systems: {
+    title: 'One sore morning, six partners', predict: { q: 'Which cells call the satellite cells into action?', opts: ['Nerve cells.', 'Macrophages.', 'Red blood cells.'], a: 1 },
+    body: ['The damage is in the muscle, but the cleanup crew comes from the immune system, the building materials from the gut, and the complaint from the nerves.'],
+    caption: 'Notice how much of the traffic passes through the blood.',
+    nodes: [
+      { name: 'Muscle fibers', text: 'Some sarcomeres are disrupted by eccentric work. With repair and repetition, the fibers grow thicker.' },
+      { name: 'Blood', text: 'Delivers immune cells, amino acids and oxygen to the working and recovering muscle.' },
+      { name: 'Immune cells', text: 'Neutrophils and macrophages clear the damage. Macrophages signal the satellite cells.' },
+      { name: 'Satellite cells', text: 'Stem cells on the fiber surface. They multiply, join the fiber and support protein building.' },
+      { name: 'Nerves', text: 'Pain endings in the muscle are sensitized during the repair, producing the soreness.' },
+      { name: 'Gut', text: 'Digests protein into amino acids, the raw material for rebuilding.' },
+    ],
+    links: [[0, 2, 'damage signals'], [1, 0, 'immune cells, amino acids, oxygen'], [2, 3, 'wake up and multiply'], [3, 0, 'new cells that join the fiber'], [0, 4, 'chemicals that sensitize pain endings'], [5, 1, 'amino acids']],
+    mini: { id: 'q12s', type: 'sort', kind: 'Sort it', title: 'Who does what?', bins: ['Immune cells', 'Satellite cells', 'Nerves'],
+      cards: [
+        [['Clear away damaged material', 'Include neutrophils and macrophages', 'Arrive within hours'], 0],
+        [['Multiply and join the damaged fiber', 'Are stem cells', 'Lie on the surface of each muscle fiber'], 1],
+        [['Report the soreness', 'Become more sensitive during the repair', 'Are why the stairs hurt'], 2],
+        [['Signal the builders to start', 'Cause the inflammation that repair depends on', 'Do the cleanup before construction'], 0],
+        [['Support the building of new protein', 'Are the muscle’s own repair reserve', 'Have limits: beyond them, scar tissue forms'], 1],
+      ],
+      hint: 'One cleans and signals, one builds, one complains.',
+      why: 'Immune cells clean up and signal, satellite cells rebuild, and nerves report the soreness.',
+      explain: { q: 'In your own words, explain why you are sore the day after a hard workout and stronger a few weeks later.', a: 'Eccentric work overstretches and disrupts some sarcomeres. Immune cells arrive to clear the damage, and the chemicals released make pain endings more sensitive, so soreness peaks one to three days later. Macrophages signal satellite cells, which multiply and join the fibers, and new protein is built. With repeated sessions each fiber adds extra contractile protein and gets thicker, and the muscle becomes protected against the same workout.' } },
+  },
+  recap: { id: 'q12r', type: 'order', kind: 'Recap · put it in order', title: 'The story of the sore legs', shuf: [3, 0, 4, 1, 2],
+    steps: [
+      ['Eccentric work disrupts some sarcomeres', 'The workout causes small-scale damage'],
+      ['Immune cells arrive and clean up', 'Neutrophils and macrophages move in'],
+      ['Pain endings are sensitized and soreness peaks', 'A day or two later, the stairs hurt'],
+      ['Satellite cells help rebuild the fiber', 'Stem cells join in and new protein is made'],
+      ['The fiber ends up thicker and better protected', 'Hypertrophy and less soreness next time'],
+    ],
+    hint: 'Damage, cleanup, soreness, rebuilding, adaptation.',
+    why: 'Damage comes first, cleanup and soreness follow, then rebuilding, and repeated rounds leave the muscle stronger.' },
+  quiz: QUIZ,
+  credits: 'Muscle structure illustration: OpenStax Anatomy and Physiology, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, with numbers added.',
+});
