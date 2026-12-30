@@ -15,10 +15,10 @@ export const QUIZ = [
     { q: 'What is reciprocal inhibition?', opts: ['Both muscles of a pair contracting together', 'A muscle refusing to contract when tired', 'The brain cancelling a reflex', 'Switching off the muscle that would oppose the movement'], a: 3 },
     { q: 'Why would the withdrawal be slower without reciprocal inhibition?', opts: ['The opposing muscle would pull against the movement', 'The signal would have to go to the brain', 'The biceps would get no signal', 'The skin would stop sensing heat'], a: 0 },
   ] },
-  { k: 'fast pain and slow pain', why: 'Thinly myelinated fibers carry the first, sharp pain quickly. Unmyelinated fibers carry the dull, burning pain slowly, so it arrives later and lingers.', v: [
+  { k: 'fast pain and slow pain', why: 'Thinly myelinated fibers carry the first, sharp pain quickly. Unmyelinated fibers carry the dull, aching pain slowly, so it arrives later and lingers.', v: [
     { q: 'After a burn you feel a sharp sting first and a dull ache a moment later. Why are there two?', opts: ['The burn happens twice', 'Two kinds of nerve fiber carry pain at different speeds', 'The brain repeats the message', 'The second pain comes from the muscle'], a: 1 },
     { q: 'What makes one pain fiber carry signals faster than another?', opts: ['It is longer', 'It is closer to the skin', 'It has a myelin wrapping and a wider diameter', 'It carries more blood'], a: 2 },
-    { q: 'Which pain arrives last and lingers?', opts: ['Sharp pain, carried by myelinated fibers', 'Sharp pain, carried by unmyelinated fibers', 'Burning pain, carried by myelinated fibers', 'Burning pain, carried by unmyelinated fibers'], a: 3 },
+    { q: 'Which pain arrives last and lingers?', opts: ['Sharp pain, carried by myelinated fibers', 'Sharp pain, carried by unmyelinated fibers', 'Dull pain, carried by myelinated fibers', 'Dull pain, carried by unmyelinated fibers'], a: 3 },
   ] },
   { k: 'how you stay balanced', why: 'The semicircular canals sense the head turning. The utricle and saccule sense tilt and straight-line acceleration. The brain combines these with signals from the eyes and from stretch sensors in muscles and joints.', v: [
     { q: 'You jerk backward from the stove. Which organ senses your head’s sudden movement?', opts: ['The cochlea', 'The vestibular organs of the inner ear', 'The eardrum', 'The retina'], a: 1 },
