@@ -1,7 +1,7 @@
 // Offline support. Pages are fetched fresh when there is a connection, so updates arrive at once;
 // the saved copy is used only when the network fails. Fonts are served from the saved copy first.
-const CACHE = 'body-quests-2';
-const FILES = ["./", "index.html", "quest-1.html", "quest-2.html", "review.html", "sources.html", "manifest.webmanifest", "css/site.css", "js/app.js", "js/course.js", "js/engine.js", "js/home.js", "js/lesson.js", "js/quest-1-quiz.js", "js/quest-1.js", "js/quest-2-quiz.js", "js/quest-2.js", "js/review.js", "js/store.js", "img/chest.jpg", "img/heart.jpg", "img/icon-180.png", "img/icon-192.png", "img/icon-512.png", "img/muscle-fibers.jpg", "img/sweat-gland.jpg"];
+const CACHE = 'body-quests-3';
+const FILES = ["./", "index.html", "quest-1.html", "quest-2.html", "quest-3.html", "review.html", "sources.html", "manifest.webmanifest", "css/site.css", "js/app.js", "js/course.js", "js/engine.js", "js/home.js", "js/lesson.js", "js/quest-1-quiz.js", "js/quest-1.js", "js/quest-2-quiz.js", "js/quest-2.js", "js/quest-3-quiz.js", "js/quest-3.js", "js/review.js", "js/store.js", "img/adrenal.jpg", "img/chest.jpg", "img/ear.jpg", "img/gut.jpg", "img/heart.jpg", "img/icon-180.png", "img/icon-192.png", "img/icon-512.png", "img/kidney.jpg", "img/liver-pancreas.jpg", "img/lymph.jpg", "img/muscle-fiber.jpg", "img/muscle-fibers.jpg", "img/pituitary.jpg", "img/skin.jpg", "img/sweat-gland.jpg", "img/thyroid.jpg"];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(

@@ -1,0 +1,148 @@
+// Quest 3: touching a hot pan. Reflexes, pain fibers and balance.
+import { lesson } from './lesson.js';
+import { QUIZ } from './quest-3-quiz.js';
+
+const ms = y => `${Math.round(y)}%`;
+
+lesson({
+  id: 3, unit: 'Unit 1: Movement', title: 'Touching a hot pan',
+  intro: [
+    'Your fingertips brush a hot pan. Before you have had time to think “ouch”, your hand is already in the air. Then you take a quick step back and somehow do not fall over.',
+    'This quest follows that half second: a reflex that does not wait for your brain, two kinds of pain that travel at different speeds, and the balance system that keeps you on your feet.',
+  ],
+  topics: [
+    { goal: 'the route a reflex takes, and why it skips the brain', title: 'The reflex arc',
+      predict: { q: 'When you snatch your hand from a hot pan, where is the “pull away” command issued?', opts: ['In the brain, very quickly.', 'In the spinal cord.', 'In the hand itself.'], a: 1 },
+      body: [
+        'A <b>reflex</b> is a fast, automatic response that follows a fixed route called a <b>reflex arc</b>. For a hot pan, the arc starts at pain receptors in your skin, called <b>nociceptors</b>.',
+        'A <b>sensory neuron</b> carries the signal up your arm and into the spinal cord. There it passes to a short <b>interneuron</b>, which passes it to a <b>motor neuron</b>. The motor neuron runs back down the arm and tells your biceps to contract. Your elbow bends and your hand lifts off.',
+      ],
+      more: ['The news does go to your brain as well, along a separate branch. But that trip is longer, so you feel the pain only after the reflex is under way.'],
+      visuals: [{ type: 'flow', play: 'Touch the pan', ask: 2, caption: 'Notice that the dot turns around in the spinal cord. The brain is told, but it is not asked.',
+        steps: [
+          { name: 'Pain receptors fire', text: 'Nociceptors in the skin of your fingertips respond to the damaging heat.' },
+          { name: 'Sensory neuron', text: 'One long nerve cell carries the signal from the fingertip all the way to the spinal cord.' },
+          { name: 'Interneuron in the spinal cord', text: 'A short nerve cell inside the cord passes the signal straight across to the motor neurons. It also sends a copy up toward the brain.' },
+          { name: 'Motor neuron', text: 'The motor neuron carries the command back out of the cord and down the arm.' },
+          { name: 'Biceps contracts', text: 'At the neuromuscular junction the motor neuron releases acetylcholine, just as in Quest 1. The biceps pulls and the hand comes away.' },
+          { name: 'The brain finds out', text: 'A moment later the copy of the signal reaches the brain, and you feel the pain.' },
+        ] }],
+      mini: { id: 'q3a', type: 'order', kind: 'Put it in order', title: 'Around the reflex arc', shuf: [3, 0, 4, 1, 2],
+        steps: [
+          ['Nociceptors in the skin detect the heat', 'Pain receptors in the fingertips fire'],
+          ['A sensory neuron carries the signal to the spinal cord', 'The signal travels up the arm into the cord'],
+          ['An interneuron passes it across inside the cord', 'A short cell in the spinal cord relays it'],
+          ['A motor neuron carries the command to the biceps', 'The command travels back down the arm'],
+          ['The biceps contracts and the hand lifts away', 'The elbow bends and the hand comes off the pan'],
+        ],
+        hint: 'In, across, out: sensing comes first and the muscle comes last.',
+        why: 'Receptor, sensory neuron, interneuron, motor neuron, muscle. That fixed route is the reflex arc.',
+        explain: { q: 'Why is it useful that this reflex does not wait for the brain?', a: 'Going to the brain and back takes longer. Every extra moment on the pan means a deeper burn. Turning the signal around in the spinal cord gets the hand away as fast as the wiring allows.' } } },
+
+    { goal: 'why you feel a sharp pain first and a burning pain later', title: 'Two speeds of pain',
+      predict: { q: 'You feel a sharp sting, then a dull burning ache. Why two pains?', opts: ['The skin is burned twice.', 'Two kinds of nerve fiber carry pain at different speeds.', 'The brain replays the first pain.'], a: 1 },
+      body: [
+        'Nerve fibers do not all conduct at the same speed. A fiber wrapped in <b>myelin</b>, a fatty insulating layer, carries signals much faster than a bare one. Wider fibers are faster too.',
+        'Pain travels on two kinds of fiber. Thin, lightly myelinated fibers (called A-delta fibers) carry the <b>first pain</b>: sharp, quick and easy to locate. Bare, unmyelinated fibers (called C fibers) carry the <b>second pain</b>: dull, burning and slow to fade.',
+      ],
+      more: ['While the reflex bends your elbow, it also quiets the muscle that would straighten it. The same incoming signal excites the motor neurons to your biceps and, through an inhibitory interneuron, switches off the motor neurons to your triceps. This is called <b>reciprocal inhibition</b>.'],
+      visuals: [{ type: 'dial', min: 0, max: 1200, step: 10, caption: 'Notice the order: the hand moves, then the sharp pain arrives, then the burning pain. The timings are typical round figures, not measurements of you.',
+        label: x => `Time since touching the pan: ${x} milliseconds`,
+        task: 'Drag the slider from 0 to 1,200 milliseconds and watch what arrives when.',
+        bars: [
+          { name: 'Reflex: hand pulling away', max: 100, pts: [[0, 0], [40, 0], [150, 100], [1200, 100]], fmt: ms, color: 'var(--mus)' },
+          { name: 'Sharp first pain reaching the brain', max: 100, pts: [[0, 0], [150, 0], [300, 100], [600, 30], [1200, 10]], fmt: ms, color: 'var(--gold)' },
+          { name: 'Burning second pain reaching the brain', max: 100, pts: [[0, 0], [700, 0], [1100, 100], [1200, 100]], fmt: ms, color: 'var(--blue)' },
+        ],
+        notes: [
+          { to: 40, h: 'Signals are on the way', p: 'The sensory signal is travelling up your arm. Nothing has moved yet.' },
+          { to: 150, h: 'The reflex fires', p: 'The spinal cord has already sent the command back. Your biceps is pulling, and your triceps has been told to relax.' },
+          { to: 700, h: 'Sharp pain', p: 'The fast, myelinated fibers have delivered their message to the brain. Now you know exactly where it hurts.' },
+          { to: 1200, h: 'Burning pain', p: 'The slow, unmyelinated fibers finally deliver theirs. This ache lingers.' },
+        ] }],
+      mini: { id: 'q3b', type: 'num', kind: 'Work it out', title: 'How long does the signal take?', tol: 0.05,
+        lead: '<div class="worked"><p class="kick">Worked example</p><p>Time is distance divided by speed. Your fingertip is about 1 meter from your spinal cord. A fast pain fiber conducts at about 20 meters a second. 1 ÷ 20 = 0.05 seconds, which is <b>50 milliseconds</b>. Now your turn.</p></div>',
+        v: [
+          { q: 'A slow, unmyelinated pain fiber conducts at about 1 meter a second. How many milliseconds does its signal take to travel 1 meter?', a: 1000, unit: 'milliseconds' },
+          { q: 'A fast pain fiber conducts at 10 meters a second. How many milliseconds does its signal take to travel 1 meter?', a: 100, unit: 'milliseconds' },
+          { q: 'A slow pain fiber conducts at 2 meters a second. How many milliseconds does its signal take to travel 1 meter?', a: 500, unit: 'milliseconds' },
+        ],
+        hint: 'Divide the distance (1 meter) by the speed to get seconds, then multiply by 1,000 to get milliseconds.',
+        why: 'The slow fibers take around ten to twenty times longer over the same distance. That gap is the pause between the sting and the ache.',
+        explain: { q: 'Why does the biceps pull the hand away faster when the triceps is switched off at the same moment?', a: 'The triceps straightens the elbow, which is the opposite of what the reflex needs. If it stayed active it would pull against the biceps. Switching it off, by reciprocal inhibition, lets the elbow bend freely.' } } },
+
+    { goal: 'how your inner ear, eyes and muscles keep you upright', title: 'Staying on your feet',
+      predict: { q: 'Which organ tells your brain that your head has suddenly moved?', opts: ['The inner ear.', 'The eardrum.', 'The skin of your scalp.'], a: 0 },
+      body: [
+        'Jerking back from the stove throws your weight around. You stay upright because your brain is tracking your head and body the whole time, using three sources.',
+        'The first is the <b>vestibular system</b> in your inner ear. Three fluid-filled loops, the <b>semicircular canals</b>, detect your head turning. Two small chambers in the vestibule, the <b>utricle</b> and <b>saccule</b>, detect tilt and straight-line acceleration. The second source is your eyes. The third is <b>proprioceptors</b>: stretch sensors in your muscles and joints that report where your limbs are.',
+      ],
+      more: ['The <b>cerebellum</b>, at the back of your brain, compares all three with what you meant to do and adjusts your leg and trunk muscles within a fraction of a second.'],
+      visuals: [{ type: 'tour', img: 'img/ear.jpg', w: 947, h: 702, alt: 'Cut-away drawing of the ear showing the eardrum and three small bones of the middle ear, and the inner ear with its looped semicircular canals, vestibule and snail-shaped cochlea',
+        caption: 'Notice how small the balance organs are, and that they share the inner ear with the organ of hearing.', credit: 'Illustration: OpenStax Anatomy and Physiology, CC BY 3.0, with numbers added.',
+        stops: [
+          { x: 33, y: 35, name: 'Semicircular canals', text: 'Three loops set at right angles to each other. When your head turns, the fluid inside lags behind and bends tiny hair cells. Each loop covers one direction of rotation.' },
+          { x: 36, y: 51, name: 'Vestibule', text: 'The chamber that holds the utricle and saccule. Their hair cells are weighed down by tiny crystals, so they respond to gravity, tilt and straight-line acceleration.' },
+          { x: 48, y: 49, name: 'Vestibular nerve', text: 'Carries the balance signals to the brainstem and cerebellum.' },
+          { x: 45, y: 68, name: 'Cochlea', text: 'The snail-shaped organ of hearing. It is next door to the balance organs but does a different job.' },
+        ] }],
+      mini: { id: 'q3c', type: 'sort', kind: 'Sort it', title: 'Which sensor reports it?', bins: ['Semicircular canals', 'Utricle and saccule', 'Proprioceptors'],
+        cards: [
+          [['You spin around to face the sink', 'Your head turns quickly to the left', 'You shake your head “no”'], 0],
+          [['You tip your head toward your shoulder', 'An elevator starts moving upward', 'You lean back and your head tilts'], 1],
+          [['Your ankle is bending more than it was', 'Your calf muscle is being stretched', 'Your knee is bent, and you know it with your eyes shut'], 2],
+          [['The fluid in a loop lags behind the head', 'Rotation in any of three directions', 'You nod your head “yes”'], 0],
+          [['Tiny crystals shift under gravity', 'The car you are in brakes hard', 'You lie down and feel which way is up'], 1],
+        ],
+        hint: 'Turning goes to the loops. Tilt and straight-line speeding up go to the vestibule. Limb position comes from the muscles and joints.',
+        why: 'The canals sense rotation, the utricle and saccule sense tilt and straight-line acceleration, and proprioceptors report the position of your limbs.',
+        explain: { q: 'Why is it harder to balance on one leg with your eyes closed?', a: 'Balance uses three sources: the inner ear, the eyes, and stretch sensors in muscles and joints. Closing your eyes removes one of them, so the brain has less information and its corrections are less accurate.' } } },
+  ],
+  flashbacks: [
+    { after: 2, mini: { id: 'q3f1', type: 'mcq', kind: 'Flashback to Quests 1 and 2', title: 'Still got it?',
+      v: [
+        { q: 'What chemical does a motor neuron release to make a muscle fiber fire?', opts: ['Acetylcholine', 'Calcium', 'Glycogen'], a: 0 },
+        { q: 'Which muscle fibers do most of the work on a long, steady hike?', opts: ['Fast glycolytic', 'Slow oxidative', 'None, the tendons do it'], a: 1 },
+        { q: 'Which part of the brain is the body’s thermostat?', opts: ['The cerebellum', 'The hypothalamus', 'The cochlea'], a: 1 },
+      ],
+      hint: 'Think of the nerve-to-muscle signal from the squat, and of fibers and cooling from the hike.',
+      why: 'Acetylcholine crosses the neuromuscular junction, slow oxidative fibers last for hours, and the hypothalamus is the thermostat.' } },
+  ],
+  systems: {
+    title: 'Half a second, six parts', predict: { q: 'Which part does the reflex signal reach first after leaving the skin?', opts: ['The brain.', 'The arm muscles.', 'The spinal cord.'], a: 2 },
+    body: ['The reflex belongs to the skin, the spinal cord and the arm. Staying upright afterward brings in the brain, the inner ear and the legs.'],
+    caption: 'Notice that the skin’s signal reaches the arm muscles through the spinal cord alone. The brain sits on a side branch.',
+    nodes: [
+      { name: 'Skin', text: 'Nociceptors in the fingertips detect the damaging heat and start the signal.' },
+      { name: 'Spinal cord', text: 'Turns the signal around: an interneuron excites the biceps motor neurons, quiets the triceps ones, and sends a copy to the brain.' },
+      { name: 'Arm muscles', text: 'The biceps contracts and the triceps relaxes, so the elbow bends and the hand lifts away.' },
+      { name: 'Brain', text: 'Receives the pain a moment later. Its cerebellum also combines balance signals and corrects your posture.' },
+      { name: 'Inner ear', text: 'The semicircular canals, utricle and saccule report how your head is moving and tilting.' },
+      { name: 'Leg muscles', text: 'Make the small, fast corrections that keep your weight over your feet. Their stretch sensors report back.' },
+    ],
+    links: [[0, 1, 'pain signal'], [1, 2, 'pull away, and relax the opposing muscle'], [1, 3, 'a copy of the pain signal'], [4, 3, 'head movement and tilt'], [3, 5, 'balance corrections'], [5, 3, 'limb position']],
+    mini: { id: 'q3s', type: 'sort', kind: 'Sort it', title: 'Who does what?', bins: ['Spinal cord', 'Brain', 'Inner ear'],
+      cards: [
+        [['Turns the pain signal around toward the biceps', 'Houses the interneuron of the reflex', 'Issues the “pull away” command'], 0],
+        [['Feels the pain', 'Is where you become aware of the burn', 'Learns about the burn after the hand has moved'], 1],
+        [['Senses the head turning', 'Holds the semicircular canals', 'Reports tilt and acceleration'], 2],
+        [['Switches off the triceps motor neurons', 'Carries out reciprocal inhibition', 'Quiets the muscle that would fight the reflex'], 0],
+        [['Combines signals from ear, eyes and muscles', 'Contains the cerebellum', 'Sends corrections to the legs'], 1],
+      ],
+      hint: 'One turns the reflex around, one feels and coordinates, one senses head movement.',
+      why: 'The spinal cord runs the reflex, the brain feels the pain and coordinates balance, and the inner ear senses head movement.',
+      explain: { q: 'In your own words, trace what happens from touching the pan to standing steady again.', a: 'Pain receptors fire and the signal travels to the spinal cord. An interneuron turns it around: the biceps contracts, the triceps relaxes, and the hand lifts away. A copy reaches the brain and you feel sharp pain, then burning pain. Meanwhile the inner ear, eyes and stretch sensors report the sudden movement, and the cerebellum adjusts the leg muscles to keep you upright.' } },
+  },
+  recap: { id: 'q3r', type: 'order', kind: 'Recap · put it in order', title: 'The story of the hot pan', shuf: [2, 4, 0, 3, 1],
+    steps: [
+      ['Pain receptors in the fingertips fire', 'Nociceptors detect the heat'],
+      ['The spinal cord turns the signal around', 'An interneuron relays it to the motor neurons'],
+      ['The biceps pulls while the triceps relaxes', 'The elbow bends and the hand lifts off'],
+      ['Sharp pain reaches the brain, then burning pain', 'You feel a sting, then an ache'],
+      ['The cerebellum corrects your balance', 'Your legs adjust and you stay upright'],
+    ],
+    hint: 'Sense, relay, move, feel, steady.',
+    why: 'The reflex comes first, the pain arrives after it, and balance corrections follow.' },
+  quiz: QUIZ,
+  credits: 'Ear illustration: OpenStax Anatomy and Physiology, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, with numbers added.',
+});

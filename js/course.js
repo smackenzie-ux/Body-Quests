@@ -3,7 +3,7 @@ export const UNITS = [
   { name: 'Unit 1: Movement', badge: 'Movement badge', quests: [
     { n: 1, title: 'The squat', sub: 'Muscles, nerves, blood and fuel in one move', href: 'quest-1.html' },
     { n: 2, title: 'A long hike', sub: 'Endurance, fuel, cooling', href: 'quest-2.html' },
-    { n: 3, title: 'Touching a hot pan', sub: 'Reflexes and balance' },
+    { n: 3, title: 'Touching a hot pan', sub: 'Reflexes and balance', href: 'quest-3.html' },
   ] },
   { name: 'Unit 2: Fuel', badge: 'Fuel badge', quests: [
     { n: 4, title: 'Eating a meal', sub: 'Gut, pancreas, liver' },
