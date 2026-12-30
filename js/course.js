@@ -8,7 +8,7 @@ export const UNITS = [
   { name: 'Unit 2: Fuel', badge: 'Fuel badge', quests: [
     { n: 4, title: 'Eating a meal', sub: 'Gut, pancreas, liver', href: 'quest-4.html' },
     { n: 5, title: 'Hours without food', sub: 'Stored fuel, hormones', href: 'quest-5.html' },
-    { n: 6, title: 'A glass of water', sub: 'Kidneys and blood pressure' },
+    { n: 6, title: 'A glass of water', sub: 'Kidneys and blood pressure', href: 'quest-6.html' },
   ] },
   { name: 'Unit 3: Control', badge: 'Control badge', quests: [
     { n: 7, title: 'A sudden scare', sub: 'The stress response' },
