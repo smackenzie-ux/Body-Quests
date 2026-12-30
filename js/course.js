@@ -17,7 +17,7 @@ export const UNITS = [
   ] },
   { name: 'Unit 4: Defense and repair', badge: 'Defense and repair badge', quests: [
     { n: 10, title: 'A cut finger', sub: 'Clotting and healing', href: 'quest-10.html' },
-    { n: 11, title: 'Catching a cold', sub: 'The immune system' },
+    { n: 11, title: 'Catching a cold', sub: 'The immune system', href: 'quest-11.html' },
     { n: 12, title: 'The day after a workout', sub: 'Muscle repair' },
   ] },
   { name: 'Boss quest', badge: 'Boss badge', quests: [
