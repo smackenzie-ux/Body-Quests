@@ -16,7 +16,7 @@ export const UNITS = [
     { n: 9, title: 'Hormone feedback loops', sub: 'How levels rise and fall', href: 'quest-9.html' },
   ] },
   { name: 'Unit 4: Defense and repair', badge: 'Defense and repair badge', quests: [
-    { n: 10, title: 'A cut finger', sub: 'Clotting and healing' },
+    { n: 10, title: 'A cut finger', sub: 'Clotting and healing', href: 'quest-10.html' },
     { n: 11, title: 'Catching a cold', sub: 'The immune system' },
     { n: 12, title: 'The day after a workout', sub: 'Muscle repair' },
   ] },
