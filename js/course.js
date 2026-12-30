@@ -13,7 +13,7 @@ export const UNITS = [
   { name: 'Unit 3: Control', badge: 'Control badge', quests: [
     { n: 7, title: 'A sudden scare', sub: 'The stress response', href: 'quest-7.html' },
     { n: 8, title: 'A night’s sleep', sub: 'What your body does overnight', href: 'quest-8.html' },
-    { n: 9, title: 'Hormone feedback loops', sub: 'How levels rise and fall' },
+    { n: 9, title: 'Hormone feedback loops', sub: 'How levels rise and fall', href: 'quest-9.html' },
   ] },
   { name: 'Unit 4: Defense and repair', badge: 'Defense and repair badge', quests: [
     { n: 10, title: 'A cut finger', sub: 'Clotting and healing' },
