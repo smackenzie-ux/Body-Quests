@@ -5,7 +5,7 @@ import { QUIZ } from './quest-4-quiz.js';
 const pct = y => `${Math.round(y)}%`;
 
 lesson({
-  id: 4, unit: 'Unit 2: Fuel', title: 'A meal',
+  id: 4, unit: 'Unit 2: Fuel', title: 'Eating a meal',
   intro: [
     'You sit down to a plate of chicken, rice and buttered vegetables. Over the next several hours your body takes that meal apart, molecule by molecule, and moves the pieces into your blood.',
     'This quest follows the meal down the digestive tube, meets the two organs that supply the chemistry, and ends with the hormone that decides where the fuel goes.',
