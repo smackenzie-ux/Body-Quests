@@ -111,3 +111,4 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .pbar{margin:0 0 14px}.plab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin:0 0 6px}.plab span{font-size:15px}
 .split{display:flex;height:14px;border-radius:9px;overflow:hidden;background:var(--line)}.split i{background:#1d7f55}.split u{background:#b8434e}
 .white .meter{background:var(--line)}
+.nav{padding-bottom:max(10px,env(safe-area-inset-bottom))}.bar{padding-top:max(10px,env(safe-area-inset-top))}

@@ -82,3 +82,6 @@ $('load').onclick = () => {
   if (!s) { $('codefb').textContent = 'That doesn’t look like a progress code. Copy it again from your other device.'; return; }
   save(s); location.reload();
 };
+
+// Already running as an installed app? Then the how-to isn't needed.
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('install').hidden = true;

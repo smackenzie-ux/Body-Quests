@@ -1,0 +1,19 @@
+// Offline support. Pages are fetched fresh when there is a connection, so updates arrive at once;
+// the saved copy is used only when the network fails. Fonts are served from the saved copy first.
+const CACHE = 'body-quests-1';
+const FILES = ["./", "index.html", "quest-1.html", "review.html", "sources.html", "manifest.webmanifest", "css/site.css", "js/app.js", "js/course.js", "js/engine.js", "js/home.js", "js/quest-1-quiz.js", "js/quest-1.js", "js/review.js", "js/store.js", "img/chest.jpg", "img/heart.jpg", "img/icon-180.png", "img/icon-192.png", "img/icon-512.png", "img/muscle-fibers.jpg"];
+
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+
+self.addEventListener('fetch', e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET') return;
+  const keep = res => { if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; };
+  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(keep)));
+  } else if (url.origin === location.origin) {
+    e.respondWith(fetch(req).then(keep).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./'))));
+  }
+});
