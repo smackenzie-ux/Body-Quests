@@ -1,9 +1,56 @@
-{"title":"A night’s sleep","rows":[
-["Sleep has stages N1 (about 5 percent), N2 (about 45), N3 (about 25) and REM (about 25). A cycle averages about 90 minutes and repeats 4 to 6 times a night. Deep N3 sleep dominates the early cycles and REM periods lengthen toward morning.","StatPearls, Physiology, Sleep Stages","https://www.ncbi.nlm.nih.gov/books/NBK526132/","med"],
-["In N2, heart rate and temperature drop and sleep spindles support memory consolidation. In N3, the body repairs and regrows tissue, builds bone and muscle and strengthens the immune system, and waking is hardest. In REM, dreaming occurs and skeletal muscles are paralyzed except the eyes and diaphragm.","StatPearls, Physiology, Sleep Stages","https://www.ncbi.nlm.nih.gov/books/NBK526132/","med"],
-["Adenosine promotes sleep by quieting wake-promoting cells and activating sleep-promoting cells in the hypothalamus. The suprachiasmatic nucleus of the hypothalamus drives the circadian rhythm, which controls the night-time release of melatonin.","StatPearls, Physiology, Sleep Stages","https://www.ncbi.nlm.nih.gov/books/NBK526132/","med"],
-["The pineal gland secretes melatonin. Light, signaled through the suprachiasmatic nucleus, inhibits its production, and falling light in the evening raises it and causes drowsiness.","OpenStax Anatomy and Physiology, chapter 17","OS","text"],
-["Growth hormone from the anterior pituitary speeds up protein building in muscle and bone.","OpenStax Anatomy and Physiology, chapter 17","OS","text"],
-["That adenosine builds up through the waking day and is cleared by sleep, and the examples about naps, jet lag and bright screens, are standard teaching points that were not checked against a medical reference.","","","none"],
-["The “time of day” slider shows the typical daily pattern of light, sleep pressure and melatonin. Its curves are illustrations, not measurements.","","","none"]
-]}
+{
+ "title": "A night’s sleep",
+ "rows": [
+  [
+   "Sleep has stages N1 (about 5 percent), N2 (about 45), N3 (about 25) and REM (about 25). A cycle averages about 90 minutes and repeats 4 to 6 times a night. Deep N3 sleep dominates the early cycles and REM periods lengthen toward morning.",
+   "StatPearls, Physiology, Sleep Stages",
+   "https://www.ncbi.nlm.nih.gov/books/NBK526132/",
+   "med"
+  ],
+  [
+   "In N2, heart rate and temperature drop and sleep spindles support memory consolidation. In N3, the body repairs and regrows tissue, builds bone and muscle and strengthens the immune system, and waking is hardest. In REM, dreaming occurs and skeletal muscles are paralyzed except the eyes and diaphragm.",
+   "StatPearls, Physiology, Sleep Stages",
+   "https://www.ncbi.nlm.nih.gov/books/NBK526132/",
+   "med"
+  ],
+  [
+   "Adenosine promotes sleep by quieting wake-promoting cells and activating sleep-promoting cells in the hypothalamus. The suprachiasmatic nucleus of the hypothalamus drives the circadian rhythm, which controls the night-time release of melatonin.",
+   "StatPearls, Physiology, Sleep Stages",
+   "https://www.ncbi.nlm.nih.gov/books/NBK526132/",
+   "med"
+  ],
+  [
+   "Adenosine builds up in the brain during waking and raises sleep pressure, which falls again during sleep. Light reaches the clock in the hypothalamus from the eyes, the clock controls melatonin release from the pineal gland, and artificial light at night can suppress melatonin. Cycles last about 90 to 110 minutes, 4 to 6 a night. N2 is about 45 to 55 percent of sleep and REM about 20 to 25 percent. Growth hormone release is tied to deep N3 sleep. Cortisol peaks in the early morning. Muscle tone is switched off in REM sleep.",
+   "StatPearls, Physiology of Sleep",
+   "https://www.ncbi.nlm.nih.gov/books/NBK482512/",
+   "med"
+  ],
+  [
+   "The pineal gland secretes melatonin. Light, signaled through the suprachiasmatic nucleus, inhibits its production, and falling light in the evening raises it and causes drowsiness.",
+   "OpenStax Anatomy and Physiology, chapter 17",
+   "OS",
+   "text"
+  ],
+  [
+   "Growth hormone from the anterior pituitary speeds up protein building in muscle and bone.",
+   "OpenStax Anatomy and Physiology, chapter 17",
+   "OS",
+   "text"
+  ],
+  [
+   "The “time of day” slider shows the typical daily pattern of light, sleep pressure and melatonin. Its curves are illustrations, not measurements.",
+   "",
+   "",
+   "none"
+  ],
+  [
+   "The examples about naps and jet lag are reasoned from the two processes above and were not checked against a medical reference.",
+   "",
+   "",
+   "none"
+  ]
+ ],
+ "changed": [
+  "A sleep cycle is now “about 90 to 110 minutes”, and the stage percentages give their ranges."
+ ]
+}

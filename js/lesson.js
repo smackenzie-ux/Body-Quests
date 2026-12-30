@@ -2,6 +2,7 @@
 // goals, then for each topic: predict, explore a visual with "Try this" steps, mini test, explain.
 // Flashbacks, a systems map, a recap and the final questions follow. The engine runs it all.
 import { quest } from './engine.js';
+import { figureSvg, setPose, STAND } from './avatar.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -118,6 +119,40 @@ const W = {
       },
     };
   },
+  // The learner herself: the figure from Quest 1, in this quest's scenario, with numbered spots on her body.
+  me(w, id) {
+    const rest = { ...STAND, ...(w.pose || {}) }, act = w.act ? { ...rest, ...w.act } : null, lie = !!w.lie;
+    const T = ([x, y]) => (lie ? [214 - (398 - y), 398 - (x - 214)] : [x, y]);
+    return {
+      html: `${act ? `<div class="row"><button class="go" data-play>${w.btn}</button></div>` : ''}
+<svg viewBox="${lie ? '-440 250 700 214' : '70 -250 320 672'}" class="me${lie ? ' lie' : ''}" role="group" aria-label="${esc(w.alt || 'A drawing of you, side view, with numbered spots to tap')}">
+<g ${lie ? 'transform="rotate(-90 214 398)"' : ''}>${figureSvg(id)}</g>
+${lie ? '<path d="M-430 432H240" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>' : '<path d="M262 -186H372" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 5"/><text x="372" y="-196" text-anchor="end" style="font-size:19px" fill="var(--ink)">6′2″ tall</text>'}
+${w.stops.map((s, i) => `<g data-k="${i}" data-pin tabindex="0" role="button" aria-label="${esc(s.name)}" style="cursor:pointer"><circle r="${lie ? 17 : 16}" fill="#fff" stroke="#17312a" stroke-width="2.5"/><text text-anchor="middle" y="6.5" style="font-size:18px;font-weight:700" fill="#17312a">${i + 1}</text></g>`).join('')}</svg>
+<div class="row chips">${w.stops.map((s, i) => `<button data-k="${i}" aria-pressed="false">${i + 1} ${s.name}</button>`).join('')}</div><div class="panel" aria-live="polite"><p>${w.hint || 'This is you. Tap a number on the figure, or a name below it.'}</p></div>`,
+      tasks: [...(act ? [{ t: `Press “${w.btn}” and watch.`, sel: `#${id} [data-play]`, ev: 'click' }] : []), { t: `Visit all ${w.stops.length} numbered spots on your figure.`, sel: `#${id} [data-k]`, ev: 'click', all: w.stops.length }],
+      wire(el) {
+        const svg = el.querySelector('svg'), pins = [...el.querySelectorAll('[data-pin]')];
+        const draw = P => { const at = setPose(svg, id, P); pins.forEach((g, i) => { const s = w.stops[i], [x, y] = T(at[s.at]); g.setAttribute('transform', `translate(${x + (s.dx || 0)} ${y + (s.dy || 0)})`); }); };
+        draw(rest);
+        const pick = k => {
+          el.querySelectorAll('button[data-k]').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === k));
+          pins.forEach(g => g.querySelector('circle').setAttribute('fill', g.dataset.k === k ? 'var(--gold)' : '#fff'));
+          const s = w.stops[k]; el.querySelector('.panel').innerHTML = `<h3>${s.name}</h3><p>${s.text}</p>`;
+        };
+        let run = 0;
+        el.addEventListener('click', ev => {
+          const b = ev.target.closest('[data-k]'); if (b) return pick(b.dataset.k);
+          if (!ev.target.closest('[data-play]') || !act) return;
+          const mine = ++run, n = w.cycles || 1, ms = (w.ms || 2600) * n, t0 = performance.now();
+          if (still) { draw(act); setTimeout(() => mine === run && draw(rest), 1200); return; }
+          const f = now => { if (mine !== run) return; const q = Math.min(1, (now - t0) / ms), v = (1 - Math.cos(q * n * 2 * Math.PI)) / 2, P = {}; for (const k in rest) P[k] = rest[k] + (act[k] - rest[k]) * v; draw(P); if (q < 1) requestAnimationFrame(f); };
+          requestAnimationFrame(f);
+        });
+        el.addEventListener('keydown', ev => { const b = ev.target.closest('[data-pin]'); if (b && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); pick(b.dataset.k); } });
+      },
+    };
+  },
   // The labeled map of how body systems connect in this scenario.
   systems(w, id) {
     // The best-connected system sits in the middle; the rest go around it.
@@ -168,6 +203,13 @@ export function lesson(L) {
 <ol class="steps"><li><b>Predict.</b> Guess first. A wrong guess still helps you remember</li><li><b>Explore.</b> Follow the “Try this” steps on the picture</li><li><b>Check.</b> A mini test, then explain it in your own words</li></ol>
 <p>Earlier topics and earlier quests come back as short flashbacks, because recalling something after a gap is what makes it stick. Anything you miss returns in different words. Five final questions are worth 25 XP each.</p>
 <div class="row"><button class="go" data-next>Start the quest</button></div></div></section>`);
+
+  if (L.you) {
+    const [fig, ts] = visual({ type: 'me', ...L.you }, 'wyou');
+    tasks.you = ts;
+    out.push(`<section id="s-you" class="slide white"><div class="in lw"><div><p class="kick">The example in this quest</p><h2>${L.you.title}</h2>${L.you.body.map(p => `<p>${p}</p>`).join('')}<div class="try" data-try="you"></div><div class="row"><button class="go" data-next>On to topic 1</button></div></div>
+<div class="figs">${fig}</div></div></section>`);
+  }
 
   L.topics.forEach((t, i) => {
     const c = cls(), key = `t${i + 1}`, list = [];

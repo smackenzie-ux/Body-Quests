@@ -1,6 +1,32 @@
-{"title":"Hormone feedback loops","rows":[
-["T3 and T4 are built from iodine in the thyroid’s follicles and set the metabolic rate. Low T3 and T4 stimulate TRH from the hypothalamus, which triggers TSH from the anterior pituitary, which stimulates the thyroid. Rising T3 and T4 reduce TSH by negative feedback.","OpenStax Anatomy and Physiology, chapter 17","OS","text"],
-["Without enough dietary iodine the thyroid cannot make T3 and T4, TSH stays high, and the gland enlarges into a goiter.","OpenStax Anatomy and Physiology, chapter 17","OS","text"],
-["A negative feedback loop has a sensor, a control center and an effector. Positive feedback intensifies a change and is normal only with a definite end point. Childbirth (stretch of the cervix, oxytocin, stronger contractions) and blood clotting are the standard examples.","OpenStax Anatomy and Physiology, chapter 1","OS","text"],
-["The symptoms of low thyroid hormone (tired, sluggish, cold) and the use of TSH as the main blood test for thyroid function are standard teaching points that were not checked against a medical reference.","","","none"]
-]}
+{
+ "title": "Hormone feedback loops",
+ "rows": [
+  [
+   "TRH from the hypothalamus releases TSH from the pituitary, and TSH makes the thyroid release hormone: about 80 percent T4 and about 20 percent T3. T3 is the more active form and most of it is made from T4 in the tissues. Thyroid hormone raises the basal metabolic rate, oxygen use, heat production, heart rate and the force of the heartbeat. High T3 and T4 lower TSH. Low thyroid hormone causes lethargy, mental slowness, weight gain and sensitivity to cold. TSH is the first-line blood test for thyroid function.",
+   "StatPearls, Physiology, Thyroid",
+   "https://www.ncbi.nlm.nih.gov/books/NBK519566/",
+   "med"
+  ],
+  [
+   "T3 and T4 are built from iodine in the thyroid’s follicles and set the metabolic rate. Low T3 and T4 stimulate TRH from the hypothalamus, which triggers TSH from the anterior pituitary, which stimulates the thyroid. Rising T3 and T4 reduce TSH by negative feedback.",
+   "OpenStax Anatomy and Physiology, chapter 17",
+   "OS",
+   "text"
+  ],
+  [
+   "Without enough dietary iodine the thyroid cannot make T3 and T4, TSH stays high, and the gland enlarges into a goiter.",
+   "OpenStax Anatomy and Physiology, chapter 17",
+   "OS",
+   "text"
+  ],
+  [
+   "A negative feedback loop has a sensor, a control center and an effector. Positive feedback intensifies a change and is normal only with a definite end point. Childbirth (stretch of the cervix, oxytocin, stronger contractions) and blood clotting are the standard examples.",
+   "OpenStax Anatomy and Physiology, chapter 1",
+   "OS",
+   "text"
+  ]
+ ],
+ "changed": [
+  "Added that the thyroid releases about 80 percent T4 and 20 percent T3, and that T3 is the more active form."
+ ]
+}

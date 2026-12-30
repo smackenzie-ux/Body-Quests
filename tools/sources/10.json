@@ -1,8 +1,58 @@
-{"title":"A cut finger","rows":[
-["Hemostasis has three steps: vascular spasm, a platelet plug and coagulation. Platelets release chemicals as they collect. Thrombin converts fibrinogen into a mesh of fibrin that traps platelets and blood cells. Clotting factors are made mainly by the liver, which needs vitamin K.","OpenStax Anatomy and Physiology, chapter 18","OS","text"],
-["Blood clotting is a positive feedback process with a definite end point.","OpenStax Anatomy and Physiology, chapter 1","OS","text"],
-["The four cardinal signs of inflammation are redness, swelling, pain and heat. Mast cells release histamine, which widens vessels and makes them leaky, letting neutrophils, macrophages and fluid into the tissue.","OpenStax Anatomy and Physiology, chapter 21","OS","text"],
-["Skin repair begins with a clot that scabs over. Fibroblasts lay down collagen, forming granulation tissue, capillaries follow, macrophages clear foreign matter, and the epidermis is rebuilt from basal stem cells. Cuts deeper than the epidermis leave a collagen-rich scar.","OpenStax Anatomy and Physiology, chapter 5","OS","text"],
-["The “time since the cut” slider shows the typical overlap of the healing phases over two weeks. Its timings are illustrations, not measurements.","","","none"],
-["The advice on when redness suggests infection (spreading redness, pus, fever) is general guidance that was not checked against a medical reference.","","","none"]
-]}
+{
+ "title": "A cut finger",
+ "rows": [
+  [
+   "Vessels tighten at once and a platelet plug forms within minutes, followed by a fibrin clot. Neutrophils arrive within the first 24 hours and macrophages around day 3. Rebuilding starts about 3 to 10 days after injury, with collagen from fibroblasts, new vessels and new epidermis. Remodeling begins around day 21 and can last up to a year. The healed wound reaches about 80 percent of the strength of the original tissue.",
+   "StatPearls, Physiology, Wound Healing",
+   "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+   "med"
+  ],
+  [
+   "Wound strength is about 3 percent of normal at one week, about 20 percent at three weeks, and peaks at about 80 percent at three months.",
+   "Almadani and others, Wound Healing: A Comprehensive Review, Seminars in Plastic Surgery 2021",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8432991/",
+   "med"
+  ],
+  [
+   "A skin infection (cellulitis) enters through a break in the skin and shows as spreading redness that is warm, swollen and tender, sometimes with fever. Spreading redness, worsening pain or persistent fever are reasons to seek care. The lesson no longer lists pus, which this reference says is not typical.",
+   "StatPearls, Cellulitis",
+   "https://www.ncbi.nlm.nih.gov/books/NBK549770/",
+   "med"
+  ],
+  [
+   "Hemostasis has three steps: vascular spasm, a platelet plug and coagulation. Platelets release chemicals as they collect. Thrombin converts fibrinogen into a mesh of fibrin that traps platelets and blood cells. Clotting factors are made mainly by the liver, which needs vitamin K.",
+   "OpenStax Anatomy and Physiology, chapter 18",
+   "OS",
+   "text"
+  ],
+  [
+   "Blood clotting is a positive feedback process with a definite end point.",
+   "OpenStax Anatomy and Physiology, chapter 1",
+   "OS",
+   "text"
+  ],
+  [
+   "The four cardinal signs of inflammation are redness, swelling, pain and heat. Mast cells release histamine, which widens vessels and makes them leaky, letting neutrophils, macrophages and fluid into the tissue.",
+   "OpenStax Anatomy and Physiology, chapter 21",
+   "OS",
+   "text"
+  ],
+  [
+   "Skin repair begins with a clot that scabs over. Fibroblasts lay down collagen, forming granulation tissue, capillaries follow, macrophages clear foreign matter, and the epidermis is rebuilt from basal stem cells. Cuts deeper than the epidermis leave a collagen-rich scar.",
+   "OpenStax Anatomy and Physiology, chapter 5",
+   "OS",
+   "text"
+  ],
+  [
+   "The “time since the cut” slider shows the typical overlap of the healing phases over two weeks. Its timings are illustrations, not measurements.",
+   "",
+   "",
+   "none"
+  ]
+ ],
+ "changed": [
+  "“Strengthened for weeks” became: remodeling from about day 21 for up to a year, reaching about 80 percent of the original strength.",
+  "Added when neutrophils and macrophages arrive.",
+  "The infection warning signs no longer include pus and now include worsening pain."
+ ]
+}

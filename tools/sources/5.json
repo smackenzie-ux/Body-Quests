@@ -1,8 +1,57 @@
-{"title":"Hours without food","rows":[
-["In the fasting (postabsorptive) state, glucose and insulin fall, glucagon from the alpha cells rises, and the liver breaks down glycogen and releases glucose. Gluconeogenesis in the liver replaces the glucose that tissues use.","OpenStax Anatomy and Physiology, chapters 17 and 24","OS","text"],
-["Liver glycogen maintains blood glucose. Muscle glycogen cannot be released as glucose and is used by the muscle itself.","StatPearls, Biochemistry, Glycogen","https://www.ncbi.nlm.nih.gov/books/NBK539802/","med"],
-["With insulin low, fat stores are broken down into fatty acids and glycerol. Glycerol can be used to make glucose, and most tissues burn fatty acids.","OpenStax Anatomy and Physiology, chapter 24","OS","text"],
-["After a few days of starvation the liver makes ketone bodies from fats. They become a major fuel for the heart and other organs, and they reduce the breakdown of protein. Starvation states are rare in well-nourished people.","OpenStax Anatomy and Physiology, chapter 24","OS","text"],
-["The “hours since the last meal” slider shows the typical hand-over between fuels. Its timings and percentages are illustrations, not measurements.","","","none"],
-["The sentence on ketones in uncontrolled type 1 diabetes is a standard teaching point. The medical library limited page loads before it could be confirmed.","","","none"]
-]}
+{
+ "title": "Hours without food",
+ "rows": [
+  [
+   "Liver glycogen maintains blood glucose. Muscle glycogen cannot be released as glucose and is used by the muscle itself.",
+   "StatPearls, Biochemistry, Glycogen",
+   "https://www.ncbi.nlm.nih.gov/books/NBK539802/",
+   "med"
+  ],
+  [
+   "Liver glycogen supplies most of the blood glucose for roughly the first 24 hours of a fast and is then used up. Insulin falls and glucagon rises. Ketone bodies follow as the fast continues, and tissues then rely less on glucose.",
+   "StatPearls, Physiology, Fasting",
+   "https://www.ncbi.nlm.nih.gov/books/NBK534877/",
+   "med"
+  ],
+  [
+   "In diabetic ketoacidosis, a lack of insulin lets fat tissue release fatty acids, which the liver turns into ketone bodies. It mostly affects people with type 1 diabetes and is a medical emergency.",
+   "StatPearls, Adult Diabetic Ketoacidosis",
+   "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+   "med"
+  ],
+  [
+   "Liver glycogen averages about 80 grams.",
+   "Murray and Rosenbloom, Nutrition Reviews 2018",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6019055/",
+   "med"
+  ],
+  [
+   "In the fasting (postabsorptive) state, glucose and insulin fall, glucagon from the alpha cells rises, and the liver breaks down glycogen and releases glucose. Gluconeogenesis in the liver replaces the glucose that tissues use.",
+   "OpenStax Anatomy and Physiology, chapters 17 and 24",
+   "OS",
+   "text"
+  ],
+  [
+   "With insulin low, fat stores are broken down into fatty acids and glycerol. Glycerol can be used to make glucose, and most tissues burn fatty acids.",
+   "OpenStax Anatomy and Physiology, chapter 24",
+   "OS",
+   "text"
+  ],
+  [
+   "After a few days of starvation the liver makes ketone bodies from fats. They become a major fuel for the heart and other organs, and they reduce the breakdown of protein. Starvation states are rare in well-nourished people.",
+   "OpenStax Anatomy and Physiology, chapter 24",
+   "OS",
+   "text"
+  ],
+  [
+   "The “hours since the last meal” slider shows the typical hand-over between fuels. Its timings and percentages are illustrations, not measurements.",
+   "",
+   "",
+   "none"
+  ]
+ ],
+ "changed": [
+  "“An overnight fast uses much of the liver’s glycogen” became: about 80 grams, supplying most blood glucose for roughly the first 24 hours.",
+  "The type 1 diabetes sentence now gives the mechanism and names diabetic ketoacidosis."
+ ]
+}

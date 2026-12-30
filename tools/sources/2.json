@@ -1,13 +1,81 @@
-{"title":"A long hike","rows":[
-["Slow (type I) fibers have many mitochondria, high oxidative capacity and resist fatigue. Fast glycolytic (type IIx) fibers have low oxidative capacity, fatigue rapidly and are used for short, all-out efforts. Type IIa fibers sit in between.","StatPearls, Exercise Physiology","https://www.ncbi.nlm.nih.gov/books/NBK482280/","med"],
-["Muscles use both carbohydrate and fatty acids at low intensity, fat yields more total ATP, and power falls when carbohydrate runs low in prolonged exercise. Blood flow per minute is heart rate times stroke volume.","StatPearls, Exercise Physiology","https://www.ncbi.nlm.nih.gov/books/NBK482280/","med"],
-["Glycogen is stored mainly in liver and skeletal muscle. Liver glycogen keeps blood glucose up. Muscle glycogen cannot be released as glucose and is used by the muscle itself.","StatPearls, Biochemistry, Glycogen","https://www.ncbi.nlm.nih.gov/books/NBK539802/","med"],
-["The hypothalamus is the temperature control center. It widens or narrows skin blood vessels, drives sweating and shivering, and high humidity limits cooling by evaporation. Normal core temperature is about 36.1 to 37.2 °C.","StatPearls, Physiology, Heat Loss","https://www.ncbi.nlm.nih.gov/books/NBK541107/","med"],
-["Dehydration lowers blood volume, stroke volume falls and heart rate rises, and drinking prevents both. Skin and muscle compete for blood flow in the heat.","González-Alonso and others, The cardiovascular challenge of exercising in the heat, Journal of Physiology 2008","https://pmc.ncbi.nlm.nih.gov/articles/PMC2375553/","med"],
-["Slow oxidative fibers are thin, rich in capillaries and myoglobin. Fast oxidative fibers are used for walking-type work. Small motor units are recruited before large ones.","OpenStax Anatomy and Physiology, chapter 10","OS","text"],
-["Eccrine sweat glands are coiled glands deep in the skin with a duct to a pore. Sweating is the main way the body cools during exercise.","OpenStax Anatomy and Physiology, chapters 5 and 24","OS","text"],
-["A falling blood volume and more concentrated blood trigger thirst and the release of ADH, which makes the kidneys hold water.","OpenStax Anatomy and Physiology, chapter 26","OS","text"],
-["The fuel store sizes (tens of thousands of calories of fat, about 2,000 of glycogen) are standard round figures and were not confirmed in a medical reference.","","","none"],
-["Sweat loss of a liter or more an hour on a hot climb, “several times more heat than at rest”, and the sweat duct taking back salt are standard teaching points that were not checked.","","","none"],
-["The fiber and fuel sliders show the typical pattern. Their bar lengths are illustrations, not measurements.","","","none"]
-]}
+{
+ "title": "A long hike",
+ "rows": [
+  [
+   "Slow (type I) fibers have many mitochondria, high oxidative capacity and resist fatigue. Fast glycolytic (type IIx) fibers have low oxidative capacity, fatigue rapidly and are used for short, all-out efforts. Type IIa fibers sit in between.",
+   "StatPearls, Exercise Physiology",
+   "https://www.ncbi.nlm.nih.gov/books/NBK482280/",
+   "med"
+  ],
+  [
+   "Muscles use both carbohydrate and fatty acids at low intensity, fat yields more total ATP, and power falls when carbohydrate runs low in prolonged exercise. Blood flow per minute is heart rate times stroke volume.",
+   "StatPearls, Exercise Physiology",
+   "https://www.ncbi.nlm.nih.gov/books/NBK482280/",
+   "med"
+  ],
+  [
+   "Glycogen is stored mainly in liver and skeletal muscle. Liver glycogen keeps blood glucose up. Muscle glycogen cannot be released as glucose and is used by the muscle itself.",
+   "StatPearls, Biochemistry, Glycogen",
+   "https://www.ncbi.nlm.nih.gov/books/NBK539802/",
+   "med"
+  ],
+  [
+   "The hypothalamus is the temperature control center. It widens or narrows skin blood vessels, drives sweating and shivering, and high humidity limits cooling by evaporation. Normal core temperature is about 36.1 to 37.2 °C.",
+   "StatPearls, Physiology, Heat Loss",
+   "https://www.ncbi.nlm.nih.gov/books/NBK541107/",
+   "med"
+  ],
+  [
+   "Dehydration lowers blood volume, stroke volume falls and heart rate rises, and drinking prevents both. Skin and muscle compete for blood flow in the heat.",
+   "González-Alonso and others, The cardiovascular challenge of exercising in the heat, Journal of Physiology 2008",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2375553/",
+   "med"
+  ],
+  [
+   "Muscle holds about 500 grams of glycogen on average (normal range 300 to 700) and the liver about 80 grams (range 0 to 160). Together they are only about 4 percent of the body’s fuel stores. The lesson’s “roughly 2,300 calories” is those 580 grams times 4 calories a gram, which is my own arithmetic.",
+   "Murray and Rosenbloom, Fundamentals of glycogen metabolism for coaches and athletes, Nutrition Reviews 2018",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6019055/",
+   "med"
+  ],
+  [
+   "Whole-body sweat rates during exercise are typically about 0.2 to 3 liters an hour. The coil of the sweat gland makes sweat about as salty as blood plasma, and the duct takes sodium and chloride back, so the sweat that reaches the skin is more dilute.",
+   "Baker and Wolfe, Physiological mechanisms determining eccrine sweat composition, European Journal of Applied Physiology 2020",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7125257/",
+   "med"
+  ],
+  [
+   "Slow oxidative fibers are thin, rich in capillaries and myoglobin. Fast oxidative fibers are used for walking-type work. Small motor units are recruited before large ones.",
+   "OpenStax Anatomy and Physiology, chapter 10",
+   "OS",
+   "text"
+  ],
+  [
+   "Eccrine sweat glands are coiled glands deep in the skin with a duct to a pore. Sweating is the main way the body cools during exercise.",
+   "OpenStax Anatomy and Physiology, chapters 5 and 24",
+   "OS",
+   "text"
+  ],
+  [
+   "A falling blood volume and more concentrated blood trigger thirst and the release of ADH, which makes the kidneys hold water.",
+   "OpenStax Anatomy and Physiology, chapter 26",
+   "OS",
+   "text"
+  ],
+  [
+   "The fiber and fuel sliders show the typical pattern. Their bar lengths are illustrations, not measurements.",
+   "",
+   "",
+   "none"
+  ],
+  [
+   "“Several times more heat than at rest” is a standard teaching point that was not checked against a medical reference.",
+   "",
+   "",
+   "none"
+  ]
+ ],
+ "changed": [
+  "“About 2,000 calories of glycogen” became the measured stores: about 500 grams in muscle and 80 in the liver, roughly 2,300 calories, about 4 percent of stored fuel.",
+  "“A liter or more an hour” of sweat became the measured range, 0.2 to 3 liters an hour."
+ ]
+}

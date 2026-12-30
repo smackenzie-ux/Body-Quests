@@ -7,9 +7,10 @@ const pct = y => `${Math.round(y)}%`;
 lesson({
   id: 11, unit: 'Unit 4: Defense and repair', title: 'Catching a cold',
   intro: [
-    'Someone sneezes on the train. Two days later your throat is scratchy, your nose is blocked and you feel slightly feverish. A week after that, you are fine.',
+    'You share a train pole with someone who has a cold, then rub your nose. Two days later your throat is scratchy, your nose is blocked and you feel slightly feverish. A week after that, you are fine.',
     'This quest follows the fight in between. Your defenses come in layers: barriers that keep most invaders out, a fast general response, and a slower response that is custom-built for this exact virus and remembers it.',
   ],
+  you: {"title": "You, coming down with a cold", "body": ["The person in this quest is you, a couple of days after picking up a cold virus on your hands. Most of what you feel is your own defenses at work."], "caption": "Notice that the infection stays in your nose and throat, while the response involves your whole body. The figure is drawn to scale for your height. The numbered spots show roughly where each part sits.", "stops": [{"at": "face", "name": "Nose and throat", "text": "The virus infects cells of the lining here. Mucus and swelling are part of the response.", "dx": 14, "dy": 10}, {"at": "neck", "name": "Lymph nodes", "text": "Nodes in your neck swell as lymphocytes that recognize the virus multiply.", "dx": 6, "dy": 10}, {"at": "chest", "name": "Bone marrow and thymus", "text": "Marrow makes your white blood cells. T cells matured in the thymus, behind your breastbone.", "dx": 14, "dy": -16}, {"at": "head", "name": "Hypothalamus", "text": "If you run a fever, it is because your thermostat here has been set higher."}, {"at": "thigh", "name": "Muscles", "text": "Aches and tiredness come from the chemical signals of the immune response. Shivering is how muscles raise your temperature."}]},
   topics: [
     { goal: 'the barriers and fast responses that meet a virus first', title: 'The first line',
       predict: { q: 'What does a virus-infected cell do that helps its neighbors?', opts: ['Nothing. It is too late.', 'It releases a warning signal.', 'It makes antibodies.'], a: 1 },
@@ -71,7 +72,7 @@ lesson({
         'While the innate response holds the line, a second system is getting ready. The <b>adaptive</b> response is specific: it targets this exact virus. Its cells are white blood cells called <b>lymphocytes</b>, and it is organized in the <b>lymph nodes</b>, which is why the glands in your neck swell.',
         'Cells carry fragments of the virus, called <b>antigens</b>, to the lymph nodes. There the few lymphocytes that happen to match the antigen are activated and multiply. <b>B cells</b> turn into plasma cells and release <b>antibodies</b>, proteins that lock onto the virus. <b>Cytotoxic T cells</b> kill your own cells that are infected. <b>Helper T cells</b> release signals that boost and coordinate the rest.',
       ],
-      more: ['Building this takes days the first time. But it leaves behind <b>memory cells</b>. If the same virus returns, the response is faster and stronger, and often you never notice. You still catch colds because many different viruses cause them, and memory is specific to each one. Vaccines work by creating memory without the illness.'],
+      more: ['Building this takes days the first time. But it leaves behind <b>memory cells</b>. If the same virus returns, the response is faster and stronger, and often you never notice. You still catch colds, two to four a year for a typical adult, because many different viruses cause them and memory is specific to each one. Rhinoviruses alone come in more than 100 types and cause at least half of adult colds. Vaccines work by creating memory without the illness.'],
       visuals: [
         { type: 'dial', min: 0, max: 12, step: 0.5, caption: 'Notice the gap. The innate response peaks in the first days, and antibodies only arrive after about a week. The curves show the typical pattern for a first infection, not measurements.',
           label: x => `Day ${x} of the cold`,
@@ -142,7 +143,7 @@ lesson({
       ],
       hint: 'If it is the same for every invader and works at once, it is innate. If it is custom-made and remembers, it is adaptive.',
       why: 'The innate response is immediate and general. The adaptive response is slower, specific and leaves memory.',
-      explain: { q: 'In your own words, tell the story of the cold from the sneeze on the train to feeling well.', a: 'Most of the virus is trapped by mucus and swept away by cilia, but some infects cells in the nose. Those cells release interferons, phagocytes arrive, and inflammation makes the nose swollen and runny. Pyrogens raise the set point in the hypothalamus and cause a fever. Meanwhile antigen is carried to the lymph nodes, where matching B and T cells multiply. After several days antibodies and cytotoxic T cells clear the virus, and memory cells remain.' } },
+      explain: { q: 'In your own words, tell the story of the cold from the train ride to feeling well.', a: 'Most of the virus is trapped by mucus and swept away by cilia, but some infects cells in the nose. Those cells release interferons, phagocytes arrive, and inflammation makes the nose swollen and runny. Pyrogens raise the set point in the hypothalamus and cause a fever. Meanwhile antigen is carried to the lymph nodes, where matching B and T cells multiply. After several days antibodies and cytotoxic T cells clear the virus, and memory cells remain.' } },
   },
   recap: { id: 'q11r', type: 'order', kind: 'Recap · put it in order', title: 'The story of the cold', shuf: [2, 4, 1, 0, 3],
     steps: [

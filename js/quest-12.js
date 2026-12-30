@@ -10,6 +10,7 @@ lesson({
     'Yesterday you did the squats from Quest 1, and a lot more of them than usual. You felt fine going to bed. This morning the stairs are a problem.',
     'This quest explains why the soreness waited a day, who does the repairs, and why you end up stronger than before. Mistakes and sore legs have something in common: both are how the improvement gets made.',
   ],
+  you: {"title": "You, the day after squats", "body": ["The person in this quest is you, the morning after a hard squat session, lowering yourself gingerly into a chair. The soreness is a repair job already under way."], "act": {"s": 20, "t": 48, "l": 28, "a1": -30, "a2": -70}, "btn": "Sit down slowly", "ms": 3200, "caption": "Notice that the sore muscles are the ones that were lengthening under load as you lowered yourself. The figure is drawn to scale for your height. The numbered spots show roughly where each part sits.", "stops": [{"at": "thigh", "name": "Quadriceps", "text": "They lengthened under load on every descent, the kind of work that causes the most soreness.", "dx": 10, "dy": 0}, {"at": "hip", "name": "Glutes", "text": "They also braked your descent, and they are sore for the same reason.", "dx": -22, "dy": 4}, {"at": "calf", "name": "Calves", "text": "They steadied your ankles and did far less lengthening work, so they are barely sore."}, {"at": "belly", "name": "Gut and liver", "text": "They supply the amino acids from your meals that the repair uses.", "dx": 6, "dy": -10}, {"at": "head", "name": "Pituitary gland", "text": "It releases growth hormone in deep sleep, one reason rest is part of training."}]},
   topics: [
     { goal: 'why soreness shows up a day late, and what causes it', title: 'Why it hurts tomorrow',
       predict: { q: 'What causes the soreness you feel the day after a hard workout?', opts: ['Lactic acid still sitting in the muscle.', 'Small-scale damage to the fibers, and the repair response.', 'Dehydration.'], a: 1 },
@@ -40,7 +41,7 @@ lesson({
         ],
         hint: 'Think about timing (a day late), the trigger (eccentric work) and the cause (small-scale damage and the repair response).',
         why: 'The soreness is delayed, triggered mostly by eccentric work, and caused by disrupted sarcomeres and the repair response, not by lactic acid.',
-        explain: { q: 'A friend says, “My legs are sore from yesterday’s lactic acid.” What would you tell them?', a: 'Lactic acid is cleared soon after exercise, so it cannot explain pain that peaks one to three days later. The soreness comes from small-scale disruption of sarcomeres during eccentric work, and from the repair response, which releases chemicals that make pain nerve endings more sensitive.' } } },
+        explain: { q: 'A friend says, “My legs are sore from yesterday’s lactic acid.” What would you tell them?', a: 'Blood lactate is back to its resting level within about an hour after exercise, so it cannot explain pain that peaks one to three days later. The soreness comes from small-scale disruption of sarcomeres during eccentric work, and from the repair response, which releases chemicals that make pain nerve endings more sensitive.' } } },
 
     { goal: 'who repairs a damaged muscle fiber, and how', title: 'The repair crew',
       predict: { q: 'Is the inflammation in a sore muscle helping or harming the repair?', opts: ['Harming. It should be stopped.', 'Helping. It is a necessary step.', 'It has nothing to do with repair.'], a: 1 },
@@ -53,8 +54,8 @@ lesson({
         { type: 'flow', play: 'Start the repair', ask: 3, caption: 'Notice that cleanup comes before building, and that the immune cells call in the builders.',
           steps: [
             { name: 'Sarcomeres are disrupted', text: 'Hard eccentric work overstretches some sarcomeres and breaks up their Z-lines.' },
-            { name: 'Neutrophils arrive', text: 'Within hours these white blood cells move in and start clearing damaged material.' },
-            { name: 'Macrophages take over', text: 'They finish the cleanup and release signals that stimulate the satellite cells.' },
+            { name: 'Neutrophils arrive', text: 'Within about 1 to 6 hours these white blood cells move in and start clearing damaged material.' },
+            { name: 'Macrophages take over', text: 'The first wave peaks at about 24 hours and finishes the cleanup. A second, calming wave peaks at 2 to 4 days and releases signals that make the satellite cells divide.' },
             { name: 'Satellite cells multiply', text: 'These stem cells, normally quiet on the surface of the fiber, start dividing.' },
             { name: 'They join the fiber', text: 'The new cells merge with the damaged fiber and support the building of new protein.' },
             { name: 'Sarcomeres are rebuilt', text: 'New contractile protein is laid down.' },

@@ -123,3 +123,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .trace{display:block;width:100%;height:auto;margin:0 0 10px}.loopbox{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.loopbox li{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);font-size:15px}.loopbox li b{display:block}.loopbox li.on{border-color:var(--ink);background:var(--gold);color:#17312a}
 .arrows{margin:10px 0 0;padding-left:1.1em;font-size:.92em}.arrows li{margin:3px 0}.sysmap{display:block;width:100%;max-width:480px;margin:auto;height:auto}.sysmap [data-link]{transition:opacity .2s}
 @media(prefers-reduced-motion:reduce){.flow .dot,.track i{transition:none}}
+
+.me{display:block;width:100%;max-width:300px;max-height:62vh;margin:0 auto;--skin:#f6d2bd;--top:#2f9a98;--shorts:#46506e}.me.lie{max-width:560px}.me [data-pin]:focus-visible circle{stroke:var(--gold);stroke-width:4}
+.me.lie .gnd{display:none}

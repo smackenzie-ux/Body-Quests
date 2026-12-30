@@ -10,6 +10,7 @@ lesson({
     'The meal from Quest 4 was hours ago. Nothing is coming in from your gut, yet your brain still needs a steady supply of glucose every minute.',
     'This quest follows what happens as the hours pass: first a hormone that opens the liver’s store, then a switch to burning fat, and finally a backup fuel for a fast that lasts days.',
   ],
+  you: {"title": "You, hours after your last meal", "body": ["The person in this quest is you, on a busy day when lunch never happened. Nothing is coming in from your gut, yet your blood sugar barely moves."], "caption": "Notice that the fuel now comes from stores spread around your body, not from your gut. The figure is drawn to scale for your height. The numbered spots show roughly where each part sits.", "stops": [{"at": "belly", "name": "Pancreas", "text": "It senses your blood sugar drifting down, releases less insulin and more glucagon.", "dx": -14, "dy": -22}, {"at": "belly", "name": "Liver", "text": "On glucagon’s signal it breaks down its glycogen and makes new glucose, and releases both into your blood.", "dx": 10, "dy": -44}, {"at": "hip", "name": "Fat stores", "text": "Fat tissue releases fatty acids, which most of your body can burn in place of glucose.", "dx": -8, "dy": -6}, {"at": "thigh", "name": "Muscles", "text": "They switch mostly to fatty acids, which spares glucose for your brain."}, {"at": "head", "name": "Brain", "text": "It depends on a steady glucose supply, and can use ketones made by the liver during a long fast."}]},
   topics: [
     { goal: 'how glucagon keeps blood glucose steady between meals', title: 'Glucagon opens the store',
       predict: { q: 'Between meals, what keeps your blood glucose from falling too far?', opts: ['The stomach releases stored sugar.', 'The liver releases glucose.', 'Nothing. It falls until you eat.'], a: 1 },
@@ -48,7 +49,7 @@ lesson({
     { goal: 'what your body burns once the liver’s glycogen runs low', title: 'Switching to fat',
       predict: { q: 'After a night without food, what are your resting muscles mostly burning?', opts: ['Glucose from the blood.', 'Fatty acids.', 'Their own protein.'], a: 1 },
       body: [
-        'The liver’s glycogen is a small store, and an overnight fast uses much of it. The body has two answers.',
+        'The liver’s glycogen is a small store, about 80 grams on average. It supplies most of your blood glucose for roughly the first 24 hours of a fast, and then it is spent. The body has two answers.',
         'First, the liver starts building new glucose from other molecules: amino acids, lactate, and glycerol, which is the backbone of a fat molecule. This is called <b>gluconeogenesis</b>, which means “making new glucose”. Second, with insulin low, <b>fat cells</b> break down their stored fat and release <b>fatty acids</b> into the blood. Muscle and most other tissues burn these instead of glucose.',
       ],
       more: ['The point of the switch is to save glucose for the cells that depend on it most, above all the brain.'],
@@ -83,7 +84,7 @@ lesson({
         'Making glucose from amino acids has a cost: the amino acids come from protein, and much of your protein is muscle. A fast that lasts days needs a better plan.',
         'The liver provides one. It turns fatty acids into small molecules called <b>ketone bodies</b> and releases them into the blood. Many tissues, including the heart, can burn ketones in place of glucose. That lowers the demand for new glucose, so less protein has to be broken down.',
       ],
-      more: ['This is the starvation state, and well-nourished people rarely reach it. Skipping lunch or sleeping overnight does not get you there. In uncontrolled type 1 diabetes, ketones can build up to dangerous levels for a different reason: without insulin, the body behaves as if it were starving even when glucose is plentiful.'],
+      more: ['This is the starvation state, and well-nourished people rarely reach it. Skipping lunch or sleeping overnight does not get you there. In uncontrolled type 1 diabetes, ketones can build up to dangerous levels for a different reason: without insulin, fat tissue releases fatty acids and the liver turns them into ketones, even though glucose is plentiful in the blood. This is diabetic ketoacidosis, and it is a medical emergency.'],
       visuals: [{ type: 'flow', play: 'Follow the fat', ask: 2, caption: 'Notice that fat reaches the brain’s neighbors as ketones, not as fat. The liver does the converting.',
         steps: [
           { name: 'Insulin stays low', text: 'With no food arriving, insulin stays low and glucagon stays high for days.' },

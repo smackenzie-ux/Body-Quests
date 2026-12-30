@@ -10,6 +10,7 @@ lesson({
     'The knife slips while you are chopping an onion. There is a sharp sting, a bead of blood, and then, within a few minutes, the bleeding stops by itself. Two weeks later you can barely find the spot.',
     'This quest follows the repair job from the first second to the last day: sealing the leak, cleaning the site, and rebuilding the skin.',
   ],
+  you: {"title": "You, with a cut finger", "body": ["The person in this quest is you, slicing vegetables when the knife slips. Over the next few minutes your blood will seal the cut, and over the next few weeks your skin will rebuild."], "pose": {"a1": -50, "a2": -110}, "act": {"a1": -62, "a2": -140}, "btn": "Look at the cut", "ms": 1800, "caption": "Notice that the repair starts at the finger but draws on cells made far away in your bones. The figure is drawn to scale for your height. The numbered spots show roughly where each part sits.", "stops": [{"at": "hand", "name": "The cut", "text": "Torn vessels tighten, platelets pile into a plug, and a fibrin mesh turns it into a clot."}, {"at": "forearm", "name": "Blood vessels", "text": "They bring platelets, clotting proteins and white blood cells to the wound."}, {"at": "hip", "name": "Bone marrow", "text": "Red marrow, in bones such as your hip bones and breastbone, makes the platelets and white blood cells.", "dx": 4, "dy": -8}, {"at": "belly", "name": "Liver", "text": "It makes most of the clotting proteins that circulate in your blood.", "dx": 8, "dy": -44}, {"at": "head", "name": "Brain", "text": "It registers the pain, which makes you protect the finger while it heals."}]},
   topics: [
     { goal: 'the three steps that stop bleeding', title: 'Sealing the leak',
       predict: { q: 'What is the first thing a cut blood vessel does?', opts: ['It forms a scab.', 'It squeezes itself narrower.', 'It grows a patch of new cells.'], a: 1 },
@@ -45,7 +46,7 @@ lesson({
         'The knife carried bacteria through your skin, and it left damaged cells behind. The body’s answer is <b>inflammation</b>. Its four classic signs are redness, heat, swelling and pain.',
         'Cells in the tissue called <b>mast cells</b> release <b>histamine</b>. Histamine makes nearby blood vessels widen, so more blood arrives: that is the redness and heat. It also makes the vessel walls leaky, so fluid seeps into the tissue: that is the swelling. Through the same gaps come white blood cells, first <b>neutrophils</b> and then <b>macrophages</b>. Both are <b>phagocytes</b>, cells that engulf and digest bacteria and debris.',
       ],
-      more: ['So mild redness and warmth in the first days are the repair crew at work. Spreading redness, pus, or a fever are different: those suggest the bacteria are winning, and are a reason to see a doctor.'],
+      more: ['So mild redness and warmth in the first days are the repair crew at work. Redness that keeps spreading, pain that keeps getting worse, or a fever are different: those are signs of a skin infection, and a reason to see a doctor.'],
       visuals: [{ type: 'dial', min: 0, max: 14, step: 0.25, caption: 'Notice that the phases overlap. Inflammation is under way before the clot is finished, and rebuilding starts before inflammation ends. The curves show the typical pattern, not measurements.',
         label: x => x < 1 ? `Time since the cut: ${Math.round(x * 24)} hours` : `Time since the cut: day ${Math.floor(x)}${x % 1 ? ' and a bit' : ''}`,
         task: 'Drag the slider from the moment of the cut to two weeks later.',
@@ -57,9 +58,9 @@ lesson({
         ],
         notes: [
           { to: 0.25, h: 'Hemostasis', p: 'Spasm, platelet plug and fibrin clot. The bleeding stops within minutes.' },
-          { to: 3, h: 'Inflammation', p: 'Histamine has widened the vessels. Phagocytes are clearing bacteria and debris. The area is red, warm and a little swollen.' },
+          { to: 3, h: 'Inflammation', p: 'Histamine has widened the vessels. Neutrophils arrive within the first 24 hours and macrophages around day 3, clearing bacteria and debris. The area is red, warm and a little swollen.' },
           { to: 10, h: 'Rebuilding', p: 'Fibroblasts are laying down collagen and new capillaries are growing in. New epidermis is creeping across under the scab.' },
-          { to: 14, h: 'Remodeling', p: 'The scab has come away. The new tissue goes on being reorganized and strengthened for weeks.' },
+          { to: 14, h: 'Remodeling', p: 'The scab has come away. Remodeling begins around day 21 and can go on for up to a year. A healed wound reaches about 80 percent of the strength of the original skin, never 100.' },
         ] }],
       mini: { id: 'q10b', type: 'fill', kind: 'Fill in the notes', title: 'The inflammation notes', extra: ['fibrin', 'insulin'],
         texts: [

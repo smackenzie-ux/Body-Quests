@@ -16,6 +16,8 @@ for f in sorted(glob.glob('tools/sources/*.json'), key=lambda p: int(re.search(r
             out.append('<ul>' + ''.join(f'<li>{r[0]}</li>' for r in rows) + '</ul>')
         else:
             out.append('<table class="src"><tbody>' + ''.join(f'<tr><td>{r[0]}</td><td><a href="{html.escape(S.get(r[2], r[2]))}">{r[1]}</a></td></tr>' for r in rows) + '</tbody></table>')
+    if d.get('changed'):
+        out.append('<h3 style="margin-top:22px">What the 30 December check changed</h3><ul>' + ''.join(f'<li>{c}</li>' for c in d['changed']) + '</ul>')
 block = '<!--quests-->\n<section><div class="in narrow">\n' + '\n'.join(out) + '\n</div></section>\n<!--/quests-->\n'
 p = 'sources.html'; s = open(p, encoding='utf-8').read()
 if '<!--quests-->' in s: s = re.sub(r'<!--quests-->.*?<!--/quests-->\n', lambda m: block, s, flags=re.S)

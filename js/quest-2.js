@@ -10,6 +10,17 @@ lesson({
     'A squat is over in seconds. A hike asks the same legs to keep going for hours, and that changes almost everything: which fibers do the work, which fuel they burn, and how you get rid of the heat.',
     '<b>Why a hike?</b> The World Health Organization recommends that adults get at least 150 minutes of moderate activity a week. Brisk walking counts. <a href="sources.html">Sources</a>',
   ],
+  you: { title: 'You, three hours up the trail',
+    body: ['The person in this quest is you: 6 feet 2, long legs, pack on, halfway up a mountain on a warm day. Everything in the next four topics is happening inside this body at once.'],
+    btn: 'Climb a few steps', act: { s: 12, t: 26, l: 12, a1: -24, a2: -50 }, cycles: 3, ms: 1100,
+    caption: 'Notice how many places are involved in something as simple as walking uphill. The figure is drawn to scale for your height. The numbered spots show roughly where each organ sits.',
+    stops: [
+      { at: 'thigh', name: 'Thigh muscles', text: 'Your quads and glutes lift you with every step. Slow oxidative fibers are doing most of it.' },
+      { at: 'belly', dy: -20, name: 'Liver and fat stores', text: 'Your fuel depots. Fat supplies most of the energy at this pace, and your liver keeps your blood sugar steady.' },
+      { at: 'chest', name: 'Heart and lungs', text: 'Delivering oxygen and fuel, and carrying heat away. Your pulse creeps up as you lose water.' },
+      { at: 'arm', dx: 6, dy: 40, name: 'Skin', text: 'Sweat is evaporating from your skin and taking heat with it. The blood vessels here are wide open.' },
+      { at: 'head', name: 'Hypothalamus', text: 'Your thermostat and water monitor. It ordered the sweating, and it is about to make you thirsty.' },
+    ] },
   topics: [
     { goal: 'which muscle fibers can work for hours, and why', title: 'Fibers built to last',
       predict: { q: 'Which muscle fibers do most of the work on a steady, hours-long walk?', opts: ['The biggest, strongest fibers.', 'Small fibers that are slow but hard to tire.', 'All fibers share the work equally.'], a: 1 },
@@ -48,7 +59,7 @@ lesson({
     { goal: 'which fuels power a long effort, and which one runs low', title: 'Fuel for hours',
       predict: { q: 'On a long, gentle hike, which fuel gives you the most energy?', opts: ['Sugar in your blood.', 'Fat.', 'Protein from your muscles.'], a: 1 },
       body: [
-        'You carry two main fuel stores. <b>Fat</b> is the big one: even a lean adult stores tens of thousands of calories of it. <b>Glycogen</b> is the small one. It is carbohydrate packed into your muscles and liver, and it adds up to only about 2,000 calories.',
+        'You carry two main fuel stores. <b>Fat</b> is the big one. <b>Glycogen</b> is the small one. It is carbohydrate packed into your muscles (about 500 grams on average, with a normal range of 300 to 700) and your liver (about 80 grams). At 4 calories a gram that is roughly 2,300 calories, and only about 4 percent of all the fuel your body stores.',
         'Fat needs plenty of oxygen and is slow to deliver, so it suits a gentle pace. The harder you push, the more your muscles lean on glycogen, which is quicker to burn.',
       ],
       more: ['Your liver has a second job on a hike. It releases glucose from its own glycogen to keep your blood sugar steady, which your brain depends on. When glycogen runs low, hard efforts feel suddenly much harder. A snack with carbohydrate tops the supply up.'],
@@ -74,7 +85,7 @@ lesson({
         ],
         hint: 'One tank is huge and slow. The other is small, quick, and stored in two places.',
         why: 'Fat is the huge, slow tank. Glycogen is the small, quick one, held in muscle and liver, and it is the one that runs low.',
-        explain: { q: 'You have tens of thousands of calories of fat on board. So why can you still “run out of energy” on a long hike?', a: 'Fat can only be burned slowly, with lots of oxygen, so it cannot power hard efforts by itself. Those efforts rely on glycogen, and the glycogen store is small. When it runs low, you are left with the slow fuel only, and your blood sugar becomes harder to hold steady.' } } },
+        explain: { q: 'Glycogen is only about 4 percent of your stored fuel, and nearly all the rest is fat. So why can you still “run out of energy” on a long hike?', a: 'Fat can only be burned slowly, with lots of oxygen, so it cannot power hard efforts by itself. Those efforts rely on glycogen, and the glycogen store is small. When it runs low, you are left with the slow fuel only, and your blood sugar becomes harder to hold steady.' } } },
 
     { goal: 'how your body gets rid of the heat that working muscles make', title: 'Keeping cool',
       predict: { q: 'What cools you when you sweat?', opts: ['The sweat is colder than your skin.', 'The sweat evaporating.', 'The salt in the sweat.'], a: 1 },
@@ -113,7 +124,7 @@ lesson({
     { goal: 'why losing water makes your heart work harder', title: 'Water, and a rising pulse',
       predict: { q: 'Hours into a hot hike at the same steady pace, what happens to your heart rate?', opts: ['It slowly drops as you settle in.', 'It stays exactly the same.', 'It creeps upward.'], a: 2 },
       body: [
-        'The water in sweat comes out of your blood plasma, the liquid part of your blood. On a hot climb you can lose a liter or more each hour. If you do not replace it, the volume of your blood slowly falls.',
+        'The water in sweat comes out of your blood plasma, the liquid part of your blood. Sweat rates during exercise range from about 0.2 to 3 liters an hour, depending on the person, the effort and the weather, so a liter an hour on a hot climb is well within reach. If you do not replace it, the volume of your blood slowly falls.',
         'Less blood means less returns to your heart, so each beat sends out a little less. To deliver the same flow to your muscles and skin, your heart has to beat more often.',
       ],
       more: ['Your hypothalamus notices that your blood is getting more concentrated. It makes you thirsty, and it has the pituitary gland just below it release <b>ADH</b>, a hormone that tells your kidneys to hold on to water. You will meet ADH again in Quest 6.'],

@@ -1,8 +1,50 @@
-{"title":"A sudden scare","rows":[
-["Short-term stress, the fight-or-flight response, is driven by epinephrine and norepinephrine from the adrenal medulla, under a nerve pathway from the hypothalamus. The medulla’s cells are modified sympathetic nerve cells.","OpenStax Anatomy and Physiology, chapter 17","OS","text"],
-["Sympathetic activity raises heart rate and force, widens the airways and pupils, releases glucose from the liver, and reduces digestion and blood flow to the gut and skin. The parasympathetic system does the reverse (“rest and digest”).","OpenStax Anatomy and Physiology, chapter 15","OS","text"],
-["The hypothalamus releases CRH, the anterior pituitary releases ACTH, and the adrenal cortex releases cortisol. Cortisol promotes the breakdown of glycogen, fat and muscle protein, and turns down the inflammatory response. Cortisol feeds back to reduce CRH and ACTH.","OpenStax Anatomy and Physiology, chapter 17","OS","text"],
-["The outer layer of the adrenal cortex makes aldosterone and the middle layer makes cortisol.","OpenStax Anatomy and Physiology, chapter 17","OS","text"],
-["The “time since the horn” slider shows the typical pattern of response and recovery over ten minutes. Its curves are illustrations, not measurements.","","","none"],
-["These facts have not yet been confirmed in a medical reference. The medical library limited page loads.","","","none"]
-]}
+{
+ "title": "A sudden scare",
+ "rows": [
+  [
+   "The fast stress response releases epinephrine and norepinephrine from the adrenal medulla. It raises heart rate, the force of each beat and blood pressure, widens the airways, sends more blood to working muscles and less to the gut, slows digestion and raises blood glucose. The slower response runs from CRH to ACTH to cortisol from the adrenal cortex.",
+   "StatPearls, Physiology, Stress Reaction",
+   "https://www.ncbi.nlm.nih.gov/books/NBK541120/",
+   "med"
+  ],
+  [
+   "Short-term stress, the fight-or-flight response, is driven by epinephrine and norepinephrine from the adrenal medulla, under a nerve pathway from the hypothalamus. The medulla’s cells are modified sympathetic nerve cells.",
+   "OpenStax Anatomy and Physiology, chapter 17",
+   "OS",
+   "text"
+  ],
+  [
+   "Sympathetic activity raises heart rate and force, widens the airways and pupils, releases glucose from the liver, and reduces digestion and blood flow to the gut and skin. The parasympathetic system does the reverse (“rest and digest”).",
+   "OpenStax Anatomy and Physiology, chapter 15",
+   "OS",
+   "text"
+  ],
+  [
+   "The hypothalamus releases CRH, the anterior pituitary releases ACTH, and the adrenal cortex releases cortisol. Cortisol promotes the breakdown of glycogen, fat and muscle protein, and turns down the inflammatory response. Cortisol feeds back to reduce CRH and ACTH.",
+   "OpenStax Anatomy and Physiology, chapter 17",
+   "OS",
+   "text"
+  ],
+  [
+   "The outer layer of the adrenal cortex makes aldosterone and the middle layer makes cortisol.",
+   "OpenStax Anatomy and Physiology, chapter 17",
+   "OS",
+   "text"
+  ],
+  [
+   "The “time since the horn” slider shows the typical pattern of response and recovery over ten minutes. Its curves are illustrations, not measurements.",
+   "",
+   "",
+   "none"
+  ],
+  [
+   "Widening of the pupils, and cortisol feeding back directly on the hypothalamus and pituitary, are in the college textbook but were not found in the medical reference that was read.",
+   "",
+   "",
+   "none"
+  ]
+ ],
+ "changed": [
+  "The figure’s scene now matches the lesson (a car horn)."
+ ]
+}

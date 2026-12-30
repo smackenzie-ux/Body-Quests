@@ -11,6 +11,7 @@ lesson({
     'It is late evening. Your eyelids are heavy, your thoughts are slowing down, and in a few minutes you will lose consciousness for about eight hours. Your brain will stay busy the whole time.',
     'This quest follows one night: the two forces that push you into sleep, the stages you cycle through, and the work your body gets done while you are out.',
   ],
+  you: {"title": "You, asleep", "lie": true, "body": ["The person in this quest is you, in bed for the night. You look switched off, but your brain is cycling through stages and your body is doing repair work."], "caption": "Notice how much is going on in a body that is lying still. The figure is drawn to scale for your height. The numbered spots show roughly where each part sits.", "stops": [{"at": "head", "name": "Brain", "text": "It cycles through light sleep, deep sleep and REM sleep several times a night.", "dx": -12, "dy": 2}, {"at": "face", "name": "Eyes", "text": "In REM sleep they dart about under your eyelids, which is where the stage gets its name.", "dx": 8, "dy": -18}, {"at": "neck", "name": "Pituitary and pineal glands", "text": "Deep in your head, the pineal gland releases melatonin in the dark and the pituitary releases growth hormone in deep sleep.", "dx": 26, "dy": 22}, {"at": "chest", "name": "Heart and lungs", "text": "Your heart rate and breathing slow in deep sleep and become irregular in REM."}, {"at": "thigh", "name": "Muscles", "text": "In REM sleep most of your skeletal muscles are switched off, so you do not act out your dreams."}]},
   topics: [
     { goal: 'the two forces that decide when you feel sleepy', title: 'Why you get sleepy',
       predict: { q: 'What tells your brain that night has come?', opts: ['Your muscles getting tired.', 'Light fading, as detected by your eyes.', 'Your stomach emptying.'], a: 1 },
@@ -49,9 +50,9 @@ lesson({
       predict: { q: 'Is sleep one steady state from bedtime to morning?', opts: ['Yes, once you are asleep you stay at the same depth.', 'No, you cycle through different stages several times.', 'No, it gets steadily deeper until morning.'], a: 1 },
       body: [
         'Sleep has two kinds. <b>Non-REM</b> sleep comes in three stages, from light to deep: <b>N1</b>, <b>N2</b> and <b>N3</b>. Then comes <b>REM</b> sleep, named for the rapid eye movements that go with it.',
-        'You move through them in a <b>cycle</b> that lasts about 90 minutes, and you complete four to six cycles a night. The cycles are not identical. Deep N3 sleep fills the early ones. Toward morning, the REM periods get longer.',
+        'You move through them in a <b>cycle</b> that lasts about 90 to 110 minutes, and you complete four to six cycles a night. The cycles are not identical. Deep N3 sleep fills the early ones. Toward morning, the REM periods get longer.',
       ],
-      more: ['Over a whole night, roughly 5 percent of sleep is N1, 45 percent is N2, 25 percent is N3 and 25 percent is REM.'],
+      more: ['Over a whole night, about 5 percent of sleep is N1, 45 percent is N2, 25 percent is N3 and 25 percent is REM. These are typical figures for a healthy adult. N2 can be as much as 55 percent and REM as little as 20.'],
       visuals: [{ type: 'flow', play: 'Fall asleep', ask: 3, ms: 1300, caption: 'Notice that REM comes at the end of the cycle, and that the brain in REM looks almost awake.',
         steps: [
           { name: 'Awake, eyes closed', text: 'Melatonin and sleep pressure are both high. You drift.' },
