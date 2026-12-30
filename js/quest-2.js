@@ -25,7 +25,7 @@ lesson({
     { goal: 'which muscle fibers can work for hours, and why', title: 'Fibers built to last',
       predict: { q: 'Which muscle fibers do most of the work on a steady, hours-long walk?', opts: ['The biggest, strongest fibers.', 'Small fibers that are slow but hard to tire.', 'All fibers share the work equally.'], a: 1 },
       body: [
-        'Your leg muscles contain three kinds of fiber, mixed together. <b>Slow oxidative</b> fibers are thin and not very strong, but they are packed with mitochondria (the cell’s oxygen-burning power stations) and wrapped in tiny blood vessels called capillaries. They also hold <b>myoglobin</b>, a red protein that stores a little oxygen inside the fiber.',
+        'Your leg muscles contain three kinds of fiber, mixed together. <b>Slow oxidative</b> fibers produce little force, but they are packed with mitochondria (the cell’s oxygen-burning power stations) and wrapped in tiny blood vessels called capillaries. They also hold <b>myoglobin</b>, a red protein that stores a little oxygen inside the fiber.',
         '<b>Fast glycolytic</b> fibers are the opposite: thick, powerful, and able to make ATP quickly without oxygen. They tire in moments. <b>Fast oxidative</b> fibers sit in between.',
       ],
       more: ['Your nervous system calls on the small, tireless fibers first, and adds the bigger ones only as the effort rises. You met this in Quest 1: bigger efforts bring in more and larger motor units.'],

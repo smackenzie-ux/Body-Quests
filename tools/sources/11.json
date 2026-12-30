@@ -26,7 +26,13 @@
    "med"
   ],
   [
-   "That T cell responses are mounted in the lymph nodes, and that swept-up mucus is swallowed into stomach acid, are from the college textbook only.",
+   "Dendritic cells pick up antigen in the tissues and carry it to the nearest lymph nodes, where they activate T cells. This starts the adaptive response. They begin arriving about 6 hours after picking up antigen and peak at about 24 hours.",
+   "Olson, Williams and Eisenbarth, Dendritic Cell Migration, Immunological Reviews 2025",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC12665179/",
+   "med"
+  ],
+  [
+   "That swept-up mucus is swallowed into stomach acid is from the college textbook only.",
    "OpenStax Anatomy and Physiology",
    "OS",
    "text"

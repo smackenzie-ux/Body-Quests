@@ -50,20 +50,26 @@
    "med"
   ],
   [
-   "Slow oxidative fibers are thin, rich in capillaries and myoglobin. Fast oxidative fibers are used for walking-type work. Small motor units are recruited before large ones.",
-   "OpenStax Anatomy and Physiology, chapter 10",
-   "OS",
-   "text"
+   "Type I (slow) fibers are densely supplied with capillaries, rich in myoglobin and mitochondria, resist fatigue and produce little force. Type IIa fibers are fast but still rely on oxidative metabolism. Type IIx fibers are fast, forceful and fatigue easily.",
+   "Mukund and Subramaniam, Skeletal muscle: A review of molecular structure and function, WIREs Systems Biology and Medicine 2020",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6916202/",
+   "med"
+  ],
+  [
+   "Within a muscle, motor units are recruited in order from smallest to largest, with limited exceptions such as very fast contractions.",
+   "Marshall and others, Flexible neural control of motor units, Nature Neuroscience 2022",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9633430/",
+   "med"
+  ],
+  [
+   "Thirst is triggered by a rise in blood concentration, a fall in blood volume or pressure, and angiotensin II, sensed by a group of structures at the front of the brain next to the hypothalamus.",
+   "Zimmerman, Leib and Knight, Neural circuits underlying thirst and fluid homeostasis, Nature Reviews Neuroscience 2017",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5955721/",
+   "med"
   ],
   [
    "Eccrine sweat glands are coiled glands deep in the skin with a duct to a pore. Sweating is the main way the body cools during exercise.",
    "OpenStax Anatomy and Physiology, chapters 5 and 24",
-   "OS",
-   "text"
-  ],
-  [
-   "That the same two changes trigger thirst is from the college textbook only.",
-   "OpenStax Anatomy and Physiology",
    "OS",
    "text"
   ],
@@ -82,6 +88,7 @@
  ],
  "changed": [
   "“About 2,000 calories of glycogen” became the measured stores: about 500 grams in muscle and 80 in the liver, roughly 2,300 calories, about 4 percent of stored fuel.",
-  "“A liter or more an hour” of sweat became the measured range, 0.2 to 3 liters an hour."
+  "“A liter or more an hour” of sweat became the measured range, 0.2 to 3 liters an hour.",
+  "Slow fibers were described as “thin”. The reference does not support that, so the lesson now says they produce little force."
  ]
 }
