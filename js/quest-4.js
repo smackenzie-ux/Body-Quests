@@ -103,7 +103,7 @@ lesson({
         'The pancreas has a second job that has nothing to do with the tube. Scattered through it are clusters of cells called <b>islets</b>. When blood glucose rises after a meal, the <b>beta cells</b> in the islets release the hormone <b>insulin</b> into the blood.',
         'Insulin lets muscle and fat cells take glucose in. It tells the liver to store glucose as <b>glycogen</b>, the same reserve you drew on during the hike in Quest 2. As glucose leaves the blood, its level falls back to normal and insulin release slows.',
       ],
-      visuals: [{ type: 'loop', name: 'Blood glucose', set: 'usual level', caption: 'Notice that the rise in glucose is what triggers the response that removes it. This is the same negative feedback pattern as body temperature in Quest 2.',
+      visuals: [{ type: 'loop', name: 'Blood glucose', set: 'the usual level', caption: 'Notice that the rise in glucose is what triggers the response that removes it. This is the same negative feedback pattern as body temperature in Quest 2.',
         pushes: [{ btn: 'Eat the meal', dir: 1, parts: ['Beta cells in the pancreas detect the rising glucose.', 'The beta cells release insulin into the blood.', 'Muscle and fat cells take up glucose. The liver stores it as glycogen.', 'Blood glucose falls back and insulin release slows.'] }] }],
       mini: { id: 'q4d', type: 'mcq', kind: 'Quick check', title: 'After the meal',
         v: [

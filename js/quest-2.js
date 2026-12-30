@@ -84,7 +84,7 @@ lesson({
       ],
       more: ['Sweat cools you only when it <b>evaporates</b>. Turning liquid water into vapor takes a lot of heat, and that heat comes out of your skin. In humid air sweat evaporates slowly and drips off instead, which is why muggy days feel so much hotter.'],
       visuals: [
-        { type: 'loop', name: 'Core temperature', set: '37 °C', caption: 'Notice that the line always heads back to the dashed set point. A change triggers a response that undoes the change. That is negative feedback.',
+        { type: 'loop', name: 'Core temperature', set: 'the set point, 37 °C', caption: 'Notice that the line always heads back to the dashed set point. A change triggers a response that undoes the change. That is negative feedback.',
           pushes: [
             { btn: 'Climb a steep hill', dir: 1, parts: ['Nerve endings in the hypothalamus and skin detect warmer blood.', 'The hypothalamus compares it with the set point.', 'Sweat glands switch on. Skin blood vessels widen.', 'Heat leaves through the skin. Temperature falls back.'] },
             { btn: 'Stop at a windy summit', dir: -1, parts: ['Nerve endings in the skin and hypothalamus detect cooling.', 'The hypothalamus compares it with the set point.', 'Skin blood vessels narrow. Muscles shiver.', 'Less heat is lost and more is made. Temperature rises back.'] },
