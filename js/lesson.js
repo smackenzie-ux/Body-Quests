@@ -13,7 +13,7 @@ const W = {
   // A real textbook illustration with numbered stops to visit.
   tour(w, id) {
     return {
-      html: `<div class="pic2"><img src="${w.img}" alt="${esc(w.alt)}" width="${w.w}" height="${w.h}" loading="lazy">${w.stops.map((s, i) => `<button class="pin" data-k="${i}" style="left:${s.x}%;top:${s.y}%" aria-label="${esc(s.name)}" aria-pressed="false">${i + 1}</button>`).join('')}</div>
+      html: `<div class="pic2" style="--ar:${(w.w / w.h).toFixed(3)}"><img src="${w.img}" alt="${esc(w.alt)}" width="${w.w}" height="${w.h}" loading="lazy">${w.stops.map((s, i) => `<button class="pin" data-k="${i}" style="left:${s.x}%;top:${s.y}%" aria-label="${esc(s.name)}" aria-pressed="false">${i + 1}</button>`).join('')}</div>
 <div class="row chips">${w.stops.map((s, i) => `<button data-k="${i}" aria-pressed="false">${i + 1} ${s.name}</button>`).join('')}</div><div class="panel" aria-live="polite"><p>Tap a number on the picture, or a name below it.</p></div>`,
       tasks: [{ t: `Visit all ${w.stops.length} numbered stops on the picture.`, sel: `#${id} [data-k]`, ev: 'click', all: w.stops.length }],
       wire(el) {

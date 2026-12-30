@@ -6,7 +6,7 @@ export const UNITS = [
     { n: 3, title: 'Touching a hot pan', sub: 'Reflexes and balance', href: 'quest-3.html' },
   ] },
   { name: 'Unit 2: Fuel', badge: 'Fuel badge', quests: [
-    { n: 4, title: 'Eating a meal', sub: 'Gut, pancreas, liver' },
+    { n: 4, title: 'Eating a meal', sub: 'Gut, pancreas, liver', href: 'quest-4.html' },
     { n: 5, title: 'Hours without food', sub: 'Stored fuel, hormones' },
     { n: 6, title: 'A glass of water', sub: 'Kidneys and blood pressure' },
   ] },
